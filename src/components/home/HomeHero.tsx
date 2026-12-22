@@ -7,9 +7,7 @@ import "swiper/css/effect-fade";
 import "swiper/css/pagination";
 
 const heroSlides = [
-  "/images/file_0000000017107209bff0165912f3405b.png",
-  "/images/file_000000000f40720c890aee0f78410d17.png",
-  "/images/file_00000000a3587207869c1ff1e4408c21.png",
+  "/images/olen-hero.jpg",
 ];
 
 export function HomeHero() {
@@ -47,7 +45,7 @@ export function HomeHero() {
             <div className="relative aspect-[16/9] w-full h-full sm:h-full sm:aspect-auto">
               <Image
                 src={slide}
-                alt={`Hero slide ${index + 1}`}
+                alt={`Olen Mineral Water hero slide ${index + 1}`}
                 fill
                 className="hero-bg-img object-contain xl:object-cover"
                 sizes="100vw"

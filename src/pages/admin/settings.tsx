@@ -18,17 +18,17 @@ type Settings = {
 };
 
 const defaultSettings: Settings = {
-  companyName: "KHM Infra Innovations Private Limited",
-  tagline: "Sustainable waste water engineering",
-  address: "Office No. St-1B, Stilt Floor, Axis Business Centre, Near Marigold Banquets, Bhugaon – 412115, Maharashtra, India",
-  email: "khminfrainnovations@gmail.com",
+  companyName: "Olen Mineral Water",
+  tagline: "Packaged Drinking Water with Added Minerals",
+  address: "Hatkanangale Taluka, Near Sangli Kolhapur Highway, Kolhapur, District Kolhapur, Maharashtra, India",
+  email: "info@olenmineralwater.com",
   phone: "+91 9028716090, 9511785597",
   facebook: "https://facebook.com",
   linkedin: "https://linkedin.com",
   twitter: "https://twitter.com",
   instagram: "https://instagram.com",
   youtube: "https://youtube.com",
-  footerNote: "Engineered with care for a sustainable tomorrow.",
+  footerNote: "Food & Beverages · Drinking Water · Mineral Water",
 };
 
 export default function AdminSettingsPage() {

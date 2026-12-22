@@ -31,7 +31,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero title="Let's engineer your project" subtitle="Tell us about your site and goals — we'll respond within one business day." backgroundImage="/images/hero-plant.jpg" />
+      <PageHero title="Contact Olen Mineral Water" subtitle="Reach out for mineral water orders, bulk supply, or dealership enquiries — we'll respond promptly." backgroundImage="/images/olen-hero.jpg" />
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-8 sm:gap-10">
@@ -140,7 +140,7 @@ export default function ContactPage() {
                 href: `tel:${phone.tel}`,
               })),
               { I: Mail, t: "Email", d: settings.email, href: `mailto:${settings.email}` },
-              { I: Building2, t: "Industry", d: "Civil Infrastructure Consultancy" },
+              { I: Building2, t: "Category", d: "Food & Beverages — Drinking Water (Mineral Water)" },
             ].map((c) => (
               <div key={`${c.t}-${c.d}`} className="rounded-2xl border border-border bg-card p-5 shadow-card hover-lift">
                 <div className="flex items-start gap-3">
@@ -174,7 +174,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="overflow-hidden rounded-3xl shadow-elegant border border-border">
             <iframe
-              title="KHM Infra Office Location"
+              title="Olen Mineral Water Location — Kolhapur, Maharashtra"
               src={mapsEmbedUrl}
               className="w-full h-[420px]"
               loading="lazy"

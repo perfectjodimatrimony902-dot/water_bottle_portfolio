@@ -7,8 +7,8 @@ export default function HomePage() {
   useVisitorTracking('Home');
 
   const [settings, setSettings] = useState({
-    seoTitle: "KHM Infra Innovations | Water and Waste Water Solutions",
-    seoDescription: "Comprehensive Infrastructure Solutions Across Water Supply, Wastewater, Irrigation and Allied Sectors — From Planning and DPR Preparation to Engineering Design, PMC and End-to-End Project Consultancy",
+    seoTitle: "Olen Mineral Water | Packaged Drinking Water with Added Minerals",
+    seoDescription: "Olen Mineral Water — Pure, refreshing Packaged Drinking Water with added minerals from Hatkanangale Taluka, Near Sangli Kolhapur Highway, Kolhapur, Maharashtra.",
   });
 
   useEffect(() => {

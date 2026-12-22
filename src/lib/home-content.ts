@@ -57,9 +57,9 @@ export const KEY_ASSETS = [
 export const TESTIMONIALS = [
   {
     quote:
-      "KHM delivered our municipal STP on time with excellent engineering quality and transparent project reporting throughout execution.",
-    name: "Project Director",
-    company: "Municipal Corporation",
+      "Olen Mineral Water delivers consistently pure, crisp drinking water on time for our office and events across Kolhapur.",
+    name: "Operations Head",
+    company: "Local Business Partner",
   },
   {
     quote:

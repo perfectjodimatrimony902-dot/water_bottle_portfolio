@@ -5,7 +5,7 @@ import { HomeProcessOverview } from "@/components/home/HomeProcessOverview";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
 import { HomeWhyChoose } from "@/components/home/HomeWhyChoose";
 
-/** WTE-style long-scroll home flow for KHM Infra Innovations. */
+/** Long-scroll home flow for Olen Mineral Water. */
 export function HomePage() {
   return (
     <>

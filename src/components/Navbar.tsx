@@ -65,7 +65,7 @@ function QuoteInquiryDialog({
   }, [open, initialService]);
 
   const serviceOptions = useMemo(
-    () => ["Water Treatment", "RO Plant", "STP Plant", "ETP Plant", "ZLD System", "Consultation", "Other"],
+    () => ["Mineral Water", "Packaged Drinking Water", "Bulk Water Supply", "Event & Corporate Supply", "Distribution / Dealership", "Other"],
     [],
   );
 
@@ -193,7 +193,7 @@ export function Navbar() {
   // Dropdown menu items for About Us
   const aboutDropdownItems = [
     { id: "logo-representation", label: "Logo Representation" },
-    { id: "life-at-khm", label: "Life at KHM Infra" },
+    { id: "life-at-khm", label: "Life at Olen" },
     { id: "our-vision", label: "Our Vision, Our Mission, Meet Our Team" },
   ];
 

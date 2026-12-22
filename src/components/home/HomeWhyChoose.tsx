@@ -3,109 +3,56 @@ import { CheckCircle2, Shield, Zap, Target, Users, Wrench, DollarSign, Award, Cl
 
 const differentiators = [
   {
-    title: "End-to-End Project Lifecycle",
+    title: "Multi-Stage Purification",
     content: [
-      "Feasibility through O&M — all under one roof",
-      "DPR, tendering, PMC, and commissioning",
-      "No handoffs, consistent quality throughout",
-    ],
-    icon: Target,
-  },
-  {
-    title: "Multi-Sector Expertise",
-    content: [
-      "Water, sewerage, civil, power, real estate",
-      "Irrigation, riverfront, industrial infra",
-      "Cross-sector teams for integrated solutions",
-    ],
-    icon: Wrench,
-  },
-  {
-    title: "Government Mission Aligned",
-    content: [
-      "Jal Jeevan Mission, AMRUT 2.0, SBM 2.0",
-      "Expertise in DPR for government schemes",
-      "Empanelment-ready for state & central agencies",
+      "Sand, carbon & micron filtration stages",
+      "Advanced Reverse Osmosis (RO) purification",
+      "UV & ozone sterilization for complete safety",
     ],
     icon: Shield,
   },
   {
-    title: "Technology-Driven Delivery",
+    title: "Added Essential Minerals",
     content: [
-      "Advanced Modelling & GIS",
-      "SCADA & Smart Monitoring",
-      "Data-Driven Project Outcomes",
+      "Balanced mineral enrichment for great taste",
+      "Supports everyday hydration & wellness",
+      "Consistent pH maintained in every batch",
     ],
     icon: Zap,
   },
   {
-    title: "Agile New-Generation Firm",
+    title: "Strict Hygiene & Quality Control",
     content: [
-      "Responsive, flexible project teams",
-      "Fresh thinking with experienced leadership",
-      "Quick turnaround on complex assignments",
-    ],
-    icon: Users,
-  },
-  {
-    title: "Integrity & Transparency",
-    content: [
-      "Ethical, accountable engagement",
-      "Clear communication at every stage",
-      "Client-first approach in every project",
+      "In-house quality testing on every production batch",
+      "Touch-free automated rinsing & filling",
+      "Tamper-evident sealed caps for guaranteed purity",
     ],
     icon: CheckCircle2,
   },
   {
-    title: "Cost-Effective Solutions",
+    title: "Multiple Bottle Sizes",
     content: [
-      "Optimized design and resource planning",
-      "Value engineering for long-term savings",
-      "Transparent pricing with no hidden costs",
+      "Convenient packs for travel & daily use",
+      "Ideal options for homes, offices & restaurants",
+      "Bulk orders available for events & functions",
     ],
-    icon: DollarSign,
+    icon: Target,
   },
   {
-    title: "Quality You Can Trust",
+    title: "Strategic Kolhapur Location",
     content: [
-      "Strict quality control at every stage",
-      "Use of best-in-class materials & technology",
-      "Built to last, built to perform",
-    ],
-    icon: Award,
-  },
-  {
-    title: "Timely Project Delivery",
-    content: [
-      "Strong planning and scheduling",
-      "Real-time monitoring & proactive problem-solving",
-      "On-time completion, every time",
+      "Located in Hatkanangale Taluka, Kolhapur",
+      "Near Sangli Kolhapur Highway for easy dispatch",
+      "Fast regional coverage across Maharashtra",
     ],
     icon: Clock,
   },
   {
-    title: "Sustainable & Future-Ready",
+    title: "Trusted Food & Beverages Brand",
     content: [
-      "Environment-friendly practices",
-      "Focus on sustainability and resource efficiency",
-    ],
-    icon: Leaf,
-  },
-  {
-    title: "Skilled & Experienced Team",
-    content: [
-      "Qualified engineers & domain experts",
-      "Continuous training & upskilling",
-      "Passion, knowledge & commitment",
-    ],
-    icon: GraduationCap,
-  },
-  {
-    title: "Strong Client Collaboration",
-    content: [
-      "We listen, understand & deliver",
-      "Collaborative approach at every step",
-      "Your goals are our priority",
+      "Dedicated to Drinking Water & Mineral Water",
+      "Dependable partner for retailers & distributors",
+      "Transparent business practices & support",
     ],
     icon: Handshake,
   },
@@ -124,10 +71,10 @@ export function HomeWhyChoose() {
           className="text-center mb-10 sm:mb-12 md:mb-16"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#1a5276]">
-            What Sets KHM Apart
+            What Sets Olen Apart
           </h2>
           <p className="mt-2 sm:mt-3 text-base sm:text-lg text-black">
-            Our Differentiators
+            Pure Drinking Water with Added Minerals
           </p>
           <div className="mt-3 sm:mt-4 mx-auto h-1 w-20 sm:w-24 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full" />
         </motion.div>
@@ -208,7 +155,7 @@ export function HomeWhyChoose() {
                 </svg>
               </div>
               <p className="relative text-[17px] leading-8 text-black italic font-medium pl-8">
-                KHM Infra Innovations embraces quality, innovation, and sustainability — from the initial consultation through project commissioning and beyond. Our commitment to our clients is not just a project promise; it is a lasting partnership.
+                Olen Mineral Water embraces purity, added mineral balance, and strict hygiene — from sourcing through automated bottling and delivery across Kolhapur, Maharashtra and beyond. Every drop is a promise of safe, refreshing hydration.
               </p>
             </div>
           </div>

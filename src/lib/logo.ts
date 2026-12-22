@@ -1,3 +1,3 @@
-/** Brand mark in `public/images/KHM Logo png.png`. */
-export const LOGO_PNG = "/images/khm-logo-new.jpg";
-export const LOGO_ALT = "KHM Infra Innovations Pvt Ltd";
+/** Brand mark in `public/images/olen-logo.svg`. */
+export const LOGO_PNG = "/images/olen-logo.svg";
+export const LOGO_ALT = "Olen Mineral Water — Packaged Drinking Water with Added Minerals";

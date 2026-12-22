@@ -4,58 +4,58 @@ import { Camera, ClipboardCheck, FileCheck, Wrench, Droplet, ArrowRight } from "
 const processSteps = [
   {
     id: 1,
-    title: "Survey & Investigation",
+    title: "Source Selection",
     items: [
-      "Topographical Survey",
-      "DGPS • LIDAR • RPAS",
-      "Hydrological Survey",
-      "Property Mapping"
+      "Carefully Sourced Water",
+      "Initial Quality Screening",
+      "Raw Water Storage",
+      "Hygienic Handling"
     ],
-    icon: Camera
+    icon: Droplet
   },
   {
     id: 2,
-    title: "Planning & DPR",
+    title: "Multi-Stage Filtration",
     items: [
-      "Feasibility Study",
-      "Detailed Project Report (DPR)",
-      "Hydraulic Design",
-      "Cost Estimates"
-    ],
-    icon: ClipboardCheck
-  },
-  {
-    id: 3,
-    title: "Approvals & Clearances",
-    items: [
-      "Environmental Clearance",
-      "Statutory Approvals",
-      "Technical Review",
-      "Tender Documentation"
-    ],
-    icon: FileCheck
-  },
-  {
-    id: 4,
-    title: "Engineering & Execution",
-    items: [
-      "Water Supply Systems",
-      "Sewerage Networks",
-      "Irrigation Projects",
-      "Transportation & Civil Infrastructure"
+      "Sand & Carbon Filtration",
+      "Micron Sediment Filters",
+      "Reverse Osmosis (RO)",
+      "Odor & Impurity Removal"
     ],
     icon: Wrench
   },
   {
-    id: 5,
-    title: "Project Monitoring & Commissioning",
+    id: 3,
+    title: "Mineral Enrichment",
     items: [
-      "Project Management",
-      "Quality Control",
-      "Testing & Commissioning",
-      "Final Handover"
+      "Added Essential Minerals",
+      "Balanced Taste Profile",
+      "pH Consistency Checks",
+      "UV & Ozone Treatment"
     ],
-    icon: Droplet
+    icon: ClipboardCheck
+  },
+  {
+    id: 4,
+    title: "Lab Quality Testing",
+    items: [
+      "Microbiological Testing",
+      "Physico-Chemical Analysis",
+      "Batch-wise Quality Records",
+      "Safety Compliance"
+    ],
+    icon: FileCheck
+  },
+  {
+    id: 5,
+    title: "Automated Bottling & Dispatch",
+    items: [
+      "Hygienic Rinsing & Filling",
+      "Tamper-Evident Capping",
+      "Batch Coding & Labelling",
+      "Fast Kolhapur & Regional Delivery"
+    ],
+    icon: Camera
   }
 ];
 
