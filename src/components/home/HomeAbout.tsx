@@ -12,11 +12,29 @@ export function HomeAbout() {
           className="max-w-2xl lg:max-w-none"
         >
           <h2 className="font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-gray-900 sm:text-3xl md:text-4xl lg:text-[2.25rem]">
-            One Partner. Complete Infrastructure Solutions.
+            Hydration Will Shower On You.
           </h2>
           <p className="mt-6 text-base font-medium leading-relaxed text-gray-800 sm:text-lg sm:leading-8 md:text-xl md:font-semibold">
-            At KHM Infra Innovations, we combine engineering excellence, advanced technology and project management to turn infrastructure ideas into successful outcomes. From water &amp; waste management to civil, irrigation, power, real estate, architecture and PMC, we bring diverse expertise together under one roof&mdash;powered by GIS, advanced survey systems, hydraulic modelling and smart monitoring. Partner with KHM Infra to expand your capabilities, strengthen project delivery and create greater value. Together, let&apos;s build smarter, sustainable and future-ready infrastructure.
+            Welcome to <strong>Olen Mineral Water</strong> — a trusted Food &amp; Beverages brand dedicated to delivering pure, safe, and refreshing packaged drinking water with added minerals. Operating from Hatkanangale Taluka, Near Sangli Kolhapur Highway, Kolhapur, Maharashtra, we combine modern purification technology with balanced mineral enrichment and strict hygiene standards. Every bottle of Olen Mineral Water is crafted to keep families, businesses, and events hydrated with crisp, dependable quality.
           </p>
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Category</div>
+              <div className="font-semibold text-gray-900">Food &amp; Beverages</div>
+            </div>
+            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Sub-Category</div>
+              <div className="font-semibold text-gray-900">Drinking Water</div>
+            </div>
+            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Product</div>
+              <div className="font-semibold text-gray-900">Mineral Water</div>
+            </div>
+            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Location</div>
+              <div className="font-semibold text-gray-900">Kolhapur, MH</div>
+            </div>
+          </div>
         </motion.div>
 
         <motion.div
@@ -27,8 +45,8 @@ export function HomeAbout() {
         >
           <div className="w-full max-w-[680px] lg:max-w-full">
             <img
-              src={siteImages.treatment}
-              alt="Water treatment plant — intake, clarification, filtration, storage and distribution"
+              src="/images/olen-hero.jpg"
+              alt="Olen Mineral Water — Packaged Drinking Water with Added Minerals"
               loading="lazy"
               className="w-full h-auto object-cover rounded-2xl shadow-xl ring-1 ring-[#1a5276]/20"
               style={{ borderRadius: "16px" }}

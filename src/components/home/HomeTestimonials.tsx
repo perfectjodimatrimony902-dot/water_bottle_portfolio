@@ -368,7 +368,7 @@ export function HomeTestimonials() {
             Client's Testimonials
           </h2>
           <p className="mt-3 text-base text-[#64748B]">
-            Trusted by industries, municipalities and organizations across India.
+            Trusted by families, retailers, offices and events across Kolhapur and Maharashtra.
           </p>
           <div className="mt-4 mx-auto h-1 w-20 bg-gradient-to-r from-[#0B5FA5] to-[#2BA84A] rounded-full" />
         </motion.div>
@@ -635,7 +635,7 @@ export function HomeTestimonials() {
                     onChange={(e) => setFormData({ ...formData, feedback: e.target.value })}
                     rows={4}
                     className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5276] resize-none"
-                    placeholder="Share your experience with KHM Infra..."
+                    placeholder="Share your experience with Olen Mineral Water..."
                     disabled={submitting}
                   />
                 </div>

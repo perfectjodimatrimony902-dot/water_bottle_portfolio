@@ -9,9 +9,9 @@ type PublicLayoutProps = {
   children: ReactNode;
 };
 
-const DEFAULT_TITLE = "KHM Infra Innovations | Water and Waste Water Solutions";
+const DEFAULT_TITLE = "Olen Mineral Water | Packaged Drinking Water with Added Minerals";
 const DEFAULT_DESCRIPTION =
-"Comprehensive Infrastructure Solutions Across Water Supply, Wastewater, Irrigation and Allied Sectors — From Planning and DPR Preparation to Engineering Design, PMC and End-to-End Project Consultancy";
+  "Olen Mineral Water — Pure, refreshing Packaged Drinking Water with added minerals from Hatkanangale Taluka, Near Sangli Kolhapur Highway, Kolhapur, Maharashtra. Food & Beverages | Drinking Water | Mineral Water.";
 
 export default function PublicLayout({ children }: PublicLayoutProps) {
   return (
