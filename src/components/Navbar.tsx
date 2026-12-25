@@ -136,11 +136,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mediaDropdownOpen, setMediaDropdownOpen] = useState(false);
   const [mobileMediaOpen, setMobileMediaOpen] = useState(false);
-  const [careersDropdownOpen, setCareersDropdownOpen] = useState(false);
-  const [mobileCareersOpen, setMobileCareersOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const mediaDropdownRef = useRef<HTMLDivElement>(null);
-  const careersDropdownRef = useRef<HTMLDivElement>(null);
 
   const socialLinks = getSocialLinks(settings);
   const phoneDisplay = getPhoneDisplay(settings.phone);
@@ -186,44 +183,6 @@ export function Navbar() {
 
   const isCompanyActive = pathname.startsWith("/about");
   const isMediaActive = pathname === "/media-and-resources";
-
-  // Dropdown menu items for Careers
-  const careersDropdownItems = [
-    { id: "career-opportunities", label: "Career Opportunities" },
-    { id: "learn-beyond-work", label: "Learn Beyond Work" },
-    { id: "recruitment-process", label: "Recruitment Process" },
-  ];
-
-  // Handle careers dropdown item click with smooth scrolling
-  const handleCareersDropdownItemClick = (sectionId: string) => {
-    setCareersDropdownOpen(false);
-    
-    if (pathname === "/careers") {
-      // Already on Careers page, just scroll
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const navbarHeight = headerRef.current?.offsetHeight || 90;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 20;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-          
-          // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          }, 1500);
-        }
-      }, 100);
-    } else {
-      // Navigate to Careers page with hash
-      navigate(`/careers#${sectionId}`);
-    }
-  };
 
   // Handle media dropdown item click with smooth scrolling
   const handleMediaDropdownItemClick = (sectionId: string) => {
@@ -282,32 +241,6 @@ export function Navbar() {
     }
   }, [pathname]);
 
-  // Handle scroll to careers section when hash is present
-  useEffect(() => {
-    if (pathname === "/careers" && window.location.hash) {
-      const sectionId = window.location.hash.replace("#", "");
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const navbarHeight = headerRef.current?.offsetHeight || 90;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 20;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-          
-          // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          }, 1500);
-        }
-      }, 300);
-    }
-  }, [pathname]);
-
   // Handle scroll to media section when hash is present
   useEffect(() => {
     if (pathname === "/media-and-resources" && window.location.hash) {
@@ -334,25 +267,22 @@ export function Navbar() {
     }
   }, [pathname]);
 
-  // Close dropdown when clicking outside (Media + Careers)
+  // Close dropdown when clicking outside (Media)
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (mediaDropdownRef.current && !mediaDropdownRef.current.contains(event.target as Node)) {
         setMediaDropdownOpen(false);
       }
-      if (careersDropdownRef.current && !careersDropdownRef.current.contains(event.target as Node)) {
-        setCareersDropdownOpen(false);
-      }
     };
 
-    if (mediaDropdownOpen || careersDropdownOpen) {
+    if (mediaDropdownOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [mediaDropdownOpen, careersDropdownOpen]);
+  }, [mediaDropdownOpen]);
 
   const openQuote = useCallback((service: string) => {
     setQuoteService(service);
@@ -440,39 +370,48 @@ export function Navbar() {
 
         /* ── Header shell ── */
         .header-3d {
-          position: sticky;
+          position: fixed;
           top: 0;
+          left: 0;
+          right: 0;
           z-index: 200;
           width: 100%;
-          border-top: 3px solid transparent;
-          background-image:
-            linear-gradient(white, white),
-            linear-gradient(90deg, #0752a6 0%, #18a5df 50%, #0752a6 100%);
-          background-origin: border-box;
-          background-clip: padding-box, border-box;
-          transition: background-color 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
+          border-top: none;
+          background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.56) 0%,
+            rgba(255, 255, 255, 0.28) 52%,
+            rgba(255, 255, 255, 0.16) 100%
+          );
+          backdrop-filter: blur(18px) saturate(180%);
+          -webkit-backdrop-filter: blur(18px) saturate(180%);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.48);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.78),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+            0 8px 28px -8px rgba(12, 29, 56, 0.10);
+          transition: background 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
         }
         .header-3d.scrolled {
-          background: rgba(255,255,255,0.92);
-          backdrop-filter: blur(20px) saturate(180%);
-          -webkit-backdrop-filter: blur(20px) saturate(180%);
+          background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.74) 0%,
+            rgba(255, 255, 255, 0.46) 54%,
+            rgba(255, 255, 255, 0.34) 100%
+          );
+          backdrop-filter: blur(22px) saturate(195%);
+          -webkit-backdrop-filter: blur(22px) saturate(195%);
           box-shadow:
-            0 8px 32px rgba(13,61,92,0.12),
-            0 2px 8px rgba(0,0,0,0.06),
-            0 0 0 1px rgba(26,82,118,0.06);
+            inset 0 1px 0 rgba(255, 255, 255, 0.88),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.30),
+            0 10px 32px -6px rgba(12, 29, 56, 0.14);
         }
       `}</style>
 
-      <header ref={headerRef} className="header-3d">
+      <header ref={headerRef} className={cn("header-3d", scrolled && "scrolled")}>
 
         {/* ── Main navbar ── */}
-        <div
-          style={{
-            borderBottom: "1px solid rgba(226,232,240,0.8)",
-            background: "#FFFFFF",
-            boxShadow: "0 2px 12px rgba(13,61,92,0.06), inset 0 -1px 0 rgba(226,232,240,0.6)",
-          }}
-        >
+        <div>
           <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 lg:px-8 min-h-[54px] sm:min-h-[68px] lg:min-h-[76px] py-1.5 sm:py-0">
 
             {/* Logo — floats clean, no card wrapper */}
@@ -541,58 +480,6 @@ export function Navbar() {
                           <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#18a5df]" />
                           <span>Media</span>
                         </button>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-                <Link
-                  to="/blog"
-                  className={cn("nav-link-3d", isActive("/blog") && "active")}
-                >
-                  Blog
-                </Link>
-                
-                {/* Careers with Dropdown */}
-                <div className="relative" ref={careersDropdownRef}>
-                  <button
-                    className={cn(
-                      "nav-link-3d",
-                      isActive("/careers") && "active"
-                    )}
-                    onClick={() => {
-                      navigate("/careers");
-                      setCareersDropdownOpen(true);
-                    }}
-                    onMouseEnter={() => setCareersDropdownOpen(true)}
-                    aria-expanded={careersDropdownOpen}
-                    aria-haspopup="true"
-                  >
-                    Careers
-                  </button>
-                  
-                  {/* Dropdown Menu */}
-                  <AnimatePresence>
-                    {careersDropdownOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
-                        className="absolute left-0 top-full mt-2 min-w-[280px] rounded-[12px] bg-white shadow-[0_10px_40px_rgba(13,61,92,0.15)] border border-[#E5E7EB] p-3 z-50"
-                        onMouseLeave={() => setCareersDropdownOpen(false)}
-                      >
-                        {careersDropdownItems.map((item) => (
-                          <button
-                            key={item.id}
-                            onClick={() => handleCareersDropdownItemClick(item.id)}
-                            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-[#e8f3ff] hover:text-[#0752a6] group"
-                          >
-                            <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:rotate-0 group-hover:text-[#18a5df]" />
-                            <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">
-                              {item.label}
-                            </span>
-                          </button>
-                        ))}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -723,61 +610,6 @@ export function Navbar() {
                               <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#18a5df]" />
                               <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">Media</span>
                             </Link>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                  <MobileNavLink to="/blog" label="Blog" onNavigate={() => setMobileOpen(false)} active={isActive("/blog")} />
-                  
-                  {/* Careers with Accordion */}
-                  <div className="px-4 py-2">
-                    <button
-                      onClick={() => {
-                        navigate("/careers");
-                        setMobileCareersOpen(!mobileCareersOpen);
-                      }}
-                      className={cn(
-                        "flex w-full items-center justify-between px-5 py-4 text-sm font-medium transition-all duration-200 rounded-xl",
-                        isActive("/careers") ? "text-[#0752a6] font-semibold bg-white shadow-md" : "text-gray-700 hover:text-[#0752a6] hover:bg-white hover:shadow-md"
-                      )}
-                      style={
-                        isActive("/careers")
-                          ? { borderLeft: "4px solid #0752a6" }
-                          : { borderLeft: "4px solid transparent" }
-                      }
-                    >
-                      <span>Careers</span>
-                      <ChevronDown className={cn("h-4 w-4 text-gray-600 transition-transform duration-200", mobileCareersOpen && "rotate-180")} />
-                    </button>
-                    
-                    <AnimatePresence>
-                      {mobileCareersOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="py-2 pl-4 space-y-2">
-                            {careersDropdownItems.map((item) => (
-                              <Link
-                                key={item.id}
-                                to={`/careers#${item.id}`}
-                                onClick={() => {
-                                  setMobileOpen(false);
-                                  setMobileCareersOpen(false);
-                                  handleCareersDropdownItemClick(item.id);
-                                }}
-                                className="flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-white hover:shadow-md group"
-                              >
-                                <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#18a5df]" />
-                                <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">
-                                  {item.label}
-                                </span>
-                              </Link>
-                            ))}
                           </div>
                         </motion.div>
                       )}
