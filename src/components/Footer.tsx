@@ -39,7 +39,7 @@ export function Footer() {
   console.log('[Footer] Settings received:', settings);
 
   return (
-    <footer className="relative mt-0 bg-[#0d3d5c] text-white">
+    <footer className="relative mt-0 bg-[#04356e] text-white border-t-4 border-[#18a5df]">
       <div className="mx-auto max-w-[1400px] gap-8 sm:gap-10 px-5 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <div className="sm:col-span-2 lg:col-span-1">
           <BrandLogoLink imageClassName="h-14 sm:h-16 w-auto max-w-[280px] sm:max-w-[300px]" withBackground />
@@ -54,7 +54,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#f5c518] hover:text-[#0d3d5c]"
+                className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#18a5df] hover:text-white"
               >
                 <Icon className="h-4 w-4" />
               </a>
@@ -63,11 +63,11 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-bold uppercase tracking-wider text-[#f5c518]">Quick Links</h4>
+          <h4 className="text-sm font-bold uppercase tracking-wider text-[#4bc4f0]">Quick Links</h4>
           <ul className="mt-4 flex flex-col gap-2 text-sm text-white/80">
             {QUICK_LINKS.map(([to, label]) => (
               <li key={to}>
-                <Link to={to} className="hover:text-[#f5c518] transition-colors">
+                <Link to={to} className="hover:text-[#4bc4f0] transition-colors">
                   {label}
                 </Link>
               </li>
@@ -76,23 +76,23 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-bold uppercase tracking-wider text-[#f5c518]">Contact Us</h4>
+          <h4 className="text-sm font-bold uppercase tracking-wider text-[#4bc4f0]">Contact Us</h4>
           <ul className="mt-4 space-y-3 text-sm text-white/80">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f5c518]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#4bc4f0]" />
               <span>{settings.address}</span>
             </li>
             {phoneNumbers.map((phone, index) => (
               <li key={index} className="flex gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-[#f5c518]" />
-                <a href={`tel:${phone.replace(/\D/g, '')}`} className="hover:text-[#f5c518]">
+                <Phone className="h-4 w-4 shrink-0 text-[#4bc4f0]" />
+                <a href={`tel:${phone.replace(/\D/g, '')}`} className="hover:text-[#4bc4f0]">
                   {phone}
                 </a>
               </li>
             ))}
             <li className="flex gap-3">
-              <Mail className="h-4 w-4 shrink-0 text-[#f5c518]" />
-              <a href={`mailto:${settings.email}`} className="hover:text-[#f5c518]">
+              <Mail className="h-4 w-4 shrink-0 text-[#4bc4f0]" />
+              <a href={`mailto:${settings.email}`} className="hover:text-[#4bc4f0]">
                 {settings.email}
               </a>
             </li>

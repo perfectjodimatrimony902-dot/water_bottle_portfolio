@@ -97,7 +97,7 @@ export default function BlogDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
-        <Loader2 className="h-8 w-8 animate-spin text-[#1a5276]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#0752a6]" />
       </div>
     );
   }
@@ -108,7 +108,7 @@ export default function BlogDetailPage() {
         <div className="text-center">
           <FileText className="h-16 w-16 mx-auto text-gray-300 mb-4" />
           <p className="text-gray-500 text-lg">{error || 'Blog post not found'}</p>
-          <Link href="/blog" className="mt-4 inline-block text-[#1a5276] hover:text-[#154360]">
+          <Link href="/blog" className="mt-4 inline-block text-[#0752a6] hover:text-[#154360]">
             ← Back to Blog
           </Link>
         </div>
@@ -179,11 +179,11 @@ export default function BlogDetailPage() {
       <div className="bg-white border-b border-gray-100">
         <div className="mx-auto max-w-[1400px] px-4 lg:px-6 py-3">
           <div className="flex items-center gap-1.5 text-sm text-gray-500">
-            <Link href="/" className="hover:text-[#1a5276] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#0752a6] transition-colors">Home</Link>
             <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
-            <Link href="/blog" className="hover:text-[#1a5276] transition-colors">Blog</Link>
+            <Link href="/blog" className="hover:text-[#0752a6] transition-colors">Blog</Link>
             <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
-            <span className="text-[#1a5276] font-medium line-clamp-1">{blog.title}</span>
+            <span className="text-[#0752a6] font-medium line-clamp-1">{blog.title}</span>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function BlogDetailPage() {
           <div className="grid gap-12 lg:grid-cols-[1fr,350px]">
             {/* Main Content */}
             <div className="min-w-0">
-              <h2 className="font-display text-3xl font-bold uppercase text-[#1a5276] mb-6">
+              <h2 className="font-display text-3xl font-bold uppercase text-[#0752a6] mb-6">
                 {blog.title}
               </h2>
 
@@ -211,7 +211,7 @@ export default function BlogDetailPage() {
                   </div>
                 )}
                 {blog.category && (
-                  <span className="rounded-full bg-[#1a5276] px-3 py-1 font-semibold text-white text-xs">
+                  <span className="rounded-full bg-[#0752a6] px-3 py-1 font-semibold text-white text-xs">
                     {blog.category}
                   </span>
                 )}
@@ -253,7 +253,7 @@ export default function BlogDetailPage() {
                 <div className="prose prose-lg max-w-none">
                   <div className="whitespace-pre-wrap text-gray-700 leading-relaxed">
                     {blog.contentHeading && (
-                      <h3 className="text-2xl font-bold text-[#1a5276] mb-4">
+                      <h3 className="text-2xl font-bold text-[#0752a6] mb-4">
                         {blog.contentHeading}
                       </h3>
                     )}
@@ -266,7 +266,7 @@ export default function BlogDetailPage() {
               <div className="mt-12 border-t border-gray-200 pt-8 clear-both">
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#1a5276] transition-colors hover:text-[#154360]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#0752a6] transition-colors hover:text-[#154360]"
                 >
                   ← Back to Blog
                 </Link>
@@ -278,7 +278,7 @@ export default function BlogDetailPage() {
               {/* Latest Posts */}
               {latestBlogs.length > 0 && (
                 <div className="rounded-lg border border-gray-200 bg-gray-50 p-6">
-                  <h3 className="mb-4 font-display text-lg font-bold uppercase text-[#1a5276]">Latest Posts</h3>
+                  <h3 className="mb-4 font-display text-lg font-bold uppercase text-[#0752a6]">Latest Posts</h3>
                   <div className="space-y-4">
                     {latestBlogs.map((latestBlog) => (
                       <article key={latestBlog._id} className="group flex gap-3">
@@ -292,7 +292,7 @@ export default function BlogDetailPage() {
                           />
                         </Link>
                         <div className="flex-1">
-                          <h4 className="font-display text-sm font-bold leading-snug text-[#1a5276]">
+                          <h4 className="font-display text-sm font-bold leading-snug text-[#0752a6]">
                             <Link href={`/blog/${latestBlog.slug}`} className="transition-colors hover:text-[#154360]">
                               {latestBlog.title}
                             </Link>

@@ -238,7 +238,7 @@ function memberAccent() {
 
 
 
-  return "from-[#1a5276] to-[#154360]";
+  return "from-[#0752a6] to-[#154360]";
 
 
 
@@ -338,7 +338,7 @@ function MemberCard({
 
 
 
-      className={`group relative flex ${cardWidth} cursor-pointer flex-col items-center rounded-2xl border border-[#e8dcc8] bg-gradient-to-b from-[#faf6f0] to-[#f3ebe0] p-4 sm:p-5 text-center shadow-[0_8px_30px_rgba(26,82,118,0.08)] transition-shadow hover:border-[#1a5276]/25 hover:shadow-[0_14px_40px_rgba(26,82,118,0.14)] focus:outline-none focus:ring-2 focus:ring-[#1a5276]/30`}
+      className={`group relative flex ${cardWidth} cursor-pointer flex-col items-center rounded-2xl border border-[#e8dcc8] bg-gradient-to-b from-[#faf6f0] to-[#f3ebe0] p-4 sm:p-5 text-center shadow-[0_8px_30px_rgba(26,82,118,0.08)] transition-shadow hover:border-[#0752a6]/25 hover:shadow-[0_14px_40px_rgba(26,82,118,0.14)] focus:outline-none focus:ring-2 focus:ring-[#0752a6]/30`}
 
 
 
@@ -386,7 +386,7 @@ function MemberCard({
 
 
 
-          className={`relative ${ringSize} overflow-hidden rounded-full border-[3px] border-white shadow-md ring-2 ring-[#1a5276]/15 transition-transform group-hover:scale-[1.05]`}
+          className={`relative ${ringSize} overflow-hidden rounded-full border-[3px] border-white shadow-md ring-2 ring-[#0752a6]/15 transition-transform group-hover:scale-[1.05]`}
 
 
 
@@ -446,7 +446,7 @@ function MemberCard({
 
 
 
-        className={`mt-4 font-bold leading-snug text-[#1a5276] transition-colors group-hover:text-[#154360] ${title}`}
+        className={`mt-4 font-bold leading-snug text-[#0752a6] transition-colors group-hover:text-[#154360] ${title}`}
 
 
 
@@ -470,7 +470,7 @@ function MemberCard({
 
 
 
-      <span className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-[#1a5276]/50 opacity-0 transition-opacity group-hover:opacity-100">
+      <span className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-[#0752a6]/50 opacity-0 transition-opacity group-hover:opacity-100">
 
 
 
@@ -510,7 +510,7 @@ function ConnectorVertical({ className = "h-8" }: { className?: string }) {
 
 
 
-      <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#1a5276]/40 via-[#1a5276]/25 to-[#25a244]/30" />
+      <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#0752a6]/40 via-[#0752a6]/25 to-[#18a5df]/30" />
 
 
 
@@ -542,7 +542,7 @@ function ConnectorHorizontal({ width }: { width: number }) {
 
 
 
-      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1a5276]/20 via-[#1a5276]/35 to-[#1a5276]/20" />
+      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0752a6]/20 via-[#0752a6]/35 to-[#0752a6]/20" />
 
 
 
@@ -574,7 +574,7 @@ function ConnectorHorizontalResponsive({ width }: { width: number }) {
 
 
 
-      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1a5276]/20 via-[#1a5276]/35 to-[#1a5276]/20" />
+      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0752a6]/20 via-[#0752a6]/35 to-[#0752a6]/20" />
 
 
 
@@ -720,7 +720,7 @@ function OrgNode({
 
               <div className="relative h-[3px] w-full">
 
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1a5276]/20 via-[#1a5276]/35 to-[#1a5276]/20" />
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0752a6]/20 via-[#0752a6]/35 to-[#0752a6]/20" />
 
               </div>
 
@@ -800,7 +800,7 @@ function OrgNode({
 
             <div className="relative h-[3px] w-full">
 
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1a5276]/20 via-[#1a5276]/35 to-[#1a5276]/20" />
+              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0752a6]/20 via-[#0752a6]/35 to-[#0752a6]/20" />
 
             </div>
 
@@ -920,7 +920,7 @@ function RoleModal({ member, onClose }: { member: TeamMember; onClose: () => voi
 
 
 
-        <div className="flex items-center justify-between bg-[#1a5276] px-4 sm:px-5 py-3 sm:py-4 flex-shrink-0">
+        <div className="flex items-center justify-between bg-[#0752a6] px-4 sm:px-5 py-3 sm:py-4 flex-shrink-0">
 
 
 
@@ -948,7 +948,7 @@ function RoleModal({ member, onClose }: { member: TeamMember; onClose: () => voi
 
 
 
-          <div className="mx-auto h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-4 border-[#1a5276]/20 shadow flex-shrink-0">
+          <div className="mx-auto h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-4 border-[#0752a6]/20 shadow flex-shrink-0">
 
 
 
@@ -964,7 +964,7 @@ function RoleModal({ member, onClose }: { member: TeamMember; onClose: () => voi
 
 
 
-              <div className="flex h-full w-full items-center justify-center bg-[#1a5276] text-xl sm:text-2xl font-bold text-white rounded-full">
+              <div className="flex h-full w-full items-center justify-center bg-[#0752a6] text-xl sm:text-2xl font-bold text-white rounded-full">
 
 
 
@@ -984,7 +984,7 @@ function RoleModal({ member, onClose }: { member: TeamMember; onClose: () => voi
 
 
 
-          <h3 className="mt-3 sm:mt-4 text-lg sm:text-xl font-bold text-[#1a5276]">{member.name}</h3>
+          <h3 className="mt-3 sm:mt-4 text-lg sm:text-xl font-bold text-[#0752a6]">{member.name}</h3>
 
 
 
@@ -1144,7 +1144,7 @@ export function TeamTree() {
 
 
 
-        <Loader2 className="mb-2 h-8 w-8 animate-spin text-[#1a5276]" />
+        <Loader2 className="mb-2 h-8 w-8 animate-spin text-[#0752a6]" />
 
 
 

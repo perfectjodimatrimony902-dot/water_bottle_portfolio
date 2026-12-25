@@ -72,7 +72,7 @@ export function HomeProcessOverview() {
           transition={{ duration: 0.6 }}
           className="text-center mb-8 sm:mb-10"
         >
-          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl text-[#1a5276]">
+          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl text-[#0752a6]">
             Process Overview
           </h2>
         </motion.div>
@@ -99,16 +99,16 @@ export function HomeProcessOverview() {
                   {/* Desktop Line + Arrow connecting nodes */}
                   {index < processSteps.length - 1 && (
                     <div className="hidden lg:flex absolute top-[45px] -translate-y-1/2 left-[calc(50%+45px)] w-[calc(100%-90px)] items-center z-0 px-2">
-                      <div className="h-[2px] bg-[#0B5FA5] w-full" />
-                      <ArrowRight className="w-6 h-6 text-[#0B5FA5] shrink-0 -ml-2" />
+                      <div className="h-[2px] bg-[#0752a6] w-full" />
+                      <ArrowRight className="w-6 h-6 text-[#0752a6] shrink-0 -ml-2" />
                     </div>
                   )}
                   
                   {/* Icon Box */}
-                  <div className="relative z-10 w-[90px] h-[90px] bg-white rounded-xl border-[2px] border-[#0B5FA5] flex items-center justify-center mb-6 shadow-sm">
-                    <Icon className="w-11 h-11 text-[#0B5FA5]" strokeWidth={1.5} />
+                  <div className="relative z-10 w-[90px] h-[90px] bg-white rounded-xl border-[2px] border-[#0752a6] flex items-center justify-center mb-6 shadow-sm">
+                    <Icon className="w-11 h-11 text-[#0752a6]" strokeWidth={1.5} />
                     {/* Step Number */}
-                    <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#0B5FA5] text-white flex items-center justify-center font-bold text-sm border-[3px] border-white shadow-sm">
+                    <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#0752a6] text-white flex items-center justify-center font-bold text-sm border-[3px] border-white shadow-sm">
                       {step.id}
                     </div>
                   </div>
@@ -127,7 +127,7 @@ export function HomeProcessOverview() {
 
                   {/* Mobile Arrow */}
                   {index < processSteps.length - 1 && (
-                    <div className="lg:hidden mt-8 text-[#0B5FA5]">
+                    <div className="lg:hidden mt-8 text-[#0752a6]">
                       <ArrowRight className="w-6 h-6 rotate-90" />
                     </div>
                   )}

@@ -1,33 +1,40 @@
-import infrastructure from "@/pages/infrastructure";
-
 export const ABOUT_US = {
-  title: "About Us",
+  title: "About Olen Mineral Water",
   paragraphs: [
-    "KHM Infra Innovations Pvt. Ltd. is a dynamic, new-generation infrastructure and engineering consultancy company headquartered in Bhugaon, Maharashtra. Established with the mission of delivering precision-engineered, sustainable, and socially impactful infrastructure solutions, KHM Infra provides end-to-end services across the full project lifecycle — from initial feasibility and survey through design, DPR preparation, project management, and long-term operation & maintenance.",
-    "Working closely with government agencies, municipal corporations, urban development authorities, public health engineering departments, and private developers, KHM Infra is positioned to serve India's rapidly growing infrastructure demands across multiple critical sectors.",
+    "Olen Mineral Water is a dedicated Food & Beverages brand committed to providing pure, safe, and refreshing Packaged Drinking Water with added minerals. Operating from Hatkanangale Taluka, Near Sangli Kolhapur Highway, Kolhapur, Maharashtra, we focus on dependable quality and crisp taste in every bottle.",
+    "Every batch goes through multi-stage purification, balanced mineral enrichment, rigorous quality testing, and hygienic automated bottling—ensuring families, offices, retailers, and events receive trustworthy hydration they can rely on every day.",
   ],
-  cin: "U71100PN2026PTC255526",
+  companyDetails: {
+    companyName: "Olen Mineral Water",
+    address: "Hatkanangale Taluka, Near Sangli Kolhapur Highway",
+    city: "Kolhapur",
+    district: "Kolhapur",
+    state: "Maharashtra",
+    category: "Food & Beverages",
+    subCategory: "Drinking Water",
+    productsAndServices: "Mineral Water",
+  },
 } as const;
 
 export const OUR_VISION = {
   title: "Our Vision",
-  lead: "To be a nationally trusted infrastructure company, pioneering innovative and sustainable engineering solutions in water, civil infrastructure, real estate, and power sectors — transforming communities and enhancing quality of life across India. ",
+  lead: "To be the most trusted packaged drinking water brand in Kolhapur and across Maharashtra, recognized for uncompromising purity, balanced mineral enrichment, and dependable service.",
   paragraphs: [] as string[],
   highlights: [
-    "Sustainable, compliant water and wastewater solutions",
-    "Engineering excellence backed by in-house manufacturing",
-    "Long-term partnerships built on trust and transparency",
-    "Innovation in treatment technology and digital monitoring",
+    "Deliver consistently pure, safe, and refreshing drinking water",
+    "Maintain strict hygiene and batch-wise quality testing standards",
+    "Build lasting trust with households, retailers, and businesses",
+    "Promote healthy everyday hydration with added essential minerals",
   ],
 } as const;
 
 export const OUR_MISSION = {
   title: "Our Mission",
-  lead: "To deliver precision-engineered, high-quality infrastructure solutions through excellence in planning, design, construction, and operations — fostering strong client partnerships, embracing technology, and upholding the highest standards of sustainability and integrity.",
+  lead: "To bottle pure mineral water using modern purification technology, balanced mineral formulation, and tamper-evident hygienic packaging—delivered promptly from our Kolhapur facility to customers across the region.",
   highlights: [
-    "Precision-engineered infrastructure solutions",
-    "Excellence in planning & construction",
-    "Technology-driven operations",
-    "Sustainable and ethical development",
+    "Multi-stage RO, UV, and ozone purification",
+    "Balanced taste with added essential minerals",
+    "Touch-free automated rinsing, filling, and sealing",
+    "Fast and reliable supply near Sangli–Kolhapur Highway",
   ],
 } as const;

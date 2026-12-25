@@ -23,7 +23,7 @@ export function HomeProject() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="font-display text-xl font-bold uppercase text-[#1a5276] sm:text-2xl lg:text-[1.65rem]">
+          <h2 className="font-display text-xl font-bold uppercase text-[#0752a6] sm:text-2xl lg:text-[1.65rem]">
             KHM Infra Innovations Pvt. Ltd.
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-black sm:text-base">
@@ -33,7 +33,7 @@ export function HomeProject() {
           </p>
           <Link
             to="/projects"
-            className="mt-6 inline-block text-sm font-semibold text-[#1a5276] underline-offset-4 hover:underline"
+            className="mt-6 inline-block text-sm font-semibold text-[#0752a6] underline-offset-4 hover:underline"
           >
             View featured projects →
           </Link>

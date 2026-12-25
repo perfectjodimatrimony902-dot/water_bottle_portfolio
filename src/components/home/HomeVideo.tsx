@@ -10,7 +10,7 @@ export function HomeVideo() {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center font-display text-2xl font-bold uppercase text-[#1a5276] sm:text-3xl"
+          className="text-center font-display text-2xl font-bold uppercase text-[#0752a6] sm:text-3xl"
         >
           Corporate Video
         </motion.h2>

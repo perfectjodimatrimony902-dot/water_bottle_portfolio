@@ -92,7 +92,7 @@ export default function AdminSettingsPage() {
     return (
       <AdminShell title="Website Settings">
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-8 w-8 animate-spin text-[#1a5276]" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#0752a6]" />
         </div>
       </AdminShell>
     );

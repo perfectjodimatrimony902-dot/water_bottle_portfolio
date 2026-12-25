@@ -156,13 +156,13 @@ export default function BlogPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search blogs by title, tags, or content..."
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 pl-12 pr-24 text-sm shadow-sm focus:border-[#1a5276] focus:outline-none focus:ring-2 focus:ring-[#1a5276]/20 transition-all"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 pl-12 pr-24 text-sm shadow-sm focus:border-[#0752a6] focus:outline-none focus:ring-2 focus:ring-[#0752a6]/20 transition-all"
               />
               <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black" />
               <button
                 type="submit"
                 disabled={loading}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded bg-[#1a5276] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#154360] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded bg-[#0752a6] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#154360] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? 'Searching...' : 'Search'}
               </button>
@@ -181,7 +181,7 @@ export default function BlogPage() {
                 type="button"
                 onClick={() => handleCategoryChange("All")}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === "All"
-                    ? "bg-[#1a5276] text-white"
+                    ? "bg-[#0752a6] text-white"
                     : "bg-gray-100 text-black hover:bg-gray-200"
                   }`}
               >
@@ -193,7 +193,7 @@ export default function BlogPage() {
                   type="button"
                   onClick={() => handleCategoryChange(category)}
                   className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === category
-                      ? "bg-[#1a5276] text-white"
+                      ? "bg-[#0752a6] text-white"
                       : "bg-gray-100 text-black hover:bg-gray-200"
                     }`}
                 >
@@ -211,7 +211,7 @@ export default function BlogPage() {
                   id="blog-category-filter"
                   value={selectedCategory}
                   onChange={(e) => handleCategoryChange(e.target.value)}
-                  className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#1a5276] focus:outline-none focus:ring-2 focus:ring-[#1a5276]/20"
+                  className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#0752a6] focus:outline-none focus:ring-2 focus:ring-[#0752a6]/20"
                 >
                   <option value="All">All Categories</option>
                   {categoryNames.map((category) => (
@@ -227,7 +227,7 @@ export default function BlogPage() {
 
           {loading ? (
             <div className="mt-10 flex items-center justify-center py-12">
-              <Loader2 className="h-8 w-8 animate-spin text-[#1a5276]" />
+              <Loader2 className="h-8 w-8 animate-spin text-[#0752a6]" />
             </div>
           ) : error ? (
             <div className="mt-10 rounded-lg bg-red-50 p-6 text-center text-red-700">
@@ -272,7 +272,7 @@ export default function BlogPage() {
                           {/* Meta Information */}
                           <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-black">
                             {post.category && (
-                              <span className="rounded-full bg-[#1a5276] px-2.5 py-1 font-semibold text-white">
+                              <span className="rounded-full bg-[#0752a6] px-2.5 py-1 font-semibold text-white">
                                 {post.category}
                               </span>
                             )}
@@ -289,7 +289,7 @@ export default function BlogPage() {
                           </div>
 
                           {/* Title */}
-                          <h2 className="mb-2 font-display text-lg font-bold leading-tight text-[#1a5276] line-clamp-2">
+                          <h2 className="mb-2 font-display text-lg font-bold leading-tight text-[#0752a6] line-clamp-2">
                             <Link href={`/blog/${post.slug}`} className="transition-colors hover:text-[#154360]">
                               {post.title}
                             </Link>
@@ -297,7 +297,7 @@ export default function BlogPage() {
 
                           {/* Content Heading (if any) */}
                           {post.contentHeading && (
-                            <h3 className="mb-3 text-sm font-semibold text-[#1a5276] line-clamp-1">
+                            <h3 className="mb-3 text-sm font-semibold text-[#0752a6] line-clamp-1">
                               {post.contentHeading}
                             </h3>
                           )}
@@ -342,7 +342,7 @@ export default function BlogPage() {
                         trackPagination(page);
                       }}
                       className={`rounded px-4 py-2 text-sm font-semibold transition-colors ${currentPage === page
-                          ? 'bg-[#1a5276] text-white'
+                          ? 'bg-[#0752a6] text-white'
                           : 'border border-gray-300 bg-white text-black hover:bg-gray-50'
                         }`}
                     >

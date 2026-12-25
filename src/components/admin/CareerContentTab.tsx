@@ -449,7 +449,7 @@ export default function CareerContentTab() {
               {recruitmentSteps.map((step) => (
                 <Card key={step._id} className="p-4">
                   <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#1a5276] text-white flex items-center justify-center font-bold">
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#0752a6] text-white flex items-center justify-center font-bold">
                       {step.stepNumber}
                     </div>
                     <div className="flex-1">

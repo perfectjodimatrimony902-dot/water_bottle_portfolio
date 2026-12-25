@@ -259,7 +259,7 @@ export default function AdminLearnBeyondWorkPage() {
       {/* Info Card */}
       <Card className="p-6 mb-6">
         <div className="flex items-start gap-4">
-          <div className="rounded-full bg-blue-50 p-3 text-[#0B5FA5]">
+          <div className="rounded-full bg-blue-50 p-3 text-[#0752a6]">
             <ImageIconLucide className="h-6 w-6" />
           </div>
           <div className="flex-1">
@@ -277,7 +277,7 @@ export default function AdminLearnBeyondWorkPage() {
       {/* Gallery Grid */}
       {loading ? (
         <div className="text-center py-16 text-slate-500 flex items-center justify-center gap-2">
-          <Loader2 className="h-5 w-5 animate-spin text-[#1a5276]" /> Loading images...
+          <Loader2 className="h-5 w-5 animate-spin text-[#0752a6]" /> Loading images...
         </div>
       ) : images.length === 0 ? (
         <Card className="p-12 text-center">
@@ -341,24 +341,24 @@ export default function AdminLearnBeyondWorkPage() {
               value={imageTitle}
               onChange={(e) => setImageTitle(e.target.value)}
               placeholder="e.g. Work Environment, Team Collaboration"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0B5FA5] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0752a6] focus:outline-none"
             />
           </div>
 
           <div
             className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
-              previewImage ? "border-slate-300 bg-slate-50" : "border-slate-300 hover:border-[#0B5FA5] hover:bg-slate-50"
+              previewImage ? "border-slate-300 bg-slate-50" : "border-slate-300 hover:border-[#0752a6] hover:bg-slate-50"
             }`}
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleFileDrop}
           >
             {uploading ? (
               <div className="space-y-3 py-4">
-                <Loader2 className="h-10 w-10 mx-auto animate-spin text-[#0B5FA5]" />
+                <Loader2 className="h-10 w-10 mx-auto animate-spin text-[#0752a6]" />
                 <p className="text-sm text-slate-600">Uploading image… {uploadProgress}%</p>
                 <div className="w-full bg-slate-200 rounded-full h-2 max-w-md mx-auto">
                   <div
-                    className="bg-[#0B5FA5] h-2 rounded-full transition-all"
+                    className="bg-[#0752a6] h-2 rounded-full transition-all"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>

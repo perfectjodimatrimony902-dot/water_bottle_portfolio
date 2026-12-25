@@ -1,90 +1,72 @@
-import { Autoplay, EffectFade, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
 import Image from "next/image";
-
-import "swiper/css";
-import "swiper/css/effect-fade";
-import "swiper/css/pagination";
-
-const heroSlides = [
-  "/images/olen-hero.jpg",
-];
+import { Link } from "@/__compat__/react-router-dom";
+import { ArrowRight, Droplets, MapPin } from "lucide-react";
 
 export function HomeHero() {
   return (
     <section
-      className="relative w-full overflow-hidden home-hero-section aspect-[16/9] sm:aspect-auto"
+      className="relative w-full overflow-hidden bg-gradient-to-br from-[#04356e] via-[#0752a6] to-[#18a5df] text-white"
       aria-label="Hero"
-      style={{
-        marginTop: "calc(var(--site-header-height, 0px) * -1)",
-      }}
     >
-      <Swiper
-        className="h-auto w-full sm:h-full hero-swiper"
-        modules={[Autoplay, EffectFade, Pagination]}
-        effect="fade"
-        speed={1200}
-        loop
-        autoplay={{
-          delay: 4000,
-          disableOnInteraction: false,
-        }}
-        /* navigation removed to disable left/right arrows for a cleaner hero */
-        pagination={{
-          el: ".hero-swiper-pagination",
-          clickable: true,
-          bulletClass: "hero-swiper-pagination-bullet",
-          bulletActiveClass: "hero-swiper-pagination-bullet-active",
-        }}
-        fadeEffect={{
-          crossFade: true,
-        }}
-      >
-        {heroSlides.map((slide, index) => (
-          <SwiperSlide key={slide}>
-            <div className="relative aspect-[16/9] w-full h-full sm:h-full sm:aspect-auto">
-              <Image
-                src={slide}
-                alt={`Olen Mineral Water hero slide ${index + 1}`}
-                fill
-                className="hero-bg-img object-contain xl:object-cover"
-                sizes="100vw"
-                priority={index === 0}
-                quality={85}
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40" />
-            </div>
-          </SwiperSlide>
-        ))}
+      {/* Subtle decorative water glow blobs */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#18a5df]/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full bg-[#4bc4f0]/20 blur-3xl" />
 
-        {/* navigation buttons intentionally removed */}
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 md:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
+        {/* Left: Brand headline & details */}
+        <div className="order-2 flex flex-col items-start md:order-1">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#e8f3ff] backdrop-blur-sm">
+            <Droplets className="h-3.5 w-3.5 text-[#4bc4f0]" />
+            Food &amp; Beverages · Packaged Drinking Water
+          </div>
 
-        <div className="hero-swiper-pagination absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-3" />
-      </Swiper>
+          <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl xl:text-[3.25rem]">
+            Olen Mineral Water
+            <span className="mt-1 block text-[#4bc4f0]">With Added Minerals</span>
+          </h1>
 
-      <style>{`
-        .hero-swiper-pagination-bullet {
-          width: 12px;
-          height: 12px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.4);
-          opacity: 1;
-          transition: all 0.3s ease;
-        }
-        .hero-swiper-pagination-bullet:hover {
-          background: rgba(255, 255, 255, 0.6);
-        }
-        .hero-swiper-pagination-bullet-active {
-          width: 36px;
-          border-radius: 6px;
-          background: rgba(255, 255, 255, 0.9);
-        }
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+            Pure, safe, and refreshing hydration — purified through multi-stage filtration and enriched with balanced minerals for everyday freshness.
+          </p>
 
-        /* Responsive hero sizing - smooth breakpoints */
-        .home-hero-section { height: 100vh; min-height: 600px; }
-        @media (max-width: 1199px) { .home-hero-section { height: 100vh; min-height: 500px; } }
-        @media (max-width: 767px) { .home-hero-section { height: auto !important; min-height: auto !important; } }
-      `}</style>
+          <div className="mt-4 inline-flex items-center gap-2 text-sm text-white/85">
+            <MapPin className="h-4 w-4 shrink-0 text-[#4bc4f0]" />
+            <span>Hatkanangale Taluka, Near Sangli Kolhapur Highway, Kolhapur, Maharashtra</span>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#0752a6] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e8f3ff]"
+            >
+              Order / Enquire Now
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="#about"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+            >
+              Learn More
+            </a>
+          </div>
+        </div>
+
+        {/* Right: Full uncropped 1268x1280 Olen hero visual */}
+        <div className="order-1 flex w-full justify-center md:order-2 md:justify-end">
+          <div className="relative w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[520px] overflow-hidden rounded-2xl border-2 border-white/25 bg-[#04356e]/30 shadow-[0_20px_60px_-15px_rgba(4,53,110,0.65)]">
+            <Image
+              src="/images/olen-hero.jpg"
+              alt="Olen Mineral Water — Hydration Will Shower On You"
+              width={1268}
+              height={1280}
+              priority
+              quality={90}
+              sizes="(max-width: 767px) 92vw, (max-width: 1024px) 460px, 520px"
+              className="block h-auto w-full object-contain"
+            />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

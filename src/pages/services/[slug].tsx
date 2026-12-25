@@ -46,7 +46,7 @@ export default function ServiceDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
-        <Loader2 className="h-8 w-8 animate-spin text-[#1a5276]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#0752a6]" />
       </div>
     );
   }
@@ -57,7 +57,7 @@ export default function ServiceDetailPage() {
         <div className="text-center">
           <FileText className="h-16 w-16 mx-auto text-gray-300 mb-4" />
           <p className="text-gray-500 text-lg">{error || 'Service not found'}</p>
-          <Link href="/our-services" className="mt-4 inline-block text-[#1a5276] hover:text-[#154360]">
+          <Link href="/our-services" className="mt-4 inline-block text-[#0752a6] hover:text-[#154360]">
             ← Back to Services
           </Link>
         </div>
@@ -117,14 +117,14 @@ export default function ServiceDetailPage() {
         <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
           <Link
             href="/our-services"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#1a5276] hover:text-[#154360] mb-8"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#0752a6] hover:text-[#154360] mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Services
           </Link>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="font-display text-3xl font-bold uppercase text-[#1a5276] mb-6">
+              <h2 className="font-display text-3xl font-bold uppercase text-[#0752a6] mb-6">
                 Service Overview
               </h2>
               <p className="text-lg leading-relaxed text-slate-600 mb-8">
@@ -134,11 +134,11 @@ export default function ServiceDetailPage() {
               {/* Key Features */}
               {service.points && service.points.length > 0 && (
                 <div>
-                  <h3 className="text-xl font-bold text-[#1a5276] mb-4">Key Features</h3>
+                  <h3 className="text-xl font-bold text-[#0752a6] mb-4">Key Features</h3>
                   <ul className="space-y-3">
                     {service.points.map((point, index) => (
                       <li key={index} className="flex items-start gap-3 text-slate-600">
-                        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#25a244] mt-0.5" />
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#18a5df] mt-0.5" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -167,7 +167,7 @@ export default function ServiceDetailPage() {
 
 
       {/* Call To Action */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-[#1a5276] to-[#154360] text-white">
+      <section className="py-16 lg:py-24 bg-gradient-to-br from-[#0752a6] to-[#154360] text-white">
         <div className="mx-auto max-w-4xl px-4 text-center lg:px-6">
           <h2 className="font-display text-4xl font-bold uppercase mb-6">
             Need This Service?
@@ -177,7 +177,7 @@ export default function ServiceDetailPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25a244] px-8 py-4 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#1f8a38]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#18a5df] px-8 py-4 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#1f8a38]"
           >
             Contact Us
             <ArrowRight className="h-5 w-5" />
@@ -190,7 +190,7 @@ export default function ServiceDetailPage() {
         <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
           <Link
             href="/our-services"
-            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#1a5276] transition-colors hover:text-[#154360]"
+            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#0752a6] transition-colors hover:text-[#154360]"
           >
             <ChevronRight className="h-4 w-4 rotate-180" />
             Back to All Services

@@ -19,10 +19,10 @@ interface TestimonialItem {
 }
 
 const brandColors = {
-  blue: "#0B5FA5",
-  green: "#2BA84A",
-  blueLight: "#0B5FA5",
-  greenLight: "#2BA84A",
+  blue: "#0752a6",
+  green: "#18a5df",
+  blueLight: "#0752a6",
+  greenLight: "#18a5df",
 };
 
 function TestimonialCard({ testimonial, index }: { testimonial: TestimonialItem; index: number }) {
@@ -63,7 +63,7 @@ function TestimonialCard({ testimonial, index }: { testimonial: TestimonialItem;
 
   return (
     <div
-      className={`w-full group relative rounded-[18px] bg-white p-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-[#E5E7EB] transition-all duration-[0.3s] ease-out hover:-translate-y-2 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)] hover:border-[#0B5FA5] flex flex-col min-h-[250px] ${
+      className={`w-full group relative rounded-[18px] bg-white p-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-[#E5E7EB] transition-all duration-[0.3s] ease-out hover:-translate-y-2 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)] hover:border-[#0752a6] flex flex-col min-h-[250px] ${
         isExpanded ? "h-auto" : "max-h-[280px]"
       }`}
     >
@@ -72,15 +72,15 @@ function TestimonialCard({ testimonial, index }: { testimonial: TestimonialItem;
         <div className="flex gap-0.5">
           {renderStars(testimonial.rating)}
         </div>
-        <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#0B5FA5]/5 border border-[#0B5FA5]/20">
-          <CheckCircle2 className="h-3 w-3 text-[#0B5FA5]" />
-          <span className="text-[11px] font-medium text-[#0B5FA5]">Verified</span>
+        <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#0752a6]/5 border border-[#0752a6]/20">
+          <CheckCircle2 className="h-3 w-3 text-[#0752a6]" />
+          <span className="text-[11px] font-medium text-[#0752a6]">Verified</span>
         </div>
       </div>
 
       {/* Review Text with Small Quote Icon */}
       <div className="flex-1 flex items-start gap-2 mb-4">
-        <Quote className="h-4 w-4 text-[#0B5FA5] opacity-30 flex-shrink-0 mt-0.5" />
+        <Quote className="h-4 w-4 text-[#0752a6] opacity-30 flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
           <p className={`text-[15px] leading-[1.6] text-[#4B5563] ${isExpanded ? "" : "line-clamp-4"}`}>
             {sanitizeFeedback(testimonial.feedback)}
@@ -92,7 +92,7 @@ function TestimonialCard({ testimonial, index }: { testimonial: TestimonialItem;
                 e.stopPropagation();
                 setIsExpanded(!isExpanded);
               }}
-              className="mt-1.5 text-xs font-semibold text-[#0B5FA5] hover:underline cursor-pointer inline-block"
+              className="mt-1.5 text-xs font-semibold text-[#0752a6] hover:underline cursor-pointer inline-block"
             >
               {isExpanded ? "Show less" : "Show more"}
             </button>
@@ -106,7 +106,7 @@ function TestimonialCard({ testimonial, index }: { testimonial: TestimonialItem;
           <img
             src={testimonial.profileImage}
             alt={testimonial.name}
-            className="h-10 w-10 rounded-full object-cover ring-2 ring-[#0B5FA5]/10 transition-transform duration-[0.3s] ease-out group-hover:scale-105"
+            className="h-10 w-10 rounded-full object-cover ring-2 ring-[#0752a6]/10 transition-transform duration-[0.3s] ease-out group-hover:scale-105"
             loading="lazy"
           />
         ) : (
@@ -364,18 +364,18 @@ export function HomeTestimonials() {
           transition={{ duration: 0.6 }}
           className="text-center mb-10 md:mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0B5FA5]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0752a6]">
             Client's Testimonials
           </h2>
           <p className="mt-3 text-base text-[#64748B]">
             Trusted by families, retailers, offices and events across Kolhapur and Maharashtra.
           </p>
-          <div className="mt-4 mx-auto h-1 w-20 bg-gradient-to-r from-[#0B5FA5] to-[#2BA84A] rounded-full" />
+          <div className="mt-4 mx-auto h-1 w-20 bg-gradient-to-r from-[#0752a6] to-[#18a5df] rounded-full" />
         </motion.div>
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-[#0B5FA5]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#0752a6]" />
           </div>
         ) : error ? (
           <div className="text-center py-12">
@@ -401,7 +401,7 @@ export function HomeTestimonials() {
                   type="button"
                   onClick={handlePrevious}
                   aria-label="Previous testimonial"
-                  className="absolute -left-2 sm:left-0 lg:left-1 top-1/2 -translate-y-1/2 z-20 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white text-[#0B5FA5] shadow-[0_4px_16px_rgba(0,0,0,0.12)] border border-gray-200 flex items-center justify-center hover:bg-[#0B5FA5] hover:text-white hover:border-[#0B5FA5] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B5FA5]/30"
+                  className="absolute -left-2 sm:left-0 lg:left-1 top-1/2 -translate-y-1/2 z-20 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white text-[#0752a6] shadow-[0_4px_16px_rgba(0,0,0,0.12)] border border-gray-200 flex items-center justify-center hover:bg-[#0752a6] hover:text-white hover:border-[#0752a6] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0752a6]/30"
                 >
                   <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
                 </button>
@@ -461,7 +461,7 @@ export function HomeTestimonials() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="absolute -right-2 sm:right-0 lg:right-1 top-1/2 -translate-y-1/2 z-20 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white text-[#0B5FA5] shadow-[0_4px_16px_rgba(0,0,0,0.12)] border border-gray-200 flex items-center justify-center hover:bg-[#0B5FA5] hover:text-white hover:border-[#0B5FA5] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B5FA5]/30"
+                  className="absolute -right-2 sm:right-0 lg:right-1 top-1/2 -translate-y-1/2 z-20 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white text-[#0752a6] shadow-[0_4px_16px_rgba(0,0,0,0.12)] border border-gray-200 flex items-center justify-center hover:bg-[#0752a6] hover:text-white hover:border-[#0752a6] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0752a6]/30"
                 >
                   <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
                 </button>
@@ -475,7 +475,7 @@ export function HomeTestimonials() {
                   type="button"
                   onClick={handlePrevious}
                   aria-label="Previous slide"
-                  className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white shadow-md border border-gray-200 flex items-center justify-center text-[#0B5FA5] hover:bg-[#0B5FA5] hover:text-white hover:border-[#0B5FA5] transition-all duration-300 cursor-pointer"
+                  className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white shadow-md border border-gray-200 flex items-center justify-center text-[#0752a6] hover:bg-[#0752a6] hover:text-white hover:border-[#0752a6] transition-all duration-300 cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -488,7 +488,7 @@ export function HomeTestimonials() {
                       aria-label={`Go to slide ${index + 1}`}
                       className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                         index === currentIndex
-                          ? "w-7 bg-[#0B5FA5]"
+                          ? "w-7 bg-[#0752a6]"
                           : "w-2.5 bg-gray-300 hover:bg-gray-400"
                       }`}
                     />
@@ -498,7 +498,7 @@ export function HomeTestimonials() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next slide"
-                  className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white shadow-md border border-gray-200 flex items-center justify-center text-[#0B5FA5] hover:bg-[#0B5FA5] hover:text-white hover:border-[#0B5FA5] transition-all duration-300 cursor-pointer"
+                  className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white shadow-md border border-gray-200 flex items-center justify-center text-[#0752a6] hover:bg-[#0752a6] hover:text-white hover:border-[#0752a6] transition-all duration-300 cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -517,7 +517,7 @@ export function HomeTestimonials() {
         >
           <button
             onClick={() => setModalOpen(true)}
-            className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0B5FA5] text-white rounded-[12px] font-semibold hover:bg-[#2BA84A] transition-all duration-[0.3s] ease-out shadow-[0_4px_12px_rgba(11,95,165,0.2)] hover:shadow-[0_6px-16px_rgba(43,168,74,0.3)] h-[48px]"
+            className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0752a6] text-white rounded-[12px] font-semibold hover:bg-[#18a5df] transition-all duration-[0.3s] ease-out shadow-[0_4px_12px_rgba(11,95,165,0.2)] hover:shadow-[0_6px-16px_rgba(43,168,74,0.3)] h-[48px]"
           >
             <MessageSquare className="h-4 w-4" />
             <span>Share Your Experience</span>
@@ -530,7 +530,7 @@ export function HomeTestimonials() {
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3 sm:p-4 pt-20 sm:pt-24" onClick={() => !submitting && setModalOpen(false)}>
           <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl max-h-[85vh] sm:max-h-[70vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-gray-200 px-4 sm:px-6 py-3 sm:py-4 sticky top-0 bg-white">
-              <h3 className="font-display text-base sm:text-lg font-bold text-[#1a5276]">Share Your Feedback</h3>
+              <h3 className="font-display text-base sm:text-lg font-bold text-[#0752a6]">Share Your Feedback</h3>
               <button
                 onClick={() => !submitting && setModalOpen(false)}
                 className="text-gray-500 hover:text-gray-900 transition-colors"
@@ -564,7 +564,7 @@ export function HomeTestimonials() {
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5276]"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0752a6]"
                     placeholder="Your name"
                     disabled={submitting}
                   />
@@ -578,7 +578,7 @@ export function HomeTestimonials() {
                     type="text"
                     value={formData.industryType}
                     onChange={(e) => setFormData({ ...formData, industryType: e.target.value })}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5276]"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0752a6]"
                     placeholder="e.g., Manufacturing, Healthcare, Education"
                     disabled={submitting}
                   />
@@ -592,7 +592,7 @@ export function HomeTestimonials() {
                     type="text"
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5276]"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0752a6]"
                     placeholder="Your company name"
                     disabled={submitting}
                   />
@@ -606,7 +606,7 @@ export function HomeTestimonials() {
                     type="text"
                     value={formData.designation}
                     onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5276]"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0752a6]"
                     placeholder="e.g., CEO, Manager, Director"
                     disabled={submitting}
                   />
@@ -620,7 +620,7 @@ export function HomeTestimonials() {
                     type="text"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5276]"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0752a6]"
                     placeholder="Your city"
                     disabled={submitting}
                   />
@@ -634,7 +634,7 @@ export function HomeTestimonials() {
                     value={formData.feedback}
                     onChange={(e) => setFormData({ ...formData, feedback: e.target.value })}
                     rows={4}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5276] resize-none"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0752a6] resize-none"
                     placeholder="Share your experience with Olen Mineral Water..."
                     disabled={submitting}
                   />
@@ -677,7 +677,7 @@ export function HomeTestimonials() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-4 py-2 rounded-lg bg-[#1a5276] text-white font-semibold hover:bg-[#1a5276]/90 transition-colors text-sm disabled:opacity-50 flex items-center gap-2"
+                    className="px-4 py-2 rounded-lg bg-[#0752a6] text-white font-semibold hover:bg-[#0752a6]/90 transition-colors text-sm disabled:opacity-50 flex items-center gap-2"
                   >
                     {submitting ? (
                       <>

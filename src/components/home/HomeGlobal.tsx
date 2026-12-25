@@ -6,7 +6,7 @@ export function HomeGlobal() {
     <>
       <section className="relative overflow-hidden bg-white py-10 lg:py-12">
         <div className="mx-auto max-w-[1400px] px-4 text-center lg:px-6">
-          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl text-[#1a5276]">
+          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl text-[#0752a6]">
             Our Footprints
           </h2>
           <motion.div

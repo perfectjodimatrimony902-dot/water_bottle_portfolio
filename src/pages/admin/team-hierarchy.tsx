@@ -556,7 +556,7 @@ export default function AdminTeamHierarchyPage() {
 
         <Card className="p-5 flex items-center gap-4">
 
-          <div className="rounded-full bg-slate-100 p-3 text-[#1a5276]">
+          <div className="rounded-full bg-slate-100 p-3 text-[#0752a6]">
 
             <Users className="h-6 w-6" />
 
@@ -622,7 +622,7 @@ export default function AdminTeamHierarchyPage() {
 
         <div className="text-center py-16 text-slate-500 flex items-center justify-center gap-2">
 
-          <Loader2 className="h-5 w-5 animate-spin text-[#1a5276]" /> Loading team tree members...
+          <Loader2 className="h-5 w-5 animate-spin text-[#0752a6]" /> Loading team tree members...
 
         </div>
 
@@ -686,7 +686,7 @@ export default function AdminTeamHierarchyPage() {
 
                       ) : (
 
-                        <div className="h-10 w-10 rounded-full bg-[#1a5276] text-white flex items-center justify-center font-bold text-sm">
+                        <div className="h-10 w-10 rounded-full bg-[#0752a6] text-white flex items-center justify-center font-bold text-sm">
 
                           {initials(m.name)}
 
