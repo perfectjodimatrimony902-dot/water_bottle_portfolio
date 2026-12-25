@@ -1,0 +1,142 @@
+.waterSection {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #fbf4f8 0%, #f6f6fb 48%, #f1f7fd 100%);
+  color: #0c1d38;
+  isolation: isolate;
+}
+
+.pastelBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.blobPink {
+  top: -22%;
+  left: -12%;
+  width: 58vmax;
+  height: 58vmax;
+  background: radial-gradient(circle at center, rgba(252, 214, 228, 0.72) 0%, rgba(252, 214, 228, 0) 68%);
+  animation: heroDriftPink 32s ease-in-out infinite alternate;
+}
+
+.blobPeach {
+  bottom: -24%;
+  left: 14%;
+  width: 54vmax;
+  height: 54vmax;
+  background: radial-gradient(circle at center, rgba(255, 225, 204, 0.65) 0%, rgba(255, 225, 204, 0) 68%);
+  animation: heroDriftPeach 38s ease-in-out infinite alternate;
+}
+
+.blobSky {
+  top: -18%;
+  right: -10%;
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(circle at center, rgba(196, 232, 255, 0.76) 0%, rgba(196, 232, 255, 0) 68%);
+  animation: heroDriftSky 34s ease-in-out infinite alternate;
+}
+
+.blobLavender {
+  bottom: -20%;
+  right: 12%;
+  width: 56vmax;
+  height: 56vmax;
+  background: radial-gradient(circle at center, rgba(218, 210, 252, 0.70) 0%, rgba(218, 210, 252, 0) 68%);
+  animation: heroDriftLavender 40s ease-in-out infinite alternate;
+}
+
+.interactiveCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+@keyframes heroDriftPink {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.06);
+  }
+}
+
+@keyframes heroDriftPeach {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(-4vw, -3vh, 0) scale(1.05);
+  }
+}
+
+@keyframes heroDriftSky {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+
+  100% {
+    transform: translate3d(-5vw, 4vh, 0) scale(0.97);
+  }
+}
+
+@keyframes heroDriftLavender {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+
+  100% {
+    transform: translate3d(4vw, -4vh, 0) scale(1.05);
+  }
+}
+
+@media (max-width: 767px) {
+  .waterSection {
+    margin-top: -155px;
+    z-index: 2;
+    background: transparent;
+  }
+
+  .waterSection::before {
+    content: "";
+    position: absolute;
+    top: 155px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #fbf4f8 0%, #f6f6fb 48%, #f1f7fd 100%);
+  }
+
+  .pastelBackdrop {
+    top: 155px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none !important;
+  }
+}

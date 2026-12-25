@@ -101,7 +101,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-2 px-5 sm:px-6 lg:px-8 py-4 sm:py-5 text-center text-xs text-white/55 sm:flex-row">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-2 px-5 sm:px-6 lg:px-8 pt-4 pb-20 sm:py-5 text-center text-xs text-white/55 sm:flex-row">
           <p className="sm:flex-1 sm:text-left">© {new Date().getFullYear()} {settings.companyName}. All rights reserved.</p>
 
           <p className="sm:flex-1 text-center">

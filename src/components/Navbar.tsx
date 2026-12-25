@@ -395,15 +395,15 @@ export function Navbar() {
         .header-3d.scrolled {
           background: linear-gradient(
             180deg,
-            rgba(255, 255, 255, 0.74) 0%,
-            rgba(255, 255, 255, 0.46) 54%,
-            rgba(255, 255, 255, 0.34) 100%
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0.74) 54%,
+            rgba(255, 255, 255, 0.66) 100%
           );
-          backdrop-filter: blur(22px) saturate(195%);
-          -webkit-backdrop-filter: blur(22px) saturate(195%);
+          backdrop-filter: blur(24px) saturate(195%);
+          -webkit-backdrop-filter: blur(24px) saturate(195%);
           box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.88),
-            inset 0 -1px 0 rgba(255, 255, 255, 0.30),
+            inset 0 1px 0 rgba(255, 255, 255, 0.92),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.40),
             0 10px 32px -6px rgba(12, 29, 56, 0.14);
         }
       `}</style>
