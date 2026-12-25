@@ -134,10 +134,13 @@ export function addLead(lead: Omit<Lead, "id" | "status" | "createdAt">) {
 }
 
 // ---------- Auth ----------
-export function login(email: string, password: string, remember: boolean): boolean {
-  if (email.trim().toLowerCase() !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) return false;
+export function setAuthSession(email: string, remember: boolean) {
   const payload = JSON.stringify({ email, at: Date.now() });
   (remember ? localStorage : sessionStorage).setItem(AUTH_KEY, payload);
+}
+export function login(email: string, password: string, remember: boolean): boolean {
+  if (email.trim().toLowerCase() !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) return false;
+  setAuthSession(email, remember);
   return true;
 }
 export function logout() {

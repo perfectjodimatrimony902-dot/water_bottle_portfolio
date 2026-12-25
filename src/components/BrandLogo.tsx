@@ -21,11 +21,11 @@ export function BrandLogo({ className, imageClassName, withBackground = false }:
       <img
         src={LOGO_PNG}
         alt={LOGO_ALT}
-        width={400}
-        height={120}
+        width={360}
+        height={200}
         decoding="async"
         className={cn(
-          "h-12 w-auto max-w-[min(100%,320px)] object-contain object-left",
+          "h-12 w-auto max-w-[min(100%,320px)] rounded object-contain object-left",
           imageClassName,
           className,
         )}
