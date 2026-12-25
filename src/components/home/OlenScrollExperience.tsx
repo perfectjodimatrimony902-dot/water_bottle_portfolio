@@ -433,10 +433,12 @@ export function OlenScrollExperience() {
       <div className={styles.root}>
         <section className={styles.pinnedStage} aria-label="OLEN Packaged Drinking Water">
           <div className={styles.backdrop} aria-hidden="true">
-            <div className={`${styles.blob} ${styles.blobPink}`} />
-            <div className={`${styles.blob} ${styles.blobPeach}`} />
-            <div className={`${styles.blob} ${styles.blobSky}`} />
-            <div className={`${styles.blob} ${styles.blobLavender}`} />
+            <div className={styles.blobsFade}>
+              <div className={`${styles.blob} ${styles.blobPink}`} />
+              <div className={`${styles.blob} ${styles.blobPeach}`} />
+              <div className={`${styles.blob} ${styles.blobSky}`} />
+              <div className={`${styles.blob} ${styles.blobLavender}`} />
+            </div>
           </div>
 
           <div className={styles.reducedGrid}>
@@ -553,10 +555,12 @@ export function OlenScrollExperience() {
       >
         {/* Drifting luminous gradient backdrop */}
         <div className={styles.backdrop} aria-hidden="true">
-          <div className={`${styles.blob} ${styles.blobPink}`} />
-          <div className={`${styles.blob} ${styles.blobPeach}`} />
-          <div className={`${styles.blob} ${styles.blobSky}`} />
-          <div className={`${styles.blob} ${styles.blobLavender}`} />
+          <div className={styles.blobsFade}>
+            <div className={`${styles.blob} ${styles.blobPink}`} />
+            <div className={`${styles.blob} ${styles.blobPeach}`} />
+            <div className={`${styles.blob} ${styles.blobSky}`} />
+            <div className={`${styles.blob} ${styles.blobLavender}`} />
+          </div>
         </div>
 
         {/* Right-edge vertical certification label */}
