@@ -284,7 +284,7 @@ export default function CareerSectionImagesManager({
               if (file) handleFileSelect(file);
             }}
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center cursor-pointer hover:border-[#1a5276] transition-colors bg-slate-50"
+            className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center cursor-pointer hover:border-[#0752a6] transition-colors bg-slate-50"
           >
             <input
               ref={fileInputRef}

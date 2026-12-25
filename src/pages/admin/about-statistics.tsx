@@ -204,7 +204,7 @@ export default function AdminAboutStatisticsPage() {
       {/* Info Card */}
       <Card className="p-6 mb-6">
         <div className="flex items-start gap-4">
-          <div className="rounded-full bg-blue-50 p-3 text-[#0B5FA5]">
+          <div className="rounded-full bg-blue-50 p-3 text-[#0752a6]">
             <Award className="h-6 w-6" />
           </div>
           <div className="flex-1">
@@ -227,7 +227,7 @@ export default function AdminAboutStatisticsPage() {
             <select
               value={formData.icon}
               onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B5FA5]"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0752a6]"
             >
               {AVAILABLE_ICONS.map((icon) => (
                 <option key={icon} value={icon}>
@@ -282,7 +282,7 @@ export default function AdminAboutStatisticsPage() {
                 type="button"
                 onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}
                 className={`w-12 h-6 rounded-full transition-colors ${
-                  formData.isActive ? "bg-[#2BA84A]" : "bg-slate-300"
+                  formData.isActive ? "bg-[#18a5df]" : "bg-slate-300"
                 }`}
               >
                 <div
@@ -323,7 +323,7 @@ export default function AdminAboutStatisticsPage() {
       {/* Statistics List */}
       {loading ? (
         <div className="text-center py-16 text-slate-500 flex items-center justify-center gap-2">
-          <Loader2 className="h-5 w-5 animate-spin text-[#1a5276]" /> Loading statistics...
+          <Loader2 className="h-5 w-5 animate-spin text-[#0752a6]" /> Loading statistics...
         </div>
       ) : (
         <Card className="p-6">
@@ -346,7 +346,7 @@ export default function AdminAboutStatisticsPage() {
                     }`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 rounded-full bg-[#0B5FA5]/10 flex items-center justify-center text-[#0B5FA5]">
+                      <div className="h-10 w-10 rounded-full bg-[#0752a6]/10 flex items-center justify-center text-[#0752a6]">
                         <span className="text-xs font-bold">{statistic.icon}</span>
                       </div>
                       <div>
@@ -375,7 +375,7 @@ export default function AdminAboutStatisticsPage() {
                         className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
                         title="Edit"
                       >
-                        <Edit2 className="h-4 w-4 text-[#0B5FA5]" />
+                        <Edit2 className="h-4 w-4 text-[#0752a6]" />
                       </button>
                       <button
                         onClick={() => handleDelete(statistic._id!)}

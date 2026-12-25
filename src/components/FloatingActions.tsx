@@ -32,7 +32,7 @@ export function FloatingActions() {
           <a
             href={phoneTel}
             aria-label="Call"
-            className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-full bg-[#1a5276] text-white shadow-lg transition-transform hover:scale-105"
+            className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-full bg-[#0752a6] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#18a5df]"
           >
             <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
           </a>

@@ -18,20 +18,20 @@ export function HomeAbout() {
             Welcome to <strong>Olen Mineral Water</strong> — a trusted Food &amp; Beverages brand dedicated to delivering pure, safe, and refreshing packaged drinking water with added minerals. Operating from Hatkanangale Taluka, Near Sangli Kolhapur Highway, Kolhapur, Maharashtra, we combine modern purification technology with balanced mineral enrichment and strict hygiene standards. Every bottle of Olen Mineral Water is crafted to keep families, businesses, and events hydrated with crisp, dependable quality.
           </p>
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Category</div>
+            <div className="rounded-xl border border-[#0752a6]/20 bg-[#0752a6]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0752a6]">Category</div>
               <div className="font-semibold text-gray-900">Food &amp; Beverages</div>
             </div>
-            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Sub-Category</div>
+            <div className="rounded-xl border border-[#0752a6]/20 bg-[#0752a6]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0752a6]">Sub-Category</div>
               <div className="font-semibold text-gray-900">Drinking Water</div>
             </div>
-            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Product</div>
+            <div className="rounded-xl border border-[#0752a6]/20 bg-[#0752a6]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0752a6]">Product</div>
               <div className="font-semibold text-gray-900">Mineral Water</div>
             </div>
-            <div className="rounded-xl border border-[#0B5FA5]/20 bg-[#0B5FA5]/5 px-3 py-2.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B5FA5]">Location</div>
+            <div className="rounded-xl border border-[#0752a6]/20 bg-[#0752a6]/5 px-3 py-2.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0752a6]">Location</div>
               <div className="font-semibold text-gray-900">Kolhapur, MH</div>
             </div>
           </div>
@@ -48,7 +48,7 @@ export function HomeAbout() {
               src="/images/olen-hero.jpg"
               alt="Olen Mineral Water — Packaged Drinking Water with Added Minerals"
               loading="lazy"
-              className="w-full h-auto object-cover rounded-2xl shadow-xl ring-1 ring-[#1a5276]/20"
+              className="w-full h-auto object-cover rounded-2xl shadow-xl ring-1 ring-[#0752a6]/20"
               style={{ borderRadius: "16px" }}
             />
           </div>

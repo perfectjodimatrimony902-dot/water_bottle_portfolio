@@ -129,7 +129,7 @@ export default function ProjectsPage() {
               <button
                 onClick={() => setSelectedCategory("All")}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === "All"
-                    ? "bg-[#1a5276] text-white"
+                    ? "bg-[#0752a6] text-white"
                     : "bg-gray-100 text-black hover:bg-gray-200"
                   }`}
               >
@@ -140,7 +140,7 @@ export default function ProjectsPage() {
                   key={category}
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === category
-                      ? "bg-[#1a5276] text-white"
+                      ? "bg-[#0752a6] text-white"
                       : "bg-gray-100 text-black hover:bg-gray-200"
                     }`}
                 >
@@ -158,7 +158,7 @@ export default function ProjectsPage() {
                   id="category-filter"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#1a5276] focus:outline-none focus:ring-2 focus:ring-[#1a5276]/20"
+                  className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#0752a6] focus:outline-none focus:ring-2 focus:ring-[#0752a6]/20"
                 >
                   <option value="All">All Categories</option>
                   {categoryNames.map((category) => (
@@ -195,10 +195,10 @@ export default function ProjectsPage() {
                 transition={{ duration: 0.6 }}
                 className="mb-12"
               >
-                <h2 className="text-[32px] font-bold text-[#1a5276]">
+                <h2 className="text-[32px] font-bold text-[#0752a6]">
                   ON-GOING PROJECTS
                 </h2>
-                <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full" />
+                <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full" />
               </motion.div>
 
               <motion.div
@@ -231,10 +231,10 @@ export default function ProjectsPage() {
                   transition={{ duration: 0.6 }}
                   className="mb-12"
                 >
-                  <h2 className="text-[32px] font-bold text-[#1a5276]">
+                  <h2 className="text-[32px] font-bold text-[#0752a6]">
                     UPCOMING PROJECTS
                   </h2>
-                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full" />
+                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full" />
                 </motion.div>
 
                 <motion.div
@@ -264,10 +264,10 @@ export default function ProjectsPage() {
                   transition={{ duration: 0.6 }}
                   className="mb-12"
                 >
-                  <h2 className="text-[32px] font-bold text-[#1a5276]">
+                  <h2 className="text-[32px] font-bold text-[#0752a6]">
                     COMPLETED PROJECTS
                   </h2>
-                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full" />
+                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full" />
                 </motion.div>
 
                 <motion.div
@@ -308,7 +308,7 @@ function ProjectCard({ project, showViewAction = false }: { project: ProjectCard
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4 }}
-      className="group relative rounded-xl bg-white border border-gray-200 shadow-sm overflow-hidden hover:shadow-lg hover:border-[#1a5276]/30 transition-all duration-300"
+      className="group relative rounded-xl bg-white border border-gray-200 shadow-sm overflow-hidden hover:shadow-lg hover:border-[#0752a6]/30 transition-all duration-300"
     >
       {/* Image Section */}
       <div className="relative h-48 w-full bg-gray-100">
@@ -319,8 +319,8 @@ function ProjectCard({ project, showViewAction = false }: { project: ProjectCard
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="flex items-center justify-center h-full w-full bg-gradient-to-br from-[#1a5276]/10 to-[#25a244]/10">
-            <span className="text-4xl font-bold text-[#1a5276]/30">
+          <div className="flex items-center justify-center h-full w-full bg-gradient-to-br from-[#0752a6]/10 to-[#18a5df]/10">
+            <span className="text-4xl font-bold text-[#0752a6]/30">
               {project.projectName.charAt(0)}
             </span>
           </div>
@@ -328,7 +328,7 @@ function ProjectCard({ project, showViewAction = false }: { project: ProjectCard
         {showViewAction && project.status === "Active" && (
           <Link
             href={`/projects/${project.id}`}
-            className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#1a5276] shadow-md transition-colors hover:bg-[#1a5276] hover:text-white"
+            className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#0752a6] shadow-md transition-colors hover:bg-[#0752a6] hover:text-white"
             title="View project details"
           >
             <Eye className="h-4 w-4" />
@@ -338,7 +338,7 @@ function ProjectCard({ project, showViewAction = false }: { project: ProjectCard
 
       {/* Content Section */}
       <div className="p-4">
-        <h3 className="text-[16px] font-bold text-[#1a5276] mb-2 line-clamp-2">
+        <h3 className="text-[16px] font-bold text-[#0752a6] mb-2 line-clamp-2">
           {project.projectName}
         </h3>
 

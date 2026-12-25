@@ -360,7 +360,7 @@ export default function AdminTestimonialsPage() {
                   <button
                     type="button"
                     onClick={() => toggleExpand(t._id!)}
-                    className="mt-1 text-xs font-semibold text-[#1a5276] hover:underline cursor-pointer inline-block"
+                    className="mt-1 text-xs font-semibold text-[#0752a6] hover:underline cursor-pointer inline-block"
                   >
                     {expandedIds[t._id!] ? "Show less" : "Show more"}
                   </button>

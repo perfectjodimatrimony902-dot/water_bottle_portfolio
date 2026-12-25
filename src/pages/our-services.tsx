@@ -161,10 +161,10 @@ export default function OurServicesPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            {/* <span className="inline-block px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#1a5276] bg-[#1a5276]/5 rounded-full mb-4">
+            {/* <span className="inline-block px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0752a6] bg-[#0752a6]/5 rounded-full mb-4">
               Core Services
             </span> */}
-            <h2 className="text-[42px] font-bold text-[#1a5276] leading-tight">
+            <h2 className="text-[42px] font-bold text-[#0752a6] leading-tight">
               Comprehensive Infrastructure Solutions
             </h2>
             <p className="mt-4 text-lg text-black max-w-3xl mx-auto leading-relaxed">
@@ -177,7 +177,7 @@ export default function OurServicesPage() {
               <button
                 onClick={() => setSelectedCategory("All")}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === "All"
-                  ? "bg-[#1a5276] text-white"
+                  ? "bg-[#0752a6] text-white"
                   : "bg-gray-100 text-black hover:bg-gray-200"
                   }`}
               >
@@ -188,7 +188,7 @@ export default function OurServicesPage() {
                   key={category}
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === category
-                    ? "bg-[#1a5276] text-white"
+                    ? "bg-[#0752a6] text-white"
                     : "bg-gray-100 text-black hover:bg-gray-200"
                     }`}
                 >
@@ -206,7 +206,7 @@ export default function OurServicesPage() {
                   id="service-category-filter"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#1a5276] focus:outline-none focus:ring-2 focus:ring-[#1a5276]/20"
+                  className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#0752a6] focus:outline-none focus:ring-2 focus:ring-[#0752a6]/20"
                 >
                   <option value="All">All Categories</option>
                   {categoryNames.map((category) => (
@@ -248,10 +248,10 @@ export default function OurServicesPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#1a5276] bg-[#1a5276]/5 rounded-full mb-4">
+            <span className="inline-block px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0752a6] bg-[#0752a6]/5 rounded-full mb-4">
               OUR EXPERTISE
             </span>
-            <h2 className="text-[42px] font-bold text-[#1a5276] leading-tight">
+            <h2 className="text-[42px] font-bold text-[#0752a6] leading-tight">
               End-to-End Solutions
             </h2>
             <p className="mt-4 text-lg text-black max-w-3xl mx-auto leading-relaxed">
@@ -270,10 +270,10 @@ export default function OurServicesPage() {
                 className="group rounded-xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-[#1a5276] to-[#25a244] text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-[#0752a6] to-[#18a5df] text-white">
                     <Wrench className="h-6 w-6" />
                   </div>
-                  <h3 className="text-[24px] font-bold text-[#1a5276] leading-tight">
+                  <h3 className="text-[24px] font-bold text-[#0752a6] leading-tight">
                     {item.title}
                   </h3>
                 </div>
@@ -283,7 +283,7 @@ export default function OurServicesPage() {
                       key={subItem}
                       className="flex items-start gap-3 text-[15px] leading-7 text-black"
                     >
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#25a244] mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#18a5df] mt-0.5" />
                       <span>{subItem}</span>
                     </li>
                   ))}
@@ -304,10 +304,10 @@ export default function OurServicesPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#1a5276] bg-[#1a5276]/5 rounded-full mb-4">
+            <span className="inline-block px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0752a6] bg-[#0752a6]/5 rounded-full mb-4">
               TECHNOLOGY & TOOLS
             </span>
-            <h2 className="text-[42px] font-bold text-[#1a5276] leading-tight">
+            <h2 className="text-[42px] font-bold text-[#0752a6] leading-tight">
               Advanced Technology Stack
             </h2>
             <p className="mt-4 text-lg text-black max-w-3xl mx-auto leading-relaxed">
@@ -326,10 +326,10 @@ export default function OurServicesPage() {
                 className="group rounded-xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-[#1a5276] to-[#25a244] text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-[#0752a6] to-[#18a5df] text-white">
                     <Cpu className="h-6 w-6" />
                   </div>
-                  <h3 className="text-[24px] font-bold text-[#1a5276] leading-tight">
+                  <h3 className="text-[24px] font-bold text-[#0752a6] leading-tight">
                     {tech.title}
                   </h3>
                 </div>
@@ -339,7 +339,7 @@ export default function OurServicesPage() {
                       key={item}
                       className="flex items-start gap-3 text-[15px] leading-7 text-black"
                     >
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#25a244] mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#18a5df] mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}

@@ -628,7 +628,7 @@ export default function CareersPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="max-w-5xl text-left"
           >
-            <h2 className="text-[30px] md:text-[36px] lg:text-[48px] font-bold text-[#0D3D5C] tracking-wide mb-4">
+            <h2 className="text-[30px] md:text-[36px] lg:text-[48px] font-bold text-[#04356e] tracking-wide mb-4">
               Career Opportunities
             </h2>
             <div className="h-[4px] w-[80px] bg-[#22C55E] rounded-full mb-8" />
@@ -681,14 +681,14 @@ export default function CareersPage() {
             className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
           >
             <div>
-              <h2 className="text-[32px] font-bold text-[#1a5276]">
+              <h2 className="text-[32px] font-bold text-[#0752a6]">
                 Current Openings
               </h2>
-              <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full" />
+              <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full" />
             </div>
             <button
               onClick={openEnquiryModal}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#1a5276] bg-white px-6 py-3 text-sm font-semibold text-[#1a5276] transition-all hover:bg-[#1a5276] hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#0752a6] bg-white px-6 py-3 text-sm font-semibold text-[#0752a6] transition-all hover:bg-[#0752a6] hover:text-white"
             >
               <MessageSquare className="h-4 w-4" />
               Job Enquiry
@@ -711,7 +711,7 @@ export default function CareersPage() {
               animate={{ opacity: 1 }}
               className="flex flex-col items-center justify-center py-16"
             >
-              <Loader2 className="h-12 w-12 animate-spin text-[#1a5276] mb-4" />
+              <Loader2 className="h-12 w-12 animate-spin text-[#0752a6] mb-4" />
               <p className="text-lg text-black">Loading current openings...</p>
             </motion.div>
           ) : jobs.length === 0 ? (
@@ -725,7 +725,7 @@ export default function CareersPage() {
               <p className="text-black mb-6">Please check back later for future opportunities.</p>
               <button
                 onClick={openEnquiryModal}
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#1a5276] to-[#154360] px-6 py-3 text-sm font-semibold text-white transition-all hover:from-[#25a244] hover:to-[#1a5276]"
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#0752a6] to-[#154360] px-6 py-3 text-sm font-semibold text-white transition-all hover:from-[#18a5df] hover:to-[#0752a6]"
               >
                 <MessageSquare className="h-4 w-4" />
                 Submit Job Enquiry
@@ -744,11 +744,11 @@ export default function CareersPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-xl hover:border-[#25a244]/30 transition-all duration-300 hover:-translate-y-1"
+                  className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-xl hover:border-[#18a5df]/30 transition-all duration-300 hover:-translate-y-1"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold text-[#1a5276] group-hover:text-[#25a244] transition-colors">
+                      <h3 className="text-xl font-bold text-[#0752a6] group-hover:text-[#18a5df] transition-colors">
                         {job.title}
                       </h3>
                       <p className="text-sm text-black mt-1">{job.department}</p>
@@ -760,27 +760,27 @@ export default function CareersPage() {
 
                   <div className="space-y-3 mb-4">
                     <div className="flex items-center gap-2 text-sm text-black">
-                      <MapPin className="h-4 w-4 text-[#1a5276]" />
+                      <MapPin className="h-4 w-4 text-[#0752a6]" />
                       <span>{job.location}</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-black">
-                      <Briefcase className="h-4 w-4 text-[#1a5276]" />
+                      <Briefcase className="h-4 w-4 text-[#0752a6]" />
                       <span>{job.employmentType}</span>
                     </div>
                     {job.experienceRequired && (
                       <div className="flex items-center gap-2 text-sm text-black">
-                        <Clock className="h-4 w-4 text-[#1a5276]" />
+                        <Clock className="h-4 w-4 text-[#0752a6]" />
                         <span>{job.experienceRequired}</span>
                       </div>
                     )}
                     {job.numberOfOpenings && (
                       <div className="flex items-center gap-2 text-sm text-black">
-                        <Users className="h-4 w-4 text-[#1a5276]" />
+                        <Users className="h-4 w-4 text-[#0752a6]" />
                         <span>{job.numberOfOpenings} opening{job.numberOfOpenings > 1 ? 's' : ''}</span>
                       </div>
                     )}
                     <div className="flex items-center gap-2 text-sm text-black">
-                      <Calendar className="h-4 w-4 text-[#1a5276]" />
+                      <Calendar className="h-4 w-4 text-[#0752a6]" />
                       <span>Deadline: {formatDate(job.applicationDeadline)}</span>
                     </div>
                   </div>
@@ -793,7 +793,7 @@ export default function CareersPage() {
 
                   <button
                     onClick={() => openApplicationModal(job)}
-                    className="w-full bg-gradient-to-r from-[#1a5276] to-[#154360] text-white py-3 px-4 rounded-lg font-semibold hover:from-[#25a244] hover:to-[#1a5276] transition-all duration-300 group-hover:shadow-lg"
+                    className="w-full bg-gradient-to-r from-[#0752a6] to-[#154360] text-white py-3 px-4 rounded-lg font-semibold hover:from-[#18a5df] hover:to-[#0752a6] transition-all duration-300 group-hover:shadow-lg"
                   >
                     Apply Now
                   </button>
@@ -814,7 +814,7 @@ export default function CareersPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-[30px] md:text-[36px] lg:text-[48px] font-bold text-[#0D3D5C] tracking-wide mb-4">
+            <h2 className="text-[30px] md:text-[36px] lg:text-[48px] font-bold text-[#04356e] tracking-wide mb-4">
               Learn Beyond Work
             </h2>
           </motion.div>
@@ -856,7 +856,7 @@ export default function CareersPage() {
 
             <div className="h-[4px] w-[80px] bg-[#22C55E] rounded-full mb-8" />
 
-            <h3 className="text-[26px] font-semibold text-[#0D3D5C] mb-6">
+            <h3 className="text-[26px] font-semibold text-[#04356e] mb-6">
               A Special Place to Learn and Grow
             </h3>
 
@@ -893,9 +893,9 @@ export default function CareersPage() {
                 className="inline-flex items-center gap-4 bg-blue-50 hover:bg-blue-100 rounded-2xl px-4 py-2 transition-all duration-300 group shadow-md hover:shadow-lg"
               >
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-blue-200 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <Mail className="w-6 h-6 text-[#1a5276]" />
+                  <Mail className="w-6 h-6 text-[#0752a6]" />
                 </div>
-                <span className="text-[#1a5276] font-semibold text-lg">hr@khminfra.com</span>
+                <span className="text-[#0752a6] font-semibold text-lg">hr@khminfra.com</span>
               </a>
             </div>
           </motion.div>
@@ -916,7 +916,7 @@ export default function CareersPage() {
                   transition={{ duration: 0.6 }}
                   className="text-center mb-12"
                 >
-                  <h2 className="text-[32px] font-bold text-[#1a5276]">
+                  <h2 className="text-[32px] font-bold text-[#0752a6]">
                     {careerContent.recruitmentProcess.section.title}
                   </h2>
                   {careerContent.recruitmentProcess.section.description && (
@@ -924,7 +924,7 @@ export default function CareersPage() {
                       {careerContent.recruitmentProcess.section.description}
                     </p>
                   )}
-                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full mx-auto" />
+                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full mx-auto" />
                 </motion.div>
 
                 {/* Interview Images Grid */}
@@ -992,11 +992,11 @@ export default function CareersPage() {
                       className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex-shrink-0 bg-white rounded-2xl p-6 shadow-sm border border-slate-200"
                     >
                       <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-r from-[#1a5276] to-[#25a244] text-white flex items-center justify-center font-bold text-lg">
+                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-r from-[#0752a6] to-[#18a5df] text-white flex items-center justify-center font-bold text-lg">
                           {step.stepNumber}
                         </div>
                         <div className="flex-1">
-                          <h3 className="text-lg font-semibold text-[#1a5276] mb-2">{step.title}</h3>
+                          <h3 className="text-lg font-semibold text-[#0752a6] mb-2">{step.title}</h3>
                           <p className="text-sm text-slate-600 whitespace-pre-wrap">{step.description}</p>
                         </div>
                       </div>
@@ -1018,7 +1018,7 @@ export default function CareersPage() {
                   transition={{ duration: 0.6 }}
                   className="text-center mb-12"
                 >
-                  <h2 className="text-[32px] font-bold text-[#1a5276]">
+                  <h2 className="text-[32px] font-bold text-[#0752a6]">
                     {careerContent.benefits.section.title}
                   </h2>
                   {careerContent.benefits.section.description && (
@@ -1026,7 +1026,7 @@ export default function CareersPage() {
                       {careerContent.benefits.section.description}
                     </p>
                   )}
-                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full mx-auto" />
+                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full mx-auto" />
                 </motion.div>
 
                 <div className={`grid gap-6 ${careerContent.benefits.items.length === 2 ? 'md:grid-cols-2' :
@@ -1047,12 +1047,12 @@ export default function CareersPage() {
                           <img src={benefit.iconUrl} alt="" className="w-20 h-20 object-contain" />
                         </div>
                       )}
-                      <h3 className="text-xl font-semibold text-[#1a5276] mb-4">{benefit.title}</h3>
+                      <h3 className="text-xl font-semibold text-[#0752a6] mb-4">{benefit.title}</h3>
                       <p className="text-sm text-slate-600 mb-6 flex-1 whitespace-pre-wrap">{benefit.description}</p>
                       {benefit.buttonText && benefit.buttonLink && (
                         <a
                           href={benefit.buttonLink}
-                          className="inline-block text-sm font-semibold text-[#1a5276] hover:text-[#25a244] transition-colors mt-auto"
+                          className="inline-block text-sm font-semibold text-[#0752a6] hover:text-[#18a5df] transition-colors mt-auto"
                         >
                           {benefit.buttonText} →
                         </a>
@@ -1067,7 +1067,7 @@ export default function CareersPage() {
           {/* Protect Yourself from Recruitment Fraud Section */}
           <section className="py-24 lg:py-10 bg-white">
             <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-              <h2 className="text-[36px] font-semibold text-[#0D3D5C] mb-[60px]">
+              <h2 className="text-[36px] font-semibold text-[#04356e] mb-[60px]">
                 Protect Yourself from Recruitment Fraud
               </h2>
 
@@ -1078,12 +1078,12 @@ export default function CareersPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.1 }}
-                  className="bg-white rounded-[20px] p-6 border-t-4 border-t-[#0D3D5C] border border-gray-200 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col h-[500px] overflow-hidden"
+                  className="bg-white rounded-[20px] p-6 border-t-4 border-t-[#04356e] border border-gray-200 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col h-[500px] overflow-hidden"
                 >
                   <div className="w-[64px] h-[64px] bg-blue-50 rounded-full flex items-center justify-center mb-4 mx-auto">
-                    <Mail className="w-[30px] h-[30px] text-[#0D3D5C]" />
+                    <Mail className="w-[30px] h-[30px] text-[#04356e]" />
                   </div>
-                  <h3 className="text-[24px] font-bold text-[#0D3D5C] mb-4">
+                  <h3 className="text-[24px] font-bold text-[#04356e] mb-4">
                     Official Communication Channels
                   </h3>
                   <p className="text-[16px] leading-[1.6] text-[#4B5563] mb-4">
@@ -1115,12 +1115,12 @@ export default function CareersPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.2 }}
-                  className="bg-white rounded-[20px] p-6 border-t-4 border-t-[#0D3D5C] border border-gray-200 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col h-[500px] overflow-hidden"
+                  className="bg-white rounded-[20px] p-6 border-t-4 border-t-[#04356e] border border-gray-200 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col h-[500px] overflow-hidden"
                 >
                   <div className="w-[64px] h-[64px] bg-blue-50 rounded-full flex items-center justify-center mb-4 mx-auto">
-                    <Monitor className="w-[30px] h-[30px] text-[#0D3D5C]" />
+                    <Monitor className="w-[30px] h-[30px] text-[#04356e]" />
                   </div>
-                  <h3 className="text-[24px] font-bold text-[#0D3D5C] mb-4">
+                  <h3 className="text-[24px] font-bold text-[#04356e] mb-4">
                     Secure Job Offers
                   </h3>
                   <p className="text-[16px] leading-[1.6] text-[#4B5563] mb-4">
@@ -1139,12 +1139,12 @@ export default function CareersPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.3 }}
-                  className="bg-white rounded-[20px] p-6 border-t-4 border-t-[#0D3D5C] border border-gray-200 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col h-[500px] overflow-hidden"
+                  className="bg-white rounded-[20px] p-6 border-t-4 border-t-[#04356e] border border-gray-200 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 flex flex-col h-[500px] overflow-hidden"
                 >
                   <div className="w-[64px] h-[64px] bg-blue-50 rounded-full flex items-center justify-center mb-4 mx-auto">
-                    <AlertTriangle className="w-[30px] h-[30px] text-[#0D3D5C]" />
+                    <AlertTriangle className="w-[30px] h-[30px] text-[#04356e]" />
                   </div>
-                  <h3 className="text-[24px] font-bold text-[#0D3D5C] mb-4">
+                  <h3 className="text-[24px] font-bold text-[#04356e] mb-4">
                     No Payment Required
                   </h3>
                   <p className="text-[16px] leading-[1.6] text-[#4B5563] mb-4">
@@ -1171,7 +1171,7 @@ export default function CareersPage() {
                   transition={{ duration: 0.6 }}
                   className="text-center mb-12"
                 >
-                  <h2 className="text-[32px] font-bold text-[#1a5276]">
+                  <h2 className="text-[32px] font-bold text-[#0752a6]">
                     {careerContent.faqs.section.title}
                   </h2>
                   {careerContent.faqs.section.description && (
@@ -1179,7 +1179,7 @@ export default function CareersPage() {
                       {careerContent.faqs.section.description}
                     </p>
                   )}
-                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#25a244] to-[#1a5276] rounded-full mx-auto" />
+                  <div className="mt-3 h-1 w-16 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full mx-auto" />
                 </motion.div>
 
                 <div className="space-y-4">
@@ -1196,7 +1196,7 @@ export default function CareersPage() {
                         onClick={() => setExpandedFaq(expandedFaq === faq._id ? null : faq._id)}
                         className="w-full px-6 py-4 flex items-center justify-between text-left"
                       >
-                        <h3 className="font-semibold text-[#1a5276]">{faq.question}</h3>
+                        <h3 className="font-semibold text-[#0752a6]">{faq.question}</h3>
                         {expandedFaq === faq._id ? (
                           <Minus className="h-5 w-5 text-slate-400" />
                         ) : (
@@ -1248,14 +1248,14 @@ export default function CareersPage() {
             >
               <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-3 sm:px-4 md:px-6 py-3 sm:py-4 flex items-center justify-between shadow-sm">
                 <div>
-                  <h3 id="modal-title" className="text-2xl font-bold text-[#1a5276]">Apply for Position</h3>
+                  <h3 id="modal-title" className="text-2xl font-bold text-[#0752a6]">Apply for Position</h3>
                   {selectedJob && (
                     <p className="text-sm text-black mt-1">{selectedJob.title} - {selectedJob.department}</p>
                   )}
                 </div>
                 <button
                   onClick={closeApplicationModal}
-                  className="p-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1a5276]"
+                  className="p-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0752a6]"
                   aria-label="Close modal"
                 >
                   <X className="h-5 w-5 text-black" />
@@ -1274,7 +1274,7 @@ export default function CareersPage() {
                     <p className="text-black mb-6">Thank you for applying. Our HR team will review your application and contact you if shortlisted.</p>
                     <button
                       onClick={closeApplicationModal}
-                      className="bg-gradient-to-r from-[#1a5276] to-[#154360] text-white py-3 px-8 rounded-lg font-semibold hover:from-[#25a244] hover:to-[#1a5276] transition-all duration-300"
+                      className="bg-gradient-to-r from-[#0752a6] to-[#154360] text-white py-3 px-8 rounded-lg font-semibold hover:from-[#18a5df] hover:to-[#0752a6] transition-all duration-300"
                     >
                       Close
                     </button>
@@ -1298,7 +1298,7 @@ export default function CareersPage() {
                           name="fullName"
                           value={formData.fullName}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="Enter your full name"
                         />
                       </div>
@@ -1312,7 +1312,7 @@ export default function CareersPage() {
                           name="email"
                           value={formData.email}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="your.email@example.com"
                         />
                       </div>
@@ -1326,7 +1326,7 @@ export default function CareersPage() {
                           name="phoneNumber"
                           value={formData.phoneNumber}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="+91 98765 43210"
                         />
                       </div>
@@ -1340,7 +1340,7 @@ export default function CareersPage() {
                           name="currentLocation"
                           value={formData.currentLocation}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="City, State"
                         />
                       </div>
@@ -1354,7 +1354,7 @@ export default function CareersPage() {
                           name="totalExperience"
                           value={formData.totalExperience}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="e.g., 5 years"
                         />
                       </div>
@@ -1368,7 +1368,7 @@ export default function CareersPage() {
                           name="currentCompany"
                           value={formData.currentCompany}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="Company name"
                         />
                       </div>
@@ -1382,7 +1382,7 @@ export default function CareersPage() {
                           name="currentDesignation"
                           value={formData.currentDesignation}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="Job title"
                         />
                       </div>
@@ -1396,7 +1396,7 @@ export default function CareersPage() {
                           name="expectedSalary"
                           value={formData.expectedSalary}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="e.g., AED 15,000 - 20,000"
                         />
                       </div>
@@ -1413,7 +1413,7 @@ export default function CareersPage() {
                           name="linkedinUrl"
                           value={formData.linkedinUrl}
                           onChange={handleInputChange}
-                          className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="https://linkedin.com/in/yourprofile"
                         />
                       </div>
@@ -1436,13 +1436,13 @@ export default function CareersPage() {
                           htmlFor="resume-upload"
                           className={`flex flex-col items-center justify-center gap-3 px-4 py-10 border-2 border-dashed rounded-xl cursor-pointer transition-all ${formData.resumeUrl
                               ? 'border-green-500 bg-green-50 hover:bg-green-100'
-                              : 'border-gray-300 hover:border-[#1a5276] hover:bg-gray-50'
+                              : 'border-gray-300 hover:border-[#0752a6] hover:bg-gray-50'
                             } ${uploading || submitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                         >
                           <div className="flex flex-col items-center gap-2">
                             {uploading ? (
                               <>
-                                <Loader2 className="h-8 w-8 text-[#1a5276] animate-spin" />
+                                <Loader2 className="h-8 w-8 text-[#0752a6] animate-spin" />
                                 <span className="text-sm font-medium text-black">Uploading...</span>
                               </>
                             ) : formData.resumeUrl ? (
@@ -1476,7 +1476,7 @@ export default function CareersPage() {
                         value={formData.coverLetter}
                         onChange={handleInputChange}
                         rows={4}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent resize-none"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent resize-none"
                         placeholder="Tell us why you're interested in this position and what makes you a great fit..."
                       />
                     </div>
@@ -1492,7 +1492,7 @@ export default function CareersPage() {
                       <button
                         onClick={handleSubmitApplication}
                         disabled={submitting || uploading || !formData.resumeUrl}
-                        className="w-full sm:flex-1 bg-gradient-to-r from-[#1a5276] to-[#154360] text-white py-3 px-6 rounded-lg font-semibold hover:from-[#25a244] hover:to-[#1a5276] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                        className="w-full sm:flex-1 bg-gradient-to-r from-[#0752a6] to-[#154360] text-white py-3 px-6 rounded-lg font-semibold hover:from-[#18a5df] hover:to-[#0752a6] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                       >
                         {submitting ? (
                           <>
@@ -1535,7 +1535,7 @@ export default function CareersPage() {
             >
               <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-3 sm:px-4 md:px-6 py-3 sm:py-4 flex items-center justify-between">
                 <div>
-                  <h3 id="enquiry-modal-title" className="text-2xl font-bold text-[#1a5276]">Job Enquiry</h3>
+                  <h3 id="enquiry-modal-title" className="text-2xl font-bold text-[#0752a6]">Job Enquiry</h3>
                   <p className="text-sm text-black mt-1">Share your details and we will contact you when a suitable role opens.</p>
                 </div>
                 <button
@@ -1555,7 +1555,7 @@ export default function CareersPage() {
                     <p className="text-black mb-6">Thank you for your interest. Our HR team will review your enquiry and get in touch.</p>
                     <button
                       onClick={closeEnquiryModal}
-                      className="bg-gradient-to-r from-[#1a5276] to-[#154360] text-white py-3 px-8 rounded-lg font-semibold hover:from-[#25a244] hover:to-[#1a5276] transition-all duration-300"
+                      className="bg-gradient-to-r from-[#0752a6] to-[#154360] text-white py-3 px-8 rounded-lg font-semibold hover:from-[#18a5df] hover:to-[#0752a6] transition-all duration-300"
                     >
                       Close
                     </button>
@@ -1579,7 +1579,7 @@ export default function CareersPage() {
                           name="fullName"
                           value={enquiryForm.fullName}
                           onChange={handleEnquiryInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="Enter your full name"
                         />
                       </div>
@@ -1592,7 +1592,7 @@ export default function CareersPage() {
                           name="email"
                           value={enquiryForm.email}
                           onChange={handleEnquiryInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="your.email@example.com"
                         />
                       </div>
@@ -1605,7 +1605,7 @@ export default function CareersPage() {
                           name="phoneNumber"
                           value={enquiryForm.phoneNumber}
                           onChange={handleEnquiryInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="+91 98765 43210"
                         />
                       </div>
@@ -1618,7 +1618,7 @@ export default function CareersPage() {
                           name="departmentInterested"
                           value={enquiryForm.departmentInterested}
                           onChange={handleEnquiryInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="e.g. Civil Engineering, Project Manager"
                         />
                       </div>
@@ -1629,7 +1629,7 @@ export default function CareersPage() {
                           name="totalExperience"
                           value={enquiryForm.totalExperience}
                           onChange={handleEnquiryInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="e.g. 5 years"
                         />
                       </div>
@@ -1640,7 +1640,7 @@ export default function CareersPage() {
                           name="currentLocation"
                           value={enquiryForm.currentLocation}
                           onChange={handleEnquiryInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent"
                           placeholder="City, State"
                         />
                       </div>
@@ -1655,7 +1655,7 @@ export default function CareersPage() {
                         value={enquiryForm.message}
                         onChange={handleEnquiryInputChange}
                         rows={4}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1a5276] focus:border-transparent resize-none"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent resize-none"
                         placeholder="Tell us about your skills, preferred role, and why you want to join KHM..."
                       />
                     </div>
@@ -1674,12 +1674,12 @@ export default function CareersPage() {
                         htmlFor="enquiry-resume-upload"
                         className={`flex flex-col items-center justify-center gap-3 px-4 py-8 border-2 border-dashed rounded-xl cursor-pointer transition-all ${enquiryForm.resumeUrl
                             ? 'border-green-500 bg-green-50'
-                            : 'border-gray-300 hover:border-[#1a5276] hover:bg-gray-50'
+                            : 'border-gray-300 hover:border-[#0752a6] hover:bg-gray-50'
                           } ${enquiryUploading || enquirySubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                       >
                         {enquiryUploading ? (
                           <>
-                            <Loader2 className="h-8 w-8 text-[#1a5276] animate-spin" />
+                            <Loader2 className="h-8 w-8 text-[#0752a6] animate-spin" />
                             <span className="text-sm text-black">Uploading...</span>
                           </>
                         ) : enquiryForm.resumeUrl ? (
@@ -1707,7 +1707,7 @@ export default function CareersPage() {
                       <button
                         onClick={handleSubmitEnquiry}
                         disabled={enquirySubmitting || enquiryUploading}
-                        className="w-full sm:flex-1 bg-gradient-to-r from-[#1a5276] to-[#154360] text-white py-3 px-6 rounded-lg font-semibold hover:from-[#25a244] hover:to-[#1a5276] transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="w-full sm:flex-1 bg-gradient-to-r from-[#0752a6] to-[#154360] text-white py-3 px-6 rounded-lg font-semibold hover:from-[#18a5df] hover:to-[#0752a6] transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
                       >
                         {enquirySubmitting ? (
                           <>

@@ -108,7 +108,7 @@ function QuoteInquiryDialog({
               ))}
             </select>
             <textarea name="message" required rows={3} placeholder="Message" className="rounded-md border px-3 py-2 text-sm resize-none" />
-            <button type="submit" className="rounded-md bg-[#1a5276] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#154360]">
+            <button type="submit" className="rounded-md bg-[#0752a6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#04356e]">
               Send Enquiry
             </button>
           </form>
@@ -134,14 +134,11 @@ export function Navbar() {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteService, setQuoteService] = useState("Consultation");
   const [scrolled, setScrolled] = useState(false);
-  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
-  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [mediaDropdownOpen, setMediaDropdownOpen] = useState(false);
   const [mobileMediaOpen, setMobileMediaOpen] = useState(false);
   const [careersDropdownOpen, setCareersDropdownOpen] = useState(false);
   const [mobileCareersOpen, setMobileCareersOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const mediaDropdownRef = useRef<HTMLDivElement>(null);
   const careersDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -190,50 +187,12 @@ export function Navbar() {
   const isCompanyActive = pathname.startsWith("/about");
   const isMediaActive = pathname === "/media-and-resources";
 
-  // Dropdown menu items for About Us
-  const aboutDropdownItems = [
-    { id: "logo-representation", label: "Logo Representation" },
-    { id: "life-at-khm", label: "Life at Olen" },
-    { id: "our-vision", label: "Our Vision, Our Mission, Meet Our Team" },
-  ];
-
   // Dropdown menu items for Careers
   const careersDropdownItems = [
     { id: "career-opportunities", label: "Career Opportunities" },
     { id: "learn-beyond-work", label: "Learn Beyond Work" },
     { id: "recruitment-process", label: "Recruitment Process" },
   ];
-
-  // Handle dropdown item click with smooth scrolling
-  const handleDropdownItemClick = (sectionId: string) => {
-    setAboutDropdownOpen(false);
-    
-    if (pathname === "/about") {
-      // Already on About page, just scroll
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const navbarHeight = headerRef.current?.offsetHeight || 90;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 20;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-          
-          // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#69B345]", "ring-offset-2");
-          setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#69B345]", "ring-offset-2");
-          }, 1500);
-        }
-      }, 100);
-    } else {
-      // Navigate to About page with hash
-      navigate(`/about#${sectionId}`);
-    }
-  };
 
   // Handle careers dropdown item click with smooth scrolling
   const handleCareersDropdownItemClick = (sectionId: string) => {
@@ -254,9 +213,9 @@ export function Navbar() {
           });
           
           // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#69B345]", "ring-offset-2");
+          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
           setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#69B345]", "ring-offset-2");
+            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
           }, 1500);
         }
       }, 100);
@@ -285,9 +244,9 @@ export function Navbar() {
           });
           
           // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#69B345]", "ring-offset-2");
+          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
           setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#69B345]", "ring-offset-2");
+            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
           }, 1500);
         }
       }, 100);
@@ -314,9 +273,9 @@ export function Navbar() {
           });
           
           // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#69B345]", "ring-offset-2");
+          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
           setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#69B345]", "ring-offset-2");
+            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
           }, 1500);
         }
       }, 300);
@@ -340,9 +299,9 @@ export function Navbar() {
           });
           
           // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#69B345]", "ring-offset-2");
+          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
           setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#69B345]", "ring-offset-2");
+            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
           }, 1500);
         }
       }, 300);
@@ -366,21 +325,18 @@ export function Navbar() {
           });
           
           // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#69B345]", "ring-offset-2");
+          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
           setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#69B345]", "ring-offset-2");
+            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
           }, 1500);
         }
       }, 300);
     }
   }, [pathname]);
 
-  // Close dropdown when clicking outside (About + Media + Careers)
+  // Close dropdown when clicking outside (Media + Careers)
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setAboutDropdownOpen(false);
-      }
       if (mediaDropdownRef.current && !mediaDropdownRef.current.contains(event.target as Node)) {
         setMediaDropdownOpen(false);
       }
@@ -389,14 +345,14 @@ export function Navbar() {
       }
     };
 
-    if (aboutDropdownOpen || mediaDropdownOpen || careersDropdownOpen) {
+    if (mediaDropdownOpen || careersDropdownOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [aboutDropdownOpen, mediaDropdownOpen, careersDropdownOpen]);
+  }, [mediaDropdownOpen, careersDropdownOpen]);
 
   const openQuote = useCallback((service: string) => {
     setQuoteService(service);
@@ -424,23 +380,23 @@ export function Navbar() {
         }
         /* Hover — light preview of the active button */
         .nav-link-3d:hover {
-          color: #1a4a6b;
-          background: rgba(26,74,107,0.08);
+          color: #0752a6;
+          background: rgba(7,82,166,0.08);
           transform: translateY(-1px);
         }
         /* Active — full button-style matching Contact Us */
         .nav-link-3d.active {
           color: #fff;
           font-weight: 600;
-          background: linear-gradient(135deg, #1a4a6b 0%, #2d6a8f 50%, #1a4a6b 100%);
+          background: linear-gradient(135deg, #0752a6 0%, #18a5df 100%);
           box-shadow:
-            0 3px 10px rgba(26,74,107,0.35),
-            inset 0 1px 0 rgba(255,255,255,0.18),
-            inset 0 -1px 0 rgba(0,0,0,0.15);
+            0 3px 10px rgba(7,82,166,0.35),
+            inset 0 1px 0 rgba(255,255,255,0.22),
+            inset 0 -1px 0 rgba(0,0,0,0.12);
           transform: none;
         }
         .nav-link-3d.active:hover {
-          background: linear-gradient(135deg, #1f5580 0%, #2d6a8f 50%, #1f5580 100%);
+          background: linear-gradient(135deg, #04356e 0%, #0752a6 60%, #18a5df 100%);
           transform: translateY(-1px);
         }
 
@@ -454,11 +410,11 @@ export function Navbar() {
           font-weight: 700;
           color: #fff;
           border-radius: 8px;
-          background: linear-gradient(135deg, #1a3a5c 0%, #2a5f8a 50%, #1a3a5c 100%);
-          border: 1px solid rgba(255,255,255,0.15);
+          background: linear-gradient(135deg, #04356e 0%, #0752a6 55%, #18a5df 100%);
+          border: 1px solid rgba(255,255,255,0.18);
           box-shadow:
-            0 4px 15px rgba(0,0,0,0.3),
-            inset 0 1px 0 rgba(255,255,255,0.1);
+            0 4px 15px rgba(7,82,166,0.3),
+            inset 0 1px 0 rgba(255,255,255,0.15);
           transition: all 0.2s cubic-bezier(.4,0,.2,1);
           text-decoration: none;
           cursor: pointer;
@@ -466,20 +422,20 @@ export function Navbar() {
           letter-spacing: 0.01em;
         }
         .cta-btn-3d:hover {
-          background: linear-gradient(135deg, #1f4a72 0%, #2f6fa0 50%, #1f4a72 100%);
+          background: linear-gradient(135deg, #0752a6 0%, #0b66c3 50%, #18a5df 100%);
           transform: translateY(-1px);
           box-shadow:
-            0 6px 20px rgba(0,0,0,0.35),
-            inset 0 1px 0 rgba(255,255,255,0.15);
+            0 6px 20px rgba(7,82,166,0.38),
+            inset 0 1px 0 rgba(255,255,255,0.2);
         }
         .cta-btn-3d:active {
           transform: translateY(1px);
           box-shadow:
-            0 2px 6px rgba(0,0,0,0.25),
+            0 2px 6px rgba(4,53,110,0.25),
             inset 0 2px 4px rgba(0,0,0,0.2);
         }
         .cta-btn-3d.active-page {
-          background: linear-gradient(135deg, #0d2e4a 0%, #1a4a6b 100%);
+          background: linear-gradient(135deg, #04356e 0%, #0752a6 100%);
         }
 
         /* ── Header shell ── */
@@ -488,10 +444,10 @@ export function Navbar() {
           top: 0;
           z-index: 200;
           width: 100%;
-          border-top: 1px solid transparent;
+          border-top: 3px solid transparent;
           background-image:
             linear-gradient(white, white),
-            linear-gradient(90deg, transparent 10%, #f5c518 50%, transparent 90%);
+            linear-gradient(90deg, #0752a6 0%, #18a5df 50%, #0752a6 100%);
           background-origin: border-box;
           background-clip: padding-box, border-box;
           transition: background-color 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
@@ -534,51 +490,12 @@ export function Navbar() {
                   Home
                 </Link>
                 
-                {/* About Us with Dropdown */}
-                <div className="relative" ref={dropdownRef}>
-                  <button
-                    className={cn(
-                      "nav-link-3d",
-                      isCompanyActive && "active"
-                    )}
-                    onClick={() => {
-                      navigate("/about");
-                      setAboutDropdownOpen(true);
-                    }}
-                    onMouseEnter={() => setAboutDropdownOpen(true)}
-                    aria-expanded={aboutDropdownOpen}
-                    aria-haspopup="true"
-                  >
-                    About Us
-                  </button>
-                  
-                  {/* Dropdown Menu */}
-                  <AnimatePresence>
-                    {aboutDropdownOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
-                        className="absolute left-0 top-full mt-2 min-w-[260px] rounded-[14px] bg-white shadow-[0_10px_40px_rgba(13,61,92,0.15)] border border-[#E5E7EB] p-3 z-50"
-                        onMouseLeave={() => setAboutDropdownOpen(false)}
-                      >
-                        {aboutDropdownItems.map((item) => (
-                          <button
-                            key={item.id}
-                            onClick={() => handleDropdownItemClick(item.id)}
-                            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-[#F0FDF4] hover:text-[#0d3d5c] group"
-                          >
-                            <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#69B345]" />
-                            <span className="text-sm font-medium text-gray-700 group-hover:text-[#0d3d5c]">
-                              {item.label}
-                            </span>
-                          </button>
-                        ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                <Link
+                  to="/about"
+                  className={cn("nav-link-3d", isCompanyActive && "active")}
+                >
+                  About Us
+                </Link>
                 
                 <Link
                   to="/our-services"
@@ -616,12 +533,12 @@ export function Navbar() {
                         className="absolute left-0 top-full mt-2 min-w-[220px] rounded-[14px] bg-white shadow-[0_10px_40px_rgba(13,61,92,0.15)] border border-[#E5E7EB] p-2 z-50"
                         onMouseLeave={() => setMediaDropdownOpen(false)}
                       >
-                        <button onClick={() => handleMediaDropdownItemClick("gallery")} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#F0FDF4] hover:text-[#0d3d5c] group">
-                          <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#69B345]" />
+                        <button onClick={() => handleMediaDropdownItemClick("gallery")} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#e8f3ff] hover:text-[#0752a6] group">
+                          <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#18a5df]" />
                           <span>Gallery</span>
                         </button>
-                        <button onClick={() => handleMediaDropdownItemClick("media")} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#F0FDF4] hover:text-[#0d3d5c] group">
-                          <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#69B345]" />
+                        <button onClick={() => handleMediaDropdownItemClick("media")} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#e8f3ff] hover:text-[#0752a6] group">
+                          <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#18a5df]" />
                           <span>Media</span>
                         </button>
                       </motion.div>
@@ -668,10 +585,10 @@ export function Navbar() {
                           <button
                             key={item.id}
                             onClick={() => handleCareersDropdownItemClick(item.id)}
-                            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-[#F0FDF4] hover:text-[#0d3d5c] group"
+                            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-[#e8f3ff] hover:text-[#0752a6] group"
                           >
-                            <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:rotate-0 group-hover:text-[#69B345]" />
-                            <span className="text-sm font-medium text-gray-700 group-hover:text-[#0d3d5c]">
+                            <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:rotate-0 group-hover:text-[#18a5df]" />
+                            <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">
                               {item.label}
                             </span>
                           </button>
@@ -697,7 +614,7 @@ export function Navbar() {
             <div className="flex items-center gap-2 lg:hidden">
               <a
                 href={phoneTel}
-                className="grid h-9 w-9 place-items-center rounded-lg text-[#1a5276] hover:bg-[#1a5276]/5 transition-colors"
+                className="grid h-9 w-9 place-items-center rounded-lg text-[#0752a6] hover:bg-[#0752a6]/5 transition-colors"
                 aria-label="Call"
               >
                 <Phone className="h-5 w-5" />
@@ -707,7 +624,7 @@ export function Navbar() {
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
-                className="grid h-10 w-10 place-items-center rounded-xl text-[#1a5276] transition-all hover:bg-[#1a5276]/8"
+                className="grid h-10 w-10 place-items-center rounded-xl text-[#0752a6] transition-all hover:bg-[#0752a6]/8"
                 style={{
                   background: "rgba(26,82,118,0.06)",
                   border: "1px solid rgba(26,82,118,0.12)",
@@ -758,59 +675,7 @@ export function Navbar() {
                 <div className="flex-1 overflow-y-auto py-2">
                   <MobileNavLink to="/" label="Home" onNavigate={() => setMobileOpen(false)} active={isActive("/")} />
                   
-                  {/* About Us with Accordion */}
-                  <div className="px-4 py-2">
-                    <button
-                      onClick={() => {
-                        navigate("/about");
-                        setMobileAboutOpen(!mobileAboutOpen);
-                      }}
-                      className={cn(
-                        "flex w-full items-center justify-between px-5 py-4 text-sm font-medium transition-all duration-200 rounded-xl",
-                        isCompanyActive ? "text-[#1a5276] font-semibold bg-white shadow-md" : "text-gray-700 hover:text-[#1a5276] hover:bg-white hover:shadow-md"
-                      )}
-                      style={
-                        isCompanyActive
-                          ? { borderLeft: "4px solid #1a5276" }
-                          : { borderLeft: "4px solid transparent" }
-                      }
-                    >
-                      <span>About Us</span>
-                      <ChevronDown className={cn("h-4 w-4 text-gray-600 transition-transform duration-200", mobileAboutOpen && "rotate-180")} />
-                    </button>
-                    
-                    <AnimatePresence>
-                      {mobileAboutOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="py-2 pl-4 space-y-2">
-                            {aboutDropdownItems.map((item) => (
-                              <Link
-                                key={item.id}
-                                to={`/about#${item.id}`}
-                                onClick={() => {
-                                  setMobileOpen(false);
-                                  setMobileAboutOpen(false);
-                                  handleDropdownItemClick(item.id);
-                                }}
-                                className="flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-white hover:shadow-md group"
-                              >
-                                <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#69B345]" />
-                                <span className="text-sm font-medium text-gray-700 group-hover:text-[#0d3d5c]">
-                                  {item.label}
-                                </span>
-                              </Link>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                  <MobileNavLink to="/about" label="About Us" onNavigate={() => setMobileOpen(false)} active={isCompanyActive} />
                   
                   <MobileNavLink to="/our-services" label="Our Services" onNavigate={() => setMobileOpen(false)} active={isActive("/our-services")} />
                   <MobileNavLink to="/projects" label="Projects" onNavigate={() => setMobileOpen(false)} active={isActive("/projects")} />
@@ -819,11 +684,11 @@ export function Navbar() {
                       onClick={() => { navigate("/media-and-resources"); setMobileMediaOpen(!mobileMediaOpen); }}
                       className={cn(
                         "flex w-full items-center justify-between px-5 py-4 text-sm font-medium transition-all duration-200 rounded-xl",
-                        isMediaActive ? "text-[#1a5276] font-semibold bg-white shadow-md" : "text-gray-700 hover:text-[#1a5276] hover:bg-white hover:shadow-md"
+                        isMediaActive ? "text-[#0752a6] font-semibold bg-white shadow-md" : "text-gray-700 hover:text-[#0752a6] hover:bg-white hover:shadow-md"
                       )}
                       style={
                         isMediaActive
-                          ? { borderLeft: "4px solid #1a5276" }
+                          ? { borderLeft: "4px solid #0752a6" }
                           : { borderLeft: "4px solid transparent" }
                       }
                     >
@@ -842,12 +707,12 @@ export function Navbar() {
                         >
                           <div className="py-2 pl-4 space-y-2">
                             <Link to="/media-and-resources#gallery" onClick={() => { setMobileOpen(false); setMobileMediaOpen(false); handleMediaDropdownItemClick("gallery"); }} className="flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-white hover:shadow-md group">
-                              <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#69B345]" />
-                              <span className="text-sm font-medium text-gray-700 group-hover:text-[#0d3d5c]">Gallery</span>
+                              <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#18a5df]" />
+                              <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">Gallery</span>
                             </Link>
                             <Link to="/media-and-resources#media" onClick={() => { setMobileOpen(false); setMobileMediaOpen(false); handleMediaDropdownItemClick("media"); }} className="flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-white hover:shadow-md group">
-                              <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#69B345]" />
-                              <span className="text-sm font-medium text-gray-700 group-hover:text-[#0d3d5c]">Media</span>
+                              <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#18a5df]" />
+                              <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">Media</span>
                             </Link>
                           </div>
                         </motion.div>
@@ -865,11 +730,11 @@ export function Navbar() {
                       }}
                       className={cn(
                         "flex w-full items-center justify-between px-5 py-4 text-sm font-medium transition-all duration-200 rounded-xl",
-                        isActive("/careers") ? "text-[#1a5276] font-semibold bg-white shadow-md" : "text-gray-700 hover:text-[#1a5276] hover:bg-white hover:shadow-md"
+                        isActive("/careers") ? "text-[#0752a6] font-semibold bg-white shadow-md" : "text-gray-700 hover:text-[#0752a6] hover:bg-white hover:shadow-md"
                       )}
                       style={
                         isActive("/careers")
-                          ? { borderLeft: "4px solid #1a5276" }
+                          ? { borderLeft: "4px solid #0752a6" }
                           : { borderLeft: "4px solid transparent" }
                       }
                     >
@@ -898,8 +763,8 @@ export function Navbar() {
                                 }}
                                 className="flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-white hover:shadow-md group"
                               >
-                                <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#69B345]" />
-                                <span className="text-sm font-medium text-gray-700 group-hover:text-[#0d3d5c]">
+                                <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#18a5df]" />
+                                <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">
                                   {item.label}
                                 </span>
                               </Link>
@@ -946,17 +811,17 @@ function MobileNavLink({
           "block px-5 py-4 text-sm font-medium transition-all duration-200 rounded-xl",
           cta
             ? "text-white text-center"
-            : "text-gray-700 hover:text-[#1a5276] hover:bg-white hover:shadow-md",
-          active && !cta && "text-[#1a5276] font-semibold bg-white shadow-md",
+            : "text-gray-700 hover:text-[#0752a6] hover:bg-white hover:shadow-md",
+          active && !cta && "text-[#0752a6] font-semibold bg-white shadow-md",
         )}
         style={
           cta
             ? {
-                background: "linear-gradient(135deg, #1a5276 0%, #0d3d5c 100%)",
+                background: "linear-gradient(135deg, #0752a6 0%, #04356e 100%)",
                 boxShadow: "0 4px 14px rgba(13,61,92,0.4), inset 0 1px 0 rgba(255,255,255,0.18)",
               }
             : active
-            ? { borderLeft: "4px solid #1a5276" }
+            ? { borderLeft: "4px solid #0752a6" }
             : { borderLeft: "4px solid transparent" }
         }
       >

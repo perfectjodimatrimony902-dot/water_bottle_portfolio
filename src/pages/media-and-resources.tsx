@@ -493,7 +493,7 @@ export default function MediaAndResourcesPage() {
 
                   className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === "All"
 
-                    ? "bg-[#1a5276] text-white"
+                    ? "bg-[#0752a6] text-white"
 
                     : "bg-gray-100 text-black hover:bg-gray-200"
 
@@ -515,7 +515,7 @@ export default function MediaAndResourcesPage() {
 
                     className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${selectedCategory === category
 
-                      ? "bg-[#1a5276] text-white"
+                      ? "bg-[#0752a6] text-white"
 
                       : "bg-gray-100 text-black hover:bg-gray-200"
 
@@ -551,7 +551,7 @@ export default function MediaAndResourcesPage() {
 
                     onChange={(e) => setSelectedCategory(e.target.value)}
 
-                    className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#1a5276] focus:outline-none focus:ring-2 focus:ring-[#1a5276]/20"
+                    className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-10 text-sm font-medium text-black shadow-sm transition-colors focus:border-[#0752a6] focus:outline-none focus:ring-2 focus:ring-[#0752a6]/20"
 
                   >
 
@@ -627,7 +627,7 @@ export default function MediaAndResourcesPage() {
 
               >
 
-                <Loader2 className="h-12 w-12 animate-spin text-[#1a5276]" />
+                <Loader2 className="h-12 w-12 animate-spin text-[#0752a6]" />
 
               </motion.div>
 
@@ -661,7 +661,7 @@ export default function MediaAndResourcesPage() {
 
                   to="/contact"
 
-                  className="inline-flex items-center gap-2 bg-[#1a5276] text-white px-6 py-3 rounded-lg hover:bg-[#154360] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#0752a6] text-white px-6 py-3 rounded-lg hover:bg-[#154360] transition-colors"
 
                 >
 
@@ -709,7 +709,7 @@ export default function MediaAndResourcesPage() {
 
                     >
 
-                      <div className="relative overflow-hidden rounded-xl bg-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-[#1a5276]/20 h-64">
+                      <div className="relative overflow-hidden rounded-xl bg-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-[#0752a6]/20 h-64">
 
                         <div className="relative h-full">
 
@@ -782,7 +782,7 @@ export default function MediaAndResourcesPage() {
                         <div className="mt-2.5">
                           <span
                             className="inline-block px-3 py-1 text-xs font-semibold rounded-full capitalize"
-                            style={{ background: 'rgba(13,61,92,0.1)', color: '#0d3d5c' }}
+                            style={{ background: 'rgba(13,61,92,0.1)', color: '#04356e' }}
                           >
                             {item.category.trim()}
                           </span>
@@ -817,7 +817,7 @@ export default function MediaAndResourcesPage() {
 
                       onClick={handleLoadMore}
 
-                      className="inline-flex items-center gap-2 bg-[#1a5276] text-white px-8 py-3 rounded-lg hover:bg-[#154360] transition-all hover:shadow-lg hover:shadow-[#1a5276]/20"
+                      className="inline-flex items-center gap-2 bg-[#0752a6] text-white px-8 py-3 rounded-lg hover:bg-[#154360] transition-all hover:shadow-lg hover:shadow-[#0752a6]/20"
 
                     >
 
@@ -849,7 +849,7 @@ export default function MediaAndResourcesPage() {
 
           <div className="text-center mb-12">
 
-            <h2 className="text-4xl font-bold text-[#1a5276] sm:text-5xl">Stay Connected with KHM</h2>
+            <h2 className="text-4xl font-bold text-[#0752a6] sm:text-5xl">Stay Connected with KHM</h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
 
@@ -871,15 +871,15 @@ export default function MediaAndResourcesPage() {
 
               rel="noreferrer"
 
-              className="group relative overflow-hidden rounded-4xl border-2 border-[#1a5276]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#1a5276] hover:bg-[#f2fbff] active:scale-[0.98] will-change-transform"
+              className="group relative overflow-hidden rounded-4xl border-2 border-[#0752a6]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#0752a6] hover:bg-[#f2fbff] active:scale-[0.98] will-change-transform"
 
             >
 
-              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#1a5276]/15 to-[#25a244]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#0752a6]/15 to-[#18a5df]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
 
               <div className="relative z-10">
 
-                <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-[#1a5276]/20 bg-[#1a5276]/10 text-[#1a5276] shadow-sm transition duration-300 group-hover:scale-110">
+                <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-[#0752a6]/20 bg-[#0752a6]/10 text-[#0752a6] shadow-sm transition duration-300 group-hover:scale-110">
 
                   <Linkedin className="h-8 w-8" />
 
@@ -903,11 +903,11 @@ export default function MediaAndResourcesPage() {
 
               rel="noreferrer"
 
-              className="group relative overflow-hidden rounded-4xl border-2 border-[#1a5276]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#1a5276] hover:bg-[#fff7f8] active:scale-[0.98] will-change-transform"
+              className="group relative overflow-hidden rounded-4xl border-2 border-[#0752a6]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#0752a6] hover:bg-[#fff7f8] active:scale-[0.98] will-change-transform"
 
             >
 
-              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#1a5276]/15 to-[#25a244]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#0752a6]/15 to-[#18a5df]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
 
               <div className="relative z-10">
 
@@ -937,11 +937,11 @@ export default function MediaAndResourcesPage() {
 
               rel="noreferrer"
 
-              className="group relative overflow-hidden rounded-4xl border-2 border-[#1a5276]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#1a5276] hover:bg-[#fff7f7] active:scale-[0.98] will-change-transform"
+              className="group relative overflow-hidden rounded-4xl border-2 border-[#0752a6]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#0752a6] hover:bg-[#fff7f7] active:scale-[0.98] will-change-transform"
 
             >
 
-              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#1a5276]/15 to-[#25a244]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#0752a6]/15 to-[#18a5df]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
 
               <div className="relative z-10">
 
@@ -971,11 +971,11 @@ export default function MediaAndResourcesPage() {
 
               rel="noreferrer"
 
-              className="group relative overflow-hidden rounded-4xl border-2 border-[#1a5276]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#1a5276] hover:bg-[#f1fff3] active:scale-[0.98] will-change-transform"
+              className="group relative overflow-hidden rounded-4xl border-2 border-[#0752a6]/15 bg-white p-8 text-left shadow-[0_15px_40px_rgba(26,82,118,0.08)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(26,82,118,0.16)] hover:border-[#0752a6] hover:bg-[#f1fff3] active:scale-[0.98] will-change-transform"
 
             >
 
-              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#1a5276]/15 to-[#25a244]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-x-6 top-6 h-24 rounded-3xl bg-linear-to-r from-[#0752a6]/15 to-[#18a5df]/15 blur-2xl opacity-70 transition duration-300 group-hover:opacity-100" />
 
               <div className="relative z-10">
 
@@ -1165,7 +1165,7 @@ export default function MediaAndResourcesPage() {
 
                   onClick={handlePrevious}
 
-                  className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white hover:text-[#f5c518] transition-colors bg-black/30 hover:bg-black/50 rounded-full p-3 backdrop-blur-sm cursor-pointer"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white hover:text-[#18a5df] transition-colors bg-black/30 hover:bg-black/50 rounded-full p-3 backdrop-blur-sm cursor-pointer"
 
                   aria-label="Previous image"
 
@@ -1187,7 +1187,7 @@ export default function MediaAndResourcesPage() {
 
                   onClick={handleNext}
 
-                  className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white hover:text-[#f5c518] transition-colors bg-black/30 hover:bg-black/50 rounded-full p-3 backdrop-blur-sm cursor-pointer"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white hover:text-[#18a5df] transition-colors bg-black/30 hover:bg-black/50 rounded-full p-3 backdrop-blur-sm cursor-pointer"
 
                   aria-label="Next image"
 

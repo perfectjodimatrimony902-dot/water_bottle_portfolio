@@ -229,7 +229,7 @@ export default function AdminProcessOverviewPage() {
       {/* Info Card */}
       <Card className="p-6 mb-6">
         <div className="flex items-start gap-4">
-          <div className="rounded-full bg-blue-50 p-3 text-[#0B5FA5]">
+          <div className="rounded-full bg-blue-50 p-3 text-[#0752a6]">
             <ImageIconLucide className="h-6 w-6" />
           </div>
           <div className="flex-1">
@@ -246,7 +246,7 @@ export default function AdminProcessOverviewPage() {
       {/* Main Content */}
       {loading ? (
         <div className="text-center py-16 text-slate-500 flex items-center justify-center gap-2">
-          <Loader2 className="h-5 w-5 animate-spin text-[#1a5276]" /> Loading process overview...
+          <Loader2 className="h-5 w-5 animate-spin text-[#0752a6]" /> Loading process overview...
         </div>
       ) : (
         <Card className="p-6">
@@ -262,18 +262,18 @@ export default function AdminProcessOverviewPage() {
             className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
               selectedFile || previewImage
                 ? "border-slate-300 bg-slate-50"
-                : "border-slate-300 hover:border-[#0B5FA5] hover:bg-slate-50"
+                : "border-slate-300 hover:border-[#0752a6] hover:bg-slate-50"
             }`}
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleFileDrop}
           >
             {uploading ? (
               <div className="space-y-3">
-                <Loader2 className="h-12 w-12 mx-auto animate-spin text-[#0B5FA5]" />
+                <Loader2 className="h-12 w-12 mx-auto animate-spin text-[#0752a6]" />
                 <p className="text-sm text-slate-600">Uploading image… {uploadProgress}%</p>
                 <div className="w-full bg-slate-200 rounded-full h-2 max-w-md mx-auto">
                   <div
-                    className="bg-[#0B5FA5] h-2 rounded-full transition-all"
+                    className="bg-[#0752a6] h-2 rounded-full transition-all"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
