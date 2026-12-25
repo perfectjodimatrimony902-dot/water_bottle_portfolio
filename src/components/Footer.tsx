@@ -18,6 +18,7 @@ const QUICK_LINKS = [
   ["/projects", "Projects"],
   ["/media-and-resources", "Media & Resources"],
   ["/blog", "Blog"],
+  ["/careers", "Careers"],
   ["/contact", "Contact Us"],
 ] as const;
 
