@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200" role="img" aria-label="Olen Packaged Drinking Water With Added Minerals">
+  <rect width="360" height="200" fill="#0752a6" rx="4" />
+
+  <!-- Stylized O with water wave -->
+  <g transform="translate(82, 86)">
+    <!-- White upper/outer ring -->
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#ffffff" stroke-width="11" />
+    <!-- Water wave cut & cyan bottom crescent -->
+    <path d="M -52 14 Q 0 28 52 14 L 52 56 L -52 56 Z" fill="#0752a6" />
+    <path d="M -45 20 Q 0 35 45 20 A 46 46 0 0 1 -45 20 Z" fill="#18a5df" />
+    <path d="M -40 24 Q 0 36 40 24" fill="none" stroke="#0752a6" stroke-width="3.5" />
+    <path d="M -36 28 Q 0 40 36 28 A 36 36 0 0 1 -36 28 Z" fill="#18a5df" />
+  </g>
+
+  <!-- LEN wordmark -->
+  <text x="139" y="131" fill="#ffffff" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3">LEN</text>
+
+  <!-- Taglines -->
+  <text x="180" y="159" fill="#ffffff" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="0.4">PACKAGED DRINKING WATER</text>
+  <text x="180" y="179" fill="#e8f3ff" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="0.6">WITH ADDED MINERALS</text>
+</svg>

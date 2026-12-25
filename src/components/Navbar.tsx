@@ -603,8 +603,17 @@ export function Navbar() {
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
               <Link
+                to="/brand-your-bottle"
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full border border-[#0752a6]/25 bg-[#e8f3ff] px-5 py-2.5 text-sm font-bold text-[#04356e] whitespace-nowrap transition-all hover:bg-[#18a5df] hover:text-white hover:border-[#18a5df]",
+                  isActive("/brand-your-bottle") && "bg-[#0752a6] text-white border-[#0752a6]"
+                )}
+              >
+                Brand your bottle
+              </Link>
+              <Link
                 to="/contact"
-                className={cn("cta-btn-3d", isActive("/contact") && "active-page")}
+                className={cn("cta-btn-3d whitespace-nowrap", isActive("/contact") && "active-page")}
               >
                 Contact Us
               </Link>
@@ -775,6 +784,7 @@ export function Navbar() {
                     </AnimatePresence>
                   </div>
                   
+                  <MobileNavLink to="/brand-your-bottle" label="Brand your bottle" onNavigate={() => setMobileOpen(false)} active={isActive("/brand-your-bottle")} />
                   <MobileNavLink to="/contact" label="Contact Us" onNavigate={() => setMobileOpen(false)} active={isActive("/contact")} cta />
                 </div>
               </motion.div>

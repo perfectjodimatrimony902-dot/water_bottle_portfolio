@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 import { BrandLogoLink } from "@/components/BrandLogo";
-import { login } from "@/lib/admin-store";
+import { setAuthSession } from "@/lib/admin-store";
 import { heroPlant } from "@/lib/images";
 
 export default function AdminLoginPage() {
@@ -20,9 +20,24 @@ export default function AdminLoginPage() {
     setError("");
     if (!email.includes("@") || password.length < 4) { setError("Enter valid credentials"); return; }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 600));
-    if (login(email, password, remember)) navigate("/admin/dashboard");
-    else { setError("Invalid email or password"); setLoading(false); }
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setError(data.message || "Invalid email or password");
+        setLoading(false);
+        return;
+      }
+      setAuthSession(data.user?.email || email, remember);
+      navigate("/admin/dashboard");
+    } catch {
+      setError("Could not reach server. Please try again.");
+      setLoading(false);
+    }
   };
 
   return (

@@ -16,12 +16,14 @@ import {
   Briefcase,
   Heart,
   Award,
+  Droplets,
 } from "lucide-react";
 import { BrandLogoLink } from "@/components/BrandLogo";
 import { isAuthed, logout } from "@/lib/admin-store";
 
 const menu = [
   { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/admin/bottles", label: "Bottles & Pricing", icon: Droplets },
   { to: "/admin/services", label: "Services", icon: Wrench },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
   { to: "/admin/blog", label: "Blog", icon: FileText },
@@ -42,11 +44,27 @@ export function AdminShell({ title, children }: { title: string; children: React
   const { pathname } = useLocation();
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  const [dbStatus, setDbStatus] = useState<{ connected: boolean; dbName?: string } | null>(null);
 
   useEffect(() => {
     if (!isAuthed()) navigate("/admin/login");
     else setReady(true);
   }, [navigate]);
+
+  useEffect(() => {
+    if (!ready) return;
+    fetch("/api/admin/db-status", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        setDbStatus({
+          connected: Boolean(data.connected),
+          dbName: data.dbName,
+        });
+      })
+      .catch(() => {
+        setDbStatus({ connected: false });
+      });
+  }, [ready]);
 
   useEffect(() => {
     setOpen(false);
@@ -123,6 +141,27 @@ export function AdminShell({ title, children }: { title: string; children: React
               <h1 className="font-display text-lg sm:text-xl font-bold tracking-tight">{title}</h1>
             </div>
             <div className="flex items-center gap-3">
+              {dbStatus && (
+                <span
+                  title={
+                    dbStatus.connected
+                      ? `Connected to MongoDB (${dbStatus.dbName || "database"})`
+                      : "MongoDB disconnected"
+                  }
+                  className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                    dbStatus.connected
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                      : "border-red-200 bg-red-50 text-red-700"
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      dbStatus.connected ? "bg-emerald-500" : "bg-red-500"
+                    }`}
+                  />
+                  {dbStatus.connected ? `DB: ${dbStatus.dbName || "Connected"}` : "DB Offline"}
+                </span>
+              )}
               <Link
                 to="/"
                 className="text-xs font-medium text-slate-600 hover:text-aqua-foreground"
