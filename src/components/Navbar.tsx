@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "@/__compat__/react-router-dom";
+import { Link, useLocation } from "@/__compat__/react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Instagram,
@@ -9,7 +9,6 @@ import {
   MessageCircle,
   Phone,
   X,
-  ChevronDown,
   Eye,
   Target,
   Shield,
@@ -127,17 +126,13 @@ function syncSiteHeaderHeight(el: HTMLElement) {
 
 export function Navbar() {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const { settings } = useWebsiteSettings();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteService, setQuoteService] = useState("Consultation");
   const [scrolled, setScrolled] = useState(false);
-  const [mediaDropdownOpen, setMediaDropdownOpen] = useState(false);
-  const [mobileMediaOpen, setMobileMediaOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const mediaDropdownRef = useRef<HTMLDivElement>(null);
 
   const socialLinks = getSocialLinks(settings);
   const phoneDisplay = getPhoneDisplay(settings.phone);
@@ -182,38 +177,6 @@ export function Navbar() {
   };
 
   const isCompanyActive = pathname.startsWith("/about");
-  const isMediaActive = pathname === "/media-and-resources";
-
-  // Handle media dropdown item click with smooth scrolling
-  const handleMediaDropdownItemClick = (sectionId: string) => {
-    setMediaDropdownOpen(false);
-    
-    if (pathname === "/media-and-resources") {
-      // Already on Media & Resources page, just scroll
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const navbarHeight = headerRef.current?.offsetHeight || 90;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 20;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-          
-          // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          }, 1500);
-        }
-      }, 100);
-    } else {
-      // Navigate to Media & Resources page with hash
-      navigate(`/media-and-resources#${sectionId}`);
-    }
-  };
 
   // Handle scroll to section when hash is present
   useEffect(() => {
@@ -240,49 +203,6 @@ export function Navbar() {
       }, 300);
     }
   }, [pathname]);
-
-  // Handle scroll to media section when hash is present
-  useEffect(() => {
-    if (pathname === "/media-and-resources" && window.location.hash) {
-      const sectionId = window.location.hash.replace("#", "");
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const navbarHeight = headerRef.current?.offsetHeight || 90;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 20;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-          
-          // Optional: Add highlight animation
-          element.classList.add("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          setTimeout(() => {
-            element.classList.remove("ring-2", "ring-[#18a5df]", "ring-offset-2");
-          }, 1500);
-        }
-      }, 300);
-    }
-  }, [pathname]);
-
-  // Close dropdown when clicking outside (Media)
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (mediaDropdownRef.current && !mediaDropdownRef.current.contains(event.target as Node)) {
-        setMediaDropdownOpen(false);
-      }
-    };
-
-    if (mediaDropdownOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [mediaDropdownOpen]);
 
   const openQuote = useCallback((service: string) => {
     setQuoteService(service);
@@ -448,42 +368,6 @@ export function Navbar() {
                 >
                   Projects
                 </Link>
-                <div className="relative" ref={mediaDropdownRef}>
-                  <button
-                    className={cn("nav-link-3d", isMediaActive && "active")}
-                    onClick={() => {
-                      navigate("/media-and-resources");
-                      setMediaDropdownOpen(true);
-                    }}
-                    onMouseEnter={() => setMediaDropdownOpen(true)}
-                    aria-expanded={mediaDropdownOpen}
-                    aria-haspopup="true"
-                  >
-                    Media & Resources
-                  </button>
-
-                  <AnimatePresence>
-                    {mediaDropdownOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="absolute left-0 top-full mt-2 min-w-[220px] rounded-[14px] bg-white shadow-[0_10px_40px_rgba(13,61,92,0.15)] border border-[#E5E7EB] p-2 z-50"
-                        onMouseLeave={() => setMediaDropdownOpen(false)}
-                      >
-                        <button onClick={() => handleMediaDropdownItemClick("gallery")} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#e8f3ff] hover:text-[#0752a6] group">
-                          <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#18a5df]" />
-                          <span>Gallery</span>
-                        </button>
-                        <button onClick={() => handleMediaDropdownItemClick("media")} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#e8f3ff] hover:text-[#0752a6] group">
-                          <ChevronDown className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:text-[#18a5df]" />
-                          <span>Media</span>
-                        </button>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
               </nav>
             </div>
 
@@ -575,46 +459,6 @@ export function Navbar() {
                   
                   <MobileNavLink to="/our-services" label="Our Services" onNavigate={() => setMobileOpen(false)} active={isActive("/our-services")} />
                   <MobileNavLink to="/projects" label="Projects" onNavigate={() => setMobileOpen(false)} active={isActive("/projects")} />
-                  <div className="px-4 py-2">
-                    <button
-                      onClick={() => { navigate("/media-and-resources"); setMobileMediaOpen(!mobileMediaOpen); }}
-                      className={cn(
-                        "flex w-full items-center justify-between px-5 py-4 text-sm font-medium transition-all duration-200 rounded-xl",
-                        isMediaActive ? "text-[#0752a6] font-semibold bg-white shadow-md" : "text-gray-700 hover:text-[#0752a6] hover:bg-white hover:shadow-md"
-                      )}
-                      style={
-                        isMediaActive
-                          ? { borderLeft: "4px solid #0752a6" }
-                          : { borderLeft: "4px solid transparent" }
-                      }
-                    >
-                      <span>Media & Resources</span>
-                      <ChevronDown className={cn("h-4 w-4 text-gray-600 transition-transform duration-200", mobileMediaOpen && "rotate-180")} />
-                    </button>
-
-                    <AnimatePresence>
-                      {mobileMediaOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.18, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="py-2 pl-4 space-y-2">
-                            <Link to="/media-and-resources#gallery" onClick={() => { setMobileOpen(false); setMobileMediaOpen(false); handleMediaDropdownItemClick("gallery"); }} className="flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-white hover:shadow-md group">
-                              <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#18a5df]" />
-                              <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">Gallery</span>
-                            </Link>
-                            <Link to="/media-and-resources#media" onClick={() => { setMobileOpen(false); setMobileMediaOpen(false); handleMediaDropdownItemClick("media"); }} className="flex items-center gap-3 rounded-lg px-4 py-3 text-left transition-all duration-200 hover:bg-white hover:shadow-md group">
-                              <ChevronDown className="h-4 w-4 text-gray-600 transition-transform duration-200 group-hover:text-[#18a5df]" />
-                              <span className="text-sm font-medium text-gray-700 group-hover:text-[#04356e]">Media</span>
-                            </Link>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
                   
                   <MobileNavLink to="/brand-your-bottle" label="Brand your bottle" onNavigate={() => setMobileOpen(false)} active={isActive("/brand-your-bottle")} />
                   <MobileNavLink to="/contact" label="Contact Us" onNavigate={() => setMobileOpen(false)} active={isActive("/contact")} cta />

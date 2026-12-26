@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "@/__compat__/react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Award,
@@ -13,7 +13,6 @@ import {
   Tag,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
-import { SectionHeader } from "@/components/SectionHeader";
 import { ABOUT_US, OUR_MISSION, OUR_VISION } from "@/lib/about-content";
 import { useVisitorTracking } from "@/hooks/useVisitorTracking";
 
@@ -42,6 +41,7 @@ const QUALITY_PILLARS = [
 
 export default function AboutPage() {
   useVisitorTracking("About");
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -66,84 +66,164 @@ export default function AboutPage() {
   ];
 
   return (
-    <>
+    <div style={{ fontFamily: '"Jost", system-ui, -apple-system, sans-serif' }}>
       <PageHero
-        title="About Olen Mineral Water"
+        eyebrow="OLEN · COMPANY STORY"
+        title="About Olen"
+        accentTitle="Mineral Water."
+        breadcrumb="About Us"
         subtitle="Packaged Drinking Water with Added Minerals — Pure, Safe & Refreshing."
         backgroundImage="/images/olen-hero.jpg"
       />
 
-      {/* Brand Story & Logo */}
-      <section id="about-olen" className="scroll-mt-32 bg-white py-14 lg:py-20 overflow-x-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      {/* Brand Story & Showcase */}
+      <section
+        id="about-olen"
+        className="scroll-mt-32 relative overflow-hidden py-14 sm:py-20 lg:py-24 text-[#0c1d38]"
+        style={{
+          background:
+            "linear-gradient(155deg, #ffffff 0%, #f7faff 48%, #f5f1fc 100%)",
+        }}
+      >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div
+            className="absolute -bottom-24 left-[-8%] h-[380px] w-[380px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at center, rgba(252, 214, 228, 0.48) 0%, transparent 70%)",
+            }}
+          />
+          <div
+            className="absolute top-10 right-[-6%] h-[420px] w-[420px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at center, rgba(204, 234, 254, 0.56) 0%, transparent 70%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.95fr] lg:gap-16">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
-              <SectionHeader align="left" eyebrow="Who We Are" title={ABOUT_US.title} />
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-[#46607e] sm:text-lg">
+              <span
+                className="inline-block text-[10.5px] uppercase tracking-[0.2em] text-[#0b52b8]"
+                style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+              >
+                WHO WE ARE · KOLHAPUR, MAHARASHTRA
+              </span>
+
+              <h2 className="mt-3 text-3xl font-light leading-[1.1] tracking-tight text-[#0c1d38] sm:text-4xl lg:text-[2.75rem]">
+                Crafted Purity,{" "}
+                <em className="font-normal italic text-[#0b52b8]">Balanced Minerals.</em>
+              </h2>
+
+              <div className="mt-5 space-y-4 text-base font-light leading-relaxed text-[#354b6a] sm:text-lg sm:leading-8">
                 {ABOUT_US.paragraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                 ))}
               </div>
-              <div className="mt-7 flex flex-wrap gap-3">
+
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0752a6] px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#04356e]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0c1d38] px-6 py-3 text-sm font-medium text-white shadow-lg shadow-[#0c1d38]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0b52b8]"
                 >
-                  Contact Us <ArrowRight className="h-4 w-4" />
+                  <span>Contact Us</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/brand-your-bottle"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#0c1d38]/15 bg-white/80 px-6 py-3 text-sm font-medium text-[#0c1d38] shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0b52b8] hover:text-[#0b52b8] hover:bg-white"
+                >
+                  <span>Brand Your Bottle</span>
                 </Link>
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex flex-col items-center justify-center gap-6"
+              initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center justify-center lg:items-end"
             >
-              <div className="w-full max-w-[440px] rounded-3xl border border-[#d4e4f7] bg-[#e8f3ff]/50 p-6 sm:p-8 shadow-card">
-                <img
-                  src="/images/olen-logo.svg"
-                  alt="Olen Mineral Water Logo"
-                  className="mx-auto h-auto w-full max-w-[340px] rounded-xl shadow-md"
-                />
-                <p className="mt-4 text-center text-sm font-medium text-[#0752a6]">
-                  Packaged Drinking Water · With Added Minerals
-                </p>
-              </div>
+              <motion.div
+                animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
+                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+                className="relative w-full max-w-[440px] rounded-3xl border border-white/90 bg-white/70 p-2.5 shadow-[0_28px_70px_-20px_rgba(11,82,184,0.22)] backdrop-blur-xl"
+              >
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
+                  <img
+                    src="/images/OLEN Premium Water Splash Advertisement (1).png"
+                    alt="Olen Mineral Water — Packaged Drinking Water with Added Minerals"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute top-3 left-3 rounded-xl border border-white/75 bg-white/90 px-2.5 py-1.5 shadow-sm backdrop-blur-md">
+                    <img
+                      src="/images/olen-logo.svg"
+                      alt="Olen Mineral Water Logo"
+                      className="h-7 w-auto"
+                    />
+                  </div>
+                </div>
+                <div
+                  className="mt-2.5 flex items-center justify-between px-3 pb-1 text-[10px] uppercase tracking-[0.16em] text-[#435774]"
+                  style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+                >
+                  <span>PURE MINERAL WATER</span>
+                  <span className="text-[#0b52b8]">FSSAI · IS 14543</span>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
 
-          {/* Company Details Cards */}
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {infoCards.map((item) => {
+          {/* Company Details Glass Cards */}
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {infoCards.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
+                <motion.div
                   key={item.label}
-                  className={`rounded-2xl border border-[#d4e4f7] bg-[#f9fcff] p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#18a5df]/60 hover:shadow-md ${
+                  initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={prefersReduced ? undefined : { y: -4 }}
+                  className={`group relative overflow-hidden rounded-2xl border border-white/90 bg-white/72 p-5 shadow-[0_14px_38px_-18px_rgba(12,29,56,0.16)] backdrop-blur-lg transition-all hover:border-[#0b52b8]/30 hover:bg-white/90 ${
                     item.label === "Address" ? "sm:col-span-2 lg:col-span-2" : ""
                   }`}
                 >
-                  <div className="flex items-start gap-3.5">
-                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#0752a6] to-[#18a5df] text-white">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#0752a6]">
-                        {item.label}
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#0b52b8] to-[#38bdf8] transition-transform duration-300 group-hover:scale-x-100" />
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3.5">
+                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#0b52b8]/15 bg-[#0b52b8]/8 text-[#0b52b8] transition-colors group-hover:bg-[#0b52b8] group-hover:text-white">
+                        <Icon className="h-5 w-5" />
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-[#0b2442] sm:text-base">
-                        {item.value}
+                      <div>
+                        <div
+                          className="text-[10px] uppercase tracking-[0.18em] text-[#0b52b8]"
+                          style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+                        >
+                          {item.label}
+                        </div>
+                        <div className="mt-1 text-sm font-medium text-[#0c1d38] sm:text-base">
+                          {item.value}
+                        </div>
                       </div>
                     </div>
+                    <span
+                      className="text-[10px] tracking-[0.16em] text-[#0b52b8]/45"
+                      style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+                    >
+                      0{idx + 1}
+                    </span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -153,32 +233,63 @@ export default function AboutPage() {
       {/* Our Vision */}
       <section
         id="our-vision"
-        className="scroll-mt-32 border-t border-border bg-[#f2f8ff] py-14 lg:py-20 overflow-x-hidden"
+        className="scroll-mt-32 relative overflow-hidden py-14 sm:py-20 text-[#0c1d38]"
+        style={{
+          background:
+            "linear-gradient(145deg, #f2f8fe 0%, #f5f1fc 50%, #fdf6f9 100%)",
+        }}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeader align="left" title={OUR_VISION.title} />
-              <p className="mt-4 text-base font-medium leading-relaxed text-[#0b2442] sm:text-lg">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.1fr] lg:gap-16">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
+            >
+              <span
+                className="inline-block text-[10.5px] uppercase tracking-[0.2em] text-[#0b52b8]"
+                style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+              >
+                01 · DIRECTION &amp; PURPOSE
+              </span>
+              <h2 className="mt-2.5 text-3xl font-light tracking-tight text-[#0c1d38] sm:text-4xl lg:text-[2.7rem]">
+                Our <em className="font-normal italic text-[#0b52b8]">Vision.</em>
+              </h2>
+              <p className="mt-4 text-base font-light leading-relaxed text-[#354b6a] sm:text-lg sm:leading-8">
                 {OUR_VISION.lead}
               </p>
-            </div>
-            <div className="rounded-2xl border border-[#d4e4f7] bg-white p-6 sm:p-8 shadow-card">
-              <h3 className="font-display text-lg font-semibold text-[#0752a6]">
+            </motion.div>
+
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.65, delay: 0.08 }}
+              className="rounded-3xl border border-white/90 bg-white/70 p-6 sm:p-8 shadow-[0_22px_55px_-22px_rgba(11,82,184,0.18)] backdrop-blur-lg"
+            >
+              <h3
+                className="text-xs uppercase tracking-[0.18em] text-[#0b52b8]"
+                style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+              >
                 What we work toward
               </h3>
-              <ul className="mt-4 space-y-3.5">
-                {OUR_VISION.highlights.map((item) => (
-                  <li
+              <ul className="mt-5 space-y-4">
+                {OUR_VISION.highlights.map((item, idx) => (
+                  <motion.li
                     key={item}
-                    className="flex gap-3 text-sm leading-relaxed text-[#46607e] sm:text-base"
+                    initial={prefersReduced ? false : { opacity: 0, x: 14 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.45, delay: 0.1 + idx * 0.06 }}
+                    className="flex gap-3 text-sm font-light leading-relaxed text-[#354b6a] sm:text-base"
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#18a5df]" aria-hidden />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0b52b8]" aria-hidden />
                     <span>{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -186,68 +297,137 @@ export default function AboutPage() {
       {/* Our Mission */}
       <section
         id="our-mission"
-        className="scroll-mt-32 border-t border-border bg-white py-14 lg:py-20 overflow-x-hidden"
+        className="scroll-mt-32 relative overflow-hidden py-14 sm:py-20 text-[#0c1d38]"
+        style={{
+          background:
+            "linear-gradient(155deg, #fdf6f9 0%, #fbf7f3 40%, #f2f8fe 100%)",
+        }}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeader align="left" title={OUR_MISSION.title} />
-              <p className="mt-4 text-base font-medium leading-relaxed text-[#0b2442] sm:text-lg">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.1fr] lg:gap-16">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
+            >
+              <span
+                className="inline-block text-[10.5px] uppercase tracking-[0.2em] text-[#0b52b8]"
+                style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+              >
+                02 · EVERYDAY EXECUTION
+              </span>
+              <h2 className="mt-2.5 text-3xl font-light tracking-tight text-[#0c1d38] sm:text-4xl lg:text-[2.7rem]">
+                Our <em className="font-normal italic text-[#0b52b8]">Mission.</em>
+              </h2>
+              <p className="mt-4 text-base font-light leading-relaxed text-[#354b6a] sm:text-lg sm:leading-8">
                 {OUR_MISSION.lead}
               </p>
-            </div>
-            <div className="rounded-2xl border border-[#d4e4f7] bg-[#f9fcff] p-6 sm:p-8 shadow-card">
-              <h3 className="font-display text-lg font-semibold text-[#0752a6]">
+            </motion.div>
+
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.65, delay: 0.08 }}
+              className="rounded-3xl border border-white/90 bg-white/70 p-6 sm:p-8 shadow-[0_22px_55px_-22px_rgba(11,82,184,0.18)] backdrop-blur-lg"
+            >
+              <h3
+                className="text-xs uppercase tracking-[0.18em] text-[#0b52b8]"
+                style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+              >
                 What we deliver
               </h3>
-              <ul className="mt-4 space-y-3.5">
-                {OUR_MISSION.highlights.map((item) => (
-                  <li
+              <ul className="mt-5 space-y-4">
+                {OUR_MISSION.highlights.map((item, idx) => (
+                  <motion.li
                     key={item}
-                    className="flex gap-3 text-sm leading-relaxed text-[#46607e] sm:text-base"
+                    initial={prefersReduced ? false : { opacity: 0, x: 14 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.45, delay: 0.1 + idx * 0.06 }}
+                    className="flex gap-3 text-sm font-light leading-relaxed text-[#354b6a] sm:text-base"
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#18a5df]" aria-hidden />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0b52b8]" aria-hidden />
                     <span>{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Quality Highlights */}
-      <section className="bg-gradient-deep py-14 text-white overflow-x-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 text-center">
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">
-              Our Promise in Every Bottle
+      {/* Quality Highlights — Deep Marine Showcase */}
+      <section
+        className="relative overflow-hidden py-16 sm:py-20 text-white"
+        style={{
+          background:
+            "linear-gradient(145deg, #071730 0%, #0a2d5e 52%, #0b499c 100%)",
+        }}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            background:
+              "radial-gradient(ellipse at 25% 15%, rgba(56, 152, 255, 0.25) 0%, transparent 55%), radial-gradient(ellipse at 80% 85%, rgba(24, 165, 223, 0.2) 0%, transparent 50%)",
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6 }}
+            className="mb-12 text-center"
+          >
+            <span
+              className="inline-block text-[10.5px] uppercase tracking-[0.22em] text-[#7cc8ff]"
+              style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+            >
+              OLEN STANDARD · KOLHAPUR
+            </span>
+            <h2 className="mt-2.5 text-3xl font-light tracking-tight sm:text-4xl lg:text-[2.7rem]">
+              Our Promise in{" "}
+              <em className="font-normal italic text-[#63b8ff]">Every Bottle.</em>
             </h2>
-            <p className="mt-2 text-sm text-white/75 sm:text-base">
+            <p className="mt-3 text-sm font-light text-white/75 sm:text-base">
               Consistent purity, crisp taste, and hygienic packaging from Kolhapur, Maharashtra.
             </p>
-          </div>
+          </motion.div>
+
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {QUALITY_PILLARS.map((pillar) => {
+            {QUALITY_PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <div
+                <motion.div
                   key={pillar.value}
-                  className="glass rounded-2xl p-6 text-center hover-lift"
+                  initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  whileHover={prefersReduced ? undefined : { y: -6 }}
+                  className="group relative overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-6 text-center backdrop-blur-lg transition-colors hover:border-sky-300/40 hover:bg-white/15"
                 >
-                  <Icon className="mx-auto h-8 w-8 text-[#4bc4f0]" />
-                  <div className="mt-3 font-display text-2xl font-bold text-[#4bc4f0]">
+                  <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-white/20 bg-white/10 text-[#63b8ff] transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <div className="mt-4 text-2xl font-light tracking-tight text-white">
                     {pillar.value}
                   </div>
-                  <div className="mt-1 text-xs uppercase tracking-wider text-white/80">
+                  <div
+                    className="mt-1.5 text-[10.5px] uppercase tracking-[0.16em] text-[#9dd4ff]"
+                    style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+                  >
                     {pillar.label}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -372,19 +372,20 @@ export function HomeHero() {
           </div>
         </div>
 
-        {/* Right: Full uncropped 1268x1280 Olen hero visual */}
+        {/* Right: Square OLEN Premium Water Splash Advertisement visual */}
         <div className="order-1 flex w-full justify-center md:order-2 md:justify-end">
-          <div className="relative w-full max-w-[270px] sm:max-w-[400px] lg:max-w-[520px] overflow-hidden rounded-2xl border border-white/85 bg-white/60 p-1.5 shadow-[0_24px_64px_-16px_rgba(12,29,56,0.20)] backdrop-blur-md">
-            <Image
-              src="/images/olen-hero.jpg"
-              alt="Olen Mineral Water — Hydration Will Shower On You"
-              width={1268}
-              height={1280}
-              priority
-              quality={90}
-              sizes="(max-width: 767px) 92vw, (max-width: 1024px) 460px, 520px"
-              className="block h-auto w-full rounded-xl object-contain"
-            />
+          <div className="relative w-full max-w-[280px] sm:max-w-[400px] lg:max-w-[500px] overflow-hidden rounded-2xl border border-white/85 bg-white/60 p-1.5 shadow-[0_24px_64px_-16px_rgba(12,29,56,0.20)] backdrop-blur-md">
+            <div className="relative aspect-square w-full overflow-hidden rounded-xl">
+              <Image
+                src="/images/OLEN Premium Water Splash Advertisement (1).png"
+                alt="Olen Mineral Water — Premium Water with Added Minerals"
+                fill
+                priority
+                quality={90}
+                sizes="(max-width: 767px) 280px, (max-width: 1024px) 400px, 500px"
+                className="object-cover object-center"
+              />
+            </div>
           </div>
         </div>
       </div>
