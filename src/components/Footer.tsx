@@ -40,8 +40,23 @@ export function Footer() {
   console.log('[Footer] Settings received:', settings);
 
   return (
-    <footer className="relative mt-0 bg-[#04356e] text-white border-t-4 border-[#18a5df]">
-      <div className="mx-auto max-w-[1400px] gap-8 sm:gap-10 px-5 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+    <footer className="relative overflow-hidden mt-0 bg-[#04356e] text-white border-t-4 border-[#18a5df]">
+      <img
+        src="/images/magazine-watertoday_2020-06_88fdc963-00d3-44a1-b1db-324422c81aca_Bottle_water_Haryana.avif"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(4, 34, 74, 0.88) 0%, rgba(4, 53, 110, 0.76) 52%, rgba(7, 23, 48, 0.88) 100%)",
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative z-10 mx-auto max-w-[1400px] gap-8 sm:gap-10 px-5 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <div className="sm:col-span-2 lg:col-span-1">
           <BrandLogoLink imageClassName="h-14 sm:h-16 w-auto max-w-[280px] sm:max-w-[300px]" withBackground />
           <p className="mt-4 max-w-[460px] text-sm leading-relaxed text-white/75">
@@ -100,7 +115,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className="relative z-10 border-t border-white/15">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-2 px-5 sm:px-6 lg:px-8 pt-4 pb-20 sm:py-5 text-center text-xs text-white/55 sm:flex-row">
           <p className="sm:flex-1 sm:text-left">© {new Date().getFullYear()} {settings.companyName}. All rights reserved.</p>
 

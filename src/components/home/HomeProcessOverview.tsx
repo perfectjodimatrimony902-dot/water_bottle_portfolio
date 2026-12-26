@@ -1,137 +1,173 @@
-import { motion } from "framer-motion";
-import { Camera, ClipboardCheck, FileCheck, Wrench, Droplet, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Camera, ClipboardCheck, FileCheck, Wrench, Droplet } from "lucide-react";
 
 const processSteps = [
   {
-    id: 1,
+    id: "01",
     title: "Source Selection",
     items: [
       "Carefully Sourced Water",
       "Initial Quality Screening",
       "Raw Water Storage",
-      "Hygienic Handling"
+      "Hygienic Handling",
     ],
-    icon: Droplet
+    icon: Droplet,
   },
   {
-    id: 2,
+    id: "02",
     title: "Multi-Stage Filtration",
     items: [
       "Sand & Carbon Filtration",
       "Micron Sediment Filters",
       "Reverse Osmosis (RO)",
-      "Odor & Impurity Removal"
+      "Odor & Impurity Removal",
     ],
-    icon: Wrench
+    icon: Wrench,
   },
   {
-    id: 3,
+    id: "03",
     title: "Mineral Enrichment",
     items: [
       "Added Essential Minerals",
       "Balanced Taste Profile",
       "pH Consistency Checks",
-      "UV & Ozone Treatment"
+      "UV & Ozone Treatment",
     ],
-    icon: ClipboardCheck
+    icon: ClipboardCheck,
   },
   {
-    id: 4,
+    id: "04",
     title: "Lab Quality Testing",
     items: [
       "Microbiological Testing",
       "Physico-Chemical Analysis",
       "Batch-wise Quality Records",
-      "Safety Compliance"
+      "Safety Compliance",
     ],
-    icon: FileCheck
+    icon: FileCheck,
   },
   {
-    id: 5,
+    id: "05",
     title: "Automated Bottling & Dispatch",
     items: [
       "Hygienic Rinsing & Filling",
       "Tamper-Evident Capping",
       "Batch Coding & Labelling",
-      "Fast Kolhapur & Regional Delivery"
+      "Fast Kolhapur & Regional Delivery",
     ],
-    icon: Camera
-  }
-];
+    icon: Camera,
+  },
+] as const;
 
 export function HomeProcessOverview() {
+  const prefersReduced = useReducedMotion();
+
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-20 overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        
+    <section
+      className="relative w-full overflow-hidden py-14 sm:py-20 lg:py-24 text-[#0c1d38]"
+      style={{
+        background:
+          "linear-gradient(135deg, #f5f1fc 0%, #f2f8fe 45%, #fbf7f3 80%, #fdf6f9 100%)",
+        fontFamily: '"Jost", system-ui, -apple-system, sans-serif',
+      }}
+    >
+      {/* Soft pastel sky & lavender ambient orbs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -top-28 right-[8%] h-[420px] w-[420px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at center, rgba(196, 232, 255, 0.56) 0%, rgba(196, 232, 255, 0) 68%)",
+          }}
+        />
+        <div
+          className="absolute -bottom-24 left-[6%] h-[380px] w-[380px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at center, rgba(227, 216, 251, 0.52) 0%, rgba(227, 216, 251, 0) 68%)",
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8 sm:mb-10"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65 }}
+          className="mb-10 text-center sm:mb-12"
         >
-          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl text-[#0752a6]">
-            Process Overview
+          <span
+            className="inline-block text-[11px] uppercase tracking-[0.22em] text-[#0b52b8]"
+            style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+          >
+            FIVE-STAGE WORKFLOW · END TO END
+          </span>
+          <h2 className="mt-2.5 text-3xl font-light tracking-tight text-[#0c1d38] sm:text-4xl lg:text-[2.75rem]">
+            Purification &amp; Bottling{" "}
+            <em className="font-normal italic text-[#0b52b8]">Process.</em>
           </h2>
         </motion.div>
 
-        {/* Process Card Container matching Our Footprints */}
+        {/* Glass pipeline container */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="relative mx-auto w-full max-w-[1360px] rounded-2xl shadow-lg border border-gray-200/80 bg-white p-6 sm:p-8 lg:p-10"
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.7 }}
+          className="relative mx-auto w-full rounded-3xl border border-white/85 bg-white/60 p-6 shadow-[0_28px_72px_-24px_rgba(12,29,56,0.14)] backdrop-blur-xl sm:p-8 lg:p-10"
         >
-          {/* Steps */}
-          <div className="relative flex flex-col lg:flex-row justify-between items-start lg:items-stretch gap-8 lg:gap-4">
-            
+          {/* Animated flowing stream line across desktop step nodes */}
+          <div
+            className="pointer-events-none hidden lg:block absolute top-[84px] left-[11%] right-[11%] h-[2px] overflow-hidden rounded-full bg-[#0b52b8]/15"
+            aria-hidden="true"
+          >
+            {!prefersReduced && (
+              <motion.div
+                animate={{ x: ["-30%", "130%"] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: "linear" }}
+                className="h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#0ea5e9] to-[#0b52b8]"
+              />
+            )}
+          </div>
+
+          <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
             {processSteps.map((step, index) => {
               const Icon = step.icon;
               return (
-                <div 
-                  key={step.id} 
-                  className="relative flex-1 flex flex-col items-center w-full"
+                <motion.div
+                  key={step.id}
+                  initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.55, delay: index * 0.09 }}
+                  whileHover={prefersReduced ? undefined : { y: -6 }}
+                  className="group relative flex flex-col items-center rounded-2xl border border-white/70 bg-white/45 p-5 text-center transition-all duration-300 hover:border-[#0b52b8]/30 hover:bg-white/80 hover:shadow-[0_18px_38px_-18px_rgba(11,82,184,0.28)]"
                 >
-                  
-                  {/* Desktop Line + Arrow connecting nodes */}
-                  {index < processSteps.length - 1 && (
-                    <div className="hidden lg:flex absolute top-[45px] -translate-y-1/2 left-[calc(50%+45px)] w-[calc(100%-90px)] items-center z-0 px-2">
-                      <div className="h-[2px] bg-[#0752a6] w-full" />
-                      <ArrowRight className="w-6 h-6 text-[#0752a6] shrink-0 -ml-2" />
-                    </div>
-                  )}
-                  
-                  {/* Icon Box */}
-                  <div className="relative z-10 w-[90px] h-[90px] bg-white rounded-xl border-[2px] border-[#0752a6] flex items-center justify-center mb-6 shadow-sm">
-                    <Icon className="w-11 h-11 text-[#0752a6]" strokeWidth={1.5} />
-                    {/* Step Number */}
-                    <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#0752a6] text-white flex items-center justify-center font-bold text-sm border-[3px] border-white shadow-sm">
+                  {/* Floating glass icon node */}
+                  <div className="relative z-10 mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#0b52b8]/20 bg-gradient-to-br from-white to-[#edf6ff] shadow-[0_10px_24px_-10px_rgba(11,82,184,0.28)] transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="h-9 w-9 text-[#0b52b8] transition-colors group-hover:text-[#0284c7]" strokeWidth={1.6} />
+                    <span
+                      className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full border-2 border-white bg-[#0c1d38] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-white shadow-sm transition-colors group-hover:bg-[#0b52b8]"
+                      style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+                    >
                       {step.id}
-                    </div>
+                    </span>
                   </div>
 
-                  {/* Content */}
-                  <div className="text-center mt-4">
-                    <h3 className="font-bold text-[#0B1221] mb-2 min-h-[48px] flex items-end justify-center px-1 text-[18px] text-center leading-tight">
-                      <span>{step.title}</span>
-                    </h3>
-                    <ul className="space-y-1.5 text-[15px] text-slate-600">
-                      {step.items.map((item, i) => (
-                        <li key={i}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  <h3 className="mt-1 min-h-[44px] text-lg font-medium leading-snug text-[#0c1d38]">
+                    {step.title}
+                  </h3>
 
-                  {/* Mobile Arrow */}
-                  {index < processSteps.length - 1 && (
-                    <div className="lg:hidden mt-8 text-[#0752a6]">
-                      <ArrowRight className="w-6 h-6 rotate-90" />
-                    </div>
-                  )}
-                </div>
+                  <ul className="mt-3 space-y-1.5 text-sm font-light text-[#435774]">
+                    {step.items.map((item, i) => (
+                      <li key={i} className="leading-relaxed">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
               );
             })}
           </div>

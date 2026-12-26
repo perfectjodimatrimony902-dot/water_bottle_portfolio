@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { CheckCircle2, Shield, Zap, Target, Users, Wrench, DollarSign, Award, Clock, Leaf, GraduationCap, Handshake } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { CheckCircle2, Shield, Zap, Target, Clock, Handshake } from "lucide-react";
 
 const differentiators = [
   {
@@ -56,79 +56,108 @@ const differentiators = [
     ],
     icon: Handshake,
   },
-];
+] as const;
 
 export function HomeWhyChoose() {
+  const prefersReduced = useReducedMotion();
+
   return (
-    <section className="bg-white py-12 sm:py-16 md:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      className="relative w-full overflow-hidden py-14 sm:py-20 lg:py-24 text-[#0c1d38]"
+      style={{
+        background:
+          "linear-gradient(135deg, #fdf6f9 0%, #f2f8fe 44%, #f5f1fc 78%, #fbf7f3 100%)",
+        fontFamily: '"Jost", system-ui, -apple-system, sans-serif',
+      }}
+    >
+      {/* Subtle drifting pastel aura */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <motion.div
+          animate={prefersReduced ? undefined : { x: [0, -24, 0], y: [0, 22, 0] }}
+          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-24 left-[12%] h-[420px] w-[420px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at center, rgba(255, 225, 204, 0.52) 0%, rgba(255, 225, 204, 0) 68%)",
+          }}
+        />
+        <motion.div
+          animate={prefersReduced ? undefined : { x: [0, 22, 0], y: [0, -18, 0] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -bottom-24 right-[8%] h-[440px] w-[440px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at center, rgba(196, 232, 255, 0.58) 0%, rgba(196, 232, 255, 0) 68%)",
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 sm:mb-12 md:mb-16"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65 }}
+          className="mb-10 text-center sm:mb-14"
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#0752a6]">
-            What Sets Olen Apart
+          <span
+            className="inline-block text-[11px] uppercase tracking-[0.22em] text-[#0b52b8]"
+            style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+          >
+            QUALITY &amp; TRUST · OLEN STANDARD
+          </span>
+          <h2 className="mt-2.5 text-3xl font-light tracking-tight text-[#0c1d38] sm:text-4xl lg:text-[2.85rem]">
+            What Sets Olen{" "}
+            <em className="font-normal italic text-[#0b52b8]">Apart.</em>
           </h2>
-          <p className="mt-2 sm:mt-3 text-base sm:text-lg text-black">
+          <p className="mt-2.5 text-base font-light text-[#435774] sm:text-lg">
             Pure Drinking Water with Added Minerals
           </p>
-          <div className="mt-3 sm:mt-4 mx-auto h-1 w-20 sm:w-24 bg-gradient-to-r from-[#18a5df] to-[#0752a6] rounded-full" />
         </motion.div>
 
-        {/* Cards Grid */}
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Glass Cards Grid */}
+        <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {differentiators.map((item, index) => {
             const Icon = item.icon;
-            const accentColor = (index + 1) % 2 === 1 ? "#18a5df" : "#0752a6";
             const cardNumber = (index + 1).toString().padStart(2, "0");
 
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group relative rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: index * 0.08 }}
+                whileHover={prefersReduced ? undefined : { y: -6 }}
+                className="group relative overflow-hidden rounded-2xl border border-white/85 bg-white/65 p-6 shadow-[0_18px_48px_-20px_rgba(12,29,56,0.14)] backdrop-blur-lg transition-all duration-300 hover:border-[#0b52b8]/35 hover:bg-white/85 hover:shadow-[0_24px_56px_-18px_rgba(11,82,184,0.24)]"
               >
-                {/* Cut-out section with circular icon - always top-left */}
-                <div
-                  className="absolute top-0 left-0 w-20 h-20 rounded-br-xl rounded-tr-xl flex items-center justify-center"
-                  style={{ backgroundColor: accentColor }}
-                >
-                  <div className="h-14 w-14 rounded-full bg-white flex items-center justify-center">
-                    <Icon className="h-7 w-7" style={{ color: accentColor }} />
-                  </div>
-                </div>
+                {/* Top water-shimmer edge on hover */}
+                <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-                {/* Number and Title - always left-aligned */}
-                <div className="pl-24 mb-4">
-                  <div
-                    className="text-4xl font-bold leading-none mb-1"
-                    style={{ color: accentColor }}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#0b52b8]/15 bg-gradient-to-br from-white to-[#e8f4ff] text-[#0b52b8] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:text-[#0284c7]">
+                    <Icon className="h-6 w-6" strokeWidth={1.7} />
+                  </div>
+                  <span
+                    className="text-xs font-bold tracking-[0.18em] text-[#0b52b8]/65 transition-colors group-hover:text-[#0b52b8]"
+                    style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
                   >
                     {cardNumber}
-                  </div>
-                  <h3
-                    className="text-lg font-semibold leading-tight"
-                    style={{ color: accentColor }}
-                  >
-                    {item.title}
-                  </h3>
+                  </span>
                 </div>
 
-                {/* Bullet Points */}
-                <ul className="space-y-2">
+                <h3 className="mt-5 text-xl font-medium tracking-tight text-[#0c1d38]">
+                  {item.title}
+                </h3>
+
+                <ul className="mt-3.5 space-y-2">
                   {item.content.map((line) => (
                     <li
                       key={line}
-                      className="flex items-start gap-2 text-sm leading-6 text-black"
+                      className="flex items-start gap-2.5 text-sm font-light leading-6 text-[#354b6a]"
                     >
-                      <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: accentColor }} />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0ea5e9]" />
                       <span>{line}</span>
                     </li>
                   ))}
@@ -138,26 +167,25 @@ export function HomeWhyChoose() {
           })}
         </div>
 
-        {/* Premium Quote Section */}
+        {/* Frosted-Glass Brand Promise Quote */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-16"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, delay: 0.18 }}
+          className="mt-12 sm:mt-16"
         >
-          <div className="relative rounded-2xl border border-[#0752a6]/20 bg-gradient-to-br from-[#0752a6]/5 via-white to-[#18a5df]/5 p-8 lg:p-12 shadow-lg">
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#0752a6] via-[#18a5df] to-[#0752a6] rounded-t-2xl" />
-            <div className="relative">
-              <div className="absolute -top-6 -left-2 text-[#0752a6]/20">
-                <svg className="h-16 w-16" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-              </div>
-              <p className="relative text-[17px] leading-8 text-black italic font-medium pl-8">
-                Olen Mineral Water embraces purity, added mineral balance, and strict hygiene — from sourcing through automated bottling and delivery across Kolhapur, Maharashtra and beyond. Every drop is a promise of safe, refreshing hydration.
-              </p>
-            </div>
+          <div className="relative overflow-hidden rounded-3xl border border-white/90 bg-white/68 p-7 shadow-[0_24px_64px_-22px_rgba(12,29,56,0.16)] backdrop-blur-xl sm:p-10 lg:p-12">
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0b52b8] via-[#38bdf8] to-[#0b52b8] opacity-80" />
+            <span
+              className="block text-[10px] uppercase tracking-[0.2em] text-[#0b52b8]"
+              style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
+            >
+              OLEN QUALITY PROMISE · KOLHAPUR, MAHARASHTRA
+            </span>
+            <p className="mt-3 text-lg font-light italic leading-relaxed text-[#0c1d38] sm:text-xl sm:leading-9">
+              &ldquo;Olen Mineral Water embraces purity, added mineral balance, and strict hygiene — from sourcing through automated bottling and delivery across Kolhapur, Maharashtra and beyond. Every drop is a promise of safe, refreshing hydration.&rdquo;
+            </p>
           </div>
         </motion.div>
       </div>
