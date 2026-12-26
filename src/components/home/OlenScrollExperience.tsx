@@ -160,7 +160,22 @@ export function OlenScrollExperience() {
         let sloshAngle = 0;
         let sloshVel = 0;
 
+        let isStageVisible = true;
+        const stageIo =
+          typeof IntersectionObserver !== "undefined"
+            ? new IntersectionObserver(
+                (entries) => {
+                  const vis = entries[0]?.isIntersecting ?? true;
+                  isStageVisible = vis;
+                  pinned.setAttribute("data-offscreen", vis ? "false" : "true");
+                },
+                { threshold: 0.01 }
+              )
+            : null;
+        stageIo?.observe(pinned);
+
         const handleWheelImpulse = (e: WheelEvent) => {
+          if (!isStageVisible) return;
           const factor = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 320 : 1;
           const dy = e.deltaY * factor;
           const absMag = Math.min(1, (Math.abs(dy) + Math.abs(e.deltaX * factor)) / 260);
@@ -172,32 +187,26 @@ export function OlenScrollExperience() {
         window.addEventListener("wheel", handleWheelImpulse, { passive: true });
 
         const tickWaves = (_time: number, deltaMs: number) => {
+          if (!isStageVisible || currentTimelineT < 18) return;
+
           const dt = Math.min(0.05, Math.max(0.001, deltaMs / 1000));
           const stVel = scrollTriggerRef.current ? scrollTriggerRef.current.getVelocity() : 0;
 
-          // Combine instantaneous ScrollTrigger speed & mouse wheel energy into normalized intensity 0..1
           const scrollSpeedNorm = Math.min(1, Math.abs(stVel) / 1450);
           const speedIntensity = Math.min(1, Math.max(scrollSpeedNorm, wheelEnergy));
 
-          // Decay mouse wheel impulses smoothly when scrolling stops
           wheelEnergy *= Math.pow(0.08, dt);
           wheelDirectionVel *= Math.pow(0.06, dt);
 
-          // Skip expensive DOM path updates before water enters view
-          if (currentTimelineT < 18) return;
-
-          // Damping when bottle reaches full Mineralization state vs active Filling waves
           const activeFactor = currentTimelineT >= 84 ? 0.35 : 1;
           const targetAmp = (3.0 + speedIntensity * 14.0) * activeFactor;
           const ampEase = targetAmp > waveAmp ? 1 - Math.pow(0.0005, dt) : 1 - Math.pow(0.28, dt);
           waveAmp += (targetAmp - waveAmp) * ampEase;
 
-          // Horizontal ripple phase accelerates directly with scroll speed (1.6 rad/s calm -> ~10 rad/s rapid)
           const waveSpeed = 1.65 + speedIntensity * 8.4;
           frontPhase += waveSpeed * dt;
           backPhase -= waveSpeed * 0.72 * dt;
 
-          // Underdamped pendulum spring slosh (tilts with scroll velocity, oscillates naturally to rest)
           const combinedSignedVel = Math.max(
             -1,
             Math.min(1, stVel / 1300 + wheelDirectionVel * 0.7)
@@ -383,6 +392,7 @@ export function OlenScrollExperience() {
         );
 
         return () => {
+          stageIo?.disconnect();
           window.removeEventListener("wheel", handleWheelImpulse);
           gsap.ticker.remove(tickWaves);
         };
@@ -390,22 +400,7 @@ export function OlenScrollExperience() {
       rootRef
     );
 
-    const headerEl = document.querySelector("header.header-3d") as HTMLElement | null;
-    let lastHeaderH = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 0;
-    const ro =
-      headerEl && typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => {
-          const nextH = Math.round(headerEl.getBoundingClientRect().height);
-          if (nextH !== lastHeaderH) {
-            lastHeaderH = nextH;
-            ScrollTrigger.refresh();
-          }
-        })
-        : null;
-    if (ro && headerEl) ro.observe(headerEl);
-
     return () => {
-      ro?.disconnect();
       mm.revert();
       scrollTriggerRef.current = null;
       document.documentElement.style.scrollBehavior = prevScrollBehavior;
@@ -585,7 +580,7 @@ export function OlenScrollExperience() {
               className={styles.bottleImg}
               width={864}
               height={1152}
-              decoding="sync"
+              decoding="async"
               loading="eager"
             />
 
@@ -620,14 +615,12 @@ export function OlenScrollExperience() {
                   <stop offset="100%" stopColor="#9be2ff" stopOpacity="0.80" />
                 </linearGradient>
 
-                {/* Vertical depth shading inside the liquid column */}
                 <linearGradient id="olen-water-depth-shade" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.10" />
                   <stop offset="65%" stopColor="#0369a1" stopOpacity="0.10" />
                   <stop offset="100%" stopColor="#075985" stopOpacity="0.20" />
                 </linearGradient>
 
-                {/* Back surface meniscus plane (3D elliptical top water sheen) */}
                 <linearGradient
                   id="olen-water-back-surface"
                   gradientUnits="userSpaceOnUse"
@@ -641,7 +634,6 @@ export function OlenScrollExperience() {
                   <stop offset="100%" stopColor="#e0f2fe" stopOpacity="0.58" />
                 </linearGradient>
 
-                {/* Bright luminous mineral-water cylindrical refraction (80–90%) */}
                 <linearGradient
                   id="olen-water-cyl-mineral"
                   gradientUnits="userSpaceOnUse"

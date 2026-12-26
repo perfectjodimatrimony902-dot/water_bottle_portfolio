@@ -310,21 +310,29 @@ export function Navbar() {
             inset 0 1px 0 rgba(255, 255, 255, 0.78),
             inset 0 -1px 0 rgba(255, 255, 255, 0.22),
             0 8px 28px -8px rgba(12, 29, 56, 0.10);
-          transition: background 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
+          transition: background 0.35s, box-shadow 0.35s;
         }
         .header-3d.scrolled {
           background: linear-gradient(
             180deg,
-            rgba(255, 255, 255, 0.88) 0%,
-            rgba(255, 255, 255, 0.74) 54%,
-            rgba(255, 255, 255, 0.66) 100%
+            rgba(255, 255, 255, 0.92) 0%,
+            rgba(255, 255, 255, 0.84) 54%,
+            rgba(255, 255, 255, 0.78) 100%
           );
-          backdrop-filter: blur(24px) saturate(195%);
-          -webkit-backdrop-filter: blur(24px) saturate(195%);
+          backdrop-filter: blur(18px) saturate(170%);
+          -webkit-backdrop-filter: blur(18px) saturate(170%);
           box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.92),
             inset 0 -1px 0 rgba(255, 255, 255, 0.40),
             0 10px 32px -6px rgba(12, 29, 56, 0.14);
+        }
+        @media (max-width: 767px) {
+          .header-3d,
+          .header-3d.scrolled {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            background: rgba(255, 255, 255, 0.92);
+          }
         }
       `}</style>
 

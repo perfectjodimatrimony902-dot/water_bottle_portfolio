@@ -70,20 +70,16 @@ export function HomeWhyChoose() {
         fontFamily: '"Jost", system-ui, -apple-system, sans-serif',
       }}
     >
-      {/* Subtle drifting pastel aura */}
+      {/* Static pastel aura (avoids offscreen infinite animation overhead) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <motion.div
-          animate={prefersReduced ? undefined : { x: [0, -24, 0], y: [0, 22, 0] }}
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+        <div
           className="absolute -top-24 left-[12%] h-[420px] w-[420px] rounded-full"
           style={{
             background:
               "radial-gradient(circle at center, rgba(255, 225, 204, 0.52) 0%, rgba(255, 225, 204, 0) 68%)",
           }}
         />
-        <motion.div
-          animate={prefersReduced ? undefined : { x: [0, 22, 0], y: [0, -18, 0] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+        <div
           className="absolute -bottom-24 right-[8%] h-[440px] w-[440px] rounded-full"
           style={{
             background:
@@ -130,7 +126,7 @@ export function HomeWhyChoose() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
                 whileHover={prefersReduced ? undefined : { y: -6 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/85 bg-white/65 p-6 shadow-[0_18px_48px_-20px_rgba(12,29,56,0.14)] backdrop-blur-lg transition-all duration-300 hover:border-[#0b52b8]/35 hover:bg-white/85 hover:shadow-[0_24px_56px_-18px_rgba(11,82,184,0.24)]"
+                className="group relative overflow-hidden rounded-2xl border border-white/85 bg-white/88 md:bg-white/65 p-6 shadow-[0_18px_48px_-20px_rgba(12,29,56,0.14)] md:backdrop-blur-lg transition-all duration-300 hover:border-[#0b52b8]/35 hover:bg-white/95 hover:shadow-[0_24px_56px_-18px_rgba(11,82,184,0.24)]"
               >
                 {/* Top water-shimmer edge on hover */}
                 <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -175,7 +171,7 @@ export function HomeWhyChoose() {
           transition={{ duration: 0.65, delay: 0.18 }}
           className="mt-12 sm:mt-16"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-white/90 bg-white/68 p-7 shadow-[0_24px_64px_-22px_rgba(12,29,56,0.16)] backdrop-blur-xl sm:p-10 lg:p-12">
+          <div className="relative overflow-hidden rounded-3xl border border-white/90 bg-white/90 md:bg-white/68 p-7 shadow-[0_24px_64px_-22px_rgba(12,29,56,0.16)] md:backdrop-blur-xl sm:p-10 lg:p-12">
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0b52b8] via-[#38bdf8] to-[#0b52b8] opacity-80" />
             <span
               className="block text-[10px] uppercase tracking-[0.2em] text-[#0b52b8]"

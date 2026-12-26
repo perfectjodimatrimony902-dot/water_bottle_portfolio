@@ -116,7 +116,7 @@ export function HomeProcessOverview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.7 }}
-          className="relative mx-auto w-full rounded-3xl border border-white/85 bg-white/60 p-6 shadow-[0_28px_72px_-24px_rgba(12,29,56,0.14)] backdrop-blur-xl sm:p-8 lg:p-10"
+          className="relative mx-auto w-full rounded-3xl border border-white/85 bg-white/88 md:bg-white/60 p-6 shadow-[0_28px_72px_-24px_rgba(12,29,56,0.14)] md:backdrop-blur-xl sm:p-8 lg:p-10"
         >
           {/* Animated flowing stream line across desktop step nodes */}
           <div

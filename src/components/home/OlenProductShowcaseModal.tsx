@@ -769,10 +769,10 @@ function ShowcasePanel({
                 >
                   <div className={`${cfg.bobClass} flex h-full items-end will-change-transform`}>
                     <img
-                      src="/images/olen-bottle-cutout.png"
+                      src="/images/olen-bottle-cutout.webp"
                       alt={cfg.alt}
-                      width={392}
-                      height={1301}
+                      width={280}
+                      height={929}
                       decoding="async"
                       onClick={() => matchIdx >= 0 && onSelectSize(matchIdx)}
                       className="h-full w-auto cursor-pointer object-contain transition-all duration-300 hover:-translate-y-4 hover:scale-[1.06]"
