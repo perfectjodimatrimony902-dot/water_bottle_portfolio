@@ -21,20 +21,16 @@ export function HomeAbout() {
         fontFamily: '"Jost", system-ui, -apple-system, sans-serif',
       }}
     >
-      {/* Matching drifting pastel ambient glows */}
+      {/* Static pastel ambient glows (zero offscreen animation timers) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <motion.div
-          animate={prefersReduced ? undefined : { x: [0, 28, 0], y: [0, 18, 0], scale: [1, 1.05, 1] }}
-          transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
+        <div
           className="absolute -top-24 -left-20 h-[420px] w-[420px] rounded-full"
           style={{
             background:
               "radial-gradient(circle at center, rgba(252, 214, 228, 0.56) 0%, rgba(252, 214, 228, 0) 68%)",
           }}
         />
-        <motion.div
-          animate={prefersReduced ? undefined : { x: [0, -24, 0], y: [0, -20, 0], scale: [1, 1.06, 1] }}
-          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
+        <div
           className="absolute -bottom-24 right-[-6%] h-[460px] w-[460px] rounded-full"
           style={{
             background:
@@ -75,7 +71,7 @@ export function HomeAbout() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: 0.1 + idx * 0.08 }}
                 whileHover={prefersReduced ? undefined : { y: -4 }}
-                className="group rounded-2xl border border-white/85 bg-white/65 px-3.5 py-3 shadow-[0_10px_30px_-14px_rgba(12,29,56,0.12)] backdrop-blur-md transition-colors hover:border-[#0b52b8]/35 hover:bg-white/85"
+                className="group rounded-2xl border border-white/85 bg-white/88 md:bg-white/65 px-3.5 py-3 shadow-[0_10px_30px_-14px_rgba(12,29,56,0.12)] md:backdrop-blur-md transition-colors hover:border-[#0b52b8]/35 hover:bg-white/95"
               >
                 <div
                   className="text-[10px] uppercase tracking-[0.16em] text-[#0b52b8]"
@@ -96,15 +92,16 @@ export function HomeAbout() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="flex w-full items-center justify-center lg:justify-end"
         >
-          <motion.div
-            animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
-            transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-            className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[520px] rounded-3xl border border-white/90 bg-white/60 p-2 shadow-[0_28px_70px_-20px_rgba(11,82,184,0.22)] backdrop-blur-xl"
+          <div
+            className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[520px] rounded-3xl border border-white/90 bg-white/86 md:bg-white/60 p-2 shadow-[0_28px_70px_-20px_rgba(11,82,184,0.22)] md:backdrop-blur-xl"
           >
             <img
-              src="/images/olen-hero.jpg"
+              src="/images/olen-about-splash.webp"
               alt="Olen Mineral Water — Packaged Drinking Water with Added Minerals"
               loading="lazy"
+              decoding="async"
+              width={840}
+              height={848}
               className="h-auto w-full rounded-2xl object-cover"
             />
             <div
@@ -114,7 +111,7 @@ export function HomeAbout() {
               <span>PURE MINERAL WATER</span>
               <span className="text-[#0b52b8]">FSSAI · IS 14543</span>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
 

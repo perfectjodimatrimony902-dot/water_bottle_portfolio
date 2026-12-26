@@ -26,6 +26,11 @@
 }
 
 /* Soft drifting pastel background (pale pink, peach, sky blue, lavender) matching Section 2 horizon */
+.pinnedStage[data-offscreen="true"] *,
+.pinnedStage[data-offscreen="true"] {
+  animation-play-state: paused !important;
+}
+
 .backdrop {
   position: absolute;
   inset: 0;
@@ -578,6 +583,11 @@
 
 /* MOBILE: Bottle centred ~52-55% height, text below it, stage list replaced by 7 small dots */
 @media (max-width: 767px) {
+  .blob {
+    animation: none !important;
+    will-change: auto;
+  }
+
   .pinnedStage {
     min-height: 510px;
   }

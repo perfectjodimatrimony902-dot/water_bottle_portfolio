@@ -40,7 +40,7 @@ export function HomeProductLineup() {
 
         <Link
           to="/brand-your-bottle"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#0b52b8]/20 bg-white/75 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#0b52b8] shadow-sm backdrop-blur-md transition-all hover:border-[#0b52b8]/45 hover:bg-white"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#0b52b8]/20 bg-white/90 md:bg-white/75 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#0b52b8] shadow-sm md:backdrop-blur-md transition-all hover:border-[#0b52b8]/45 hover:bg-white"
           style={{ fontFamily: '"Space Mono", ui-monospace, monospace' }}
         >
           <span>Customise Yours</span>
@@ -180,8 +180,10 @@ export function HomeProductLineup() {
                 >
                   {card.isDuo && (
                     <motion.img
-                      src="/images/olen-bottle-cutout.png"
+                      src="/images/olen-bottle-cutout.webp"
                       alt=""
+                      width={280}
+                      height={929}
                       decoding="async"
                       className="mr-[-24px] h-[68%] w-auto object-contain sm:h-[70%]"
                       initial={false}
@@ -201,7 +203,7 @@ export function HomeProductLineup() {
                       transition={{ type: "spring", stiffness: 220, damping: 20, mass: 0.85 }}
                       style={{
                         transformOrigin: "50% 80%",
-                        filter: "brightness(0.88) contrast(1.06) drop-shadow(0 12px 24px rgba(0,0,0,0.4))",
+                        filter: "brightness(0.88) contrast(1.06)",
                       }}
                     />
                   )}
@@ -222,8 +224,10 @@ export function HomeProductLineup() {
                     }
                   >
                     <motion.img
-                      src="/images/olen-bottle-cutout.png"
+                      src="/images/olen-bottle-cutout.webp"
                       alt={`Olen ${card.title} bottle`}
+                      width={280}
+                      height={929}
                       decoding="async"
                       className={`w-auto object-contain ${card.bottleScaleClass}`}
                       initial={false}
@@ -237,9 +241,6 @@ export function HomeProductLineup() {
                       transition={{ type: "spring", stiffness: 210, damping: 18, mass: 0.8 }}
                       style={{
                         transformOrigin: "55% 68%",
-                        filter: isHovered
-                          ? `${card.bottleFilter ?? ""} drop-shadow(0 26px 36px rgba(0, 0, 0, 0.38))`
-                          : `${card.bottleFilter ?? ""} drop-shadow(0 16px 28px rgba(0, 0, 0, 0.28))`,
                       }}
                     />
                   </motion.div>

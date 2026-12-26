@@ -12,8 +12,6 @@ interface WavePacket {
   wavelength: number;
 }
 
-const WAVE_SAMPLES = 96;
-
 export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -23,7 +21,7 @@ export function HomeHero() {
     const canvas = canvasRef.current;
     if (!section || !canvas || typeof window === "undefined") return;
 
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -31,19 +29,44 @@ export function HomeHero() {
 
     let width = section.clientWidth || 1200;
     let height = section.clientHeight || 620;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = 1;
+    let samples = 56;
+    let gradBack: CanvasGradient | null = null;
+    let gradMid: CanvasGradient | null = null;
+    let gradFront: CanvasGradient | null = null;
+
+    const rebuildGradients = () => {
+      const isMob = width < 640;
+      const g1 = ctx.createLinearGradient(0, height * (isMob ? 0.75 : 0.65), 0, height);
+      g1.addColorStop(0, "rgba(147, 197, 253, 0.19)");
+      g1.addColorStop(1, "rgba(191, 219, 254, 0.34)");
+      gradBack = g1;
+
+      const g2 = ctx.createLinearGradient(0, height * (isMob ? 0.82 : 0.73), 0, height);
+      g2.addColorStop(0, "rgba(56, 189, 248, 0.18)");
+      g2.addColorStop(1, "rgba(125, 211, 252, 0.34)");
+      gradMid = g2;
+
+      const g3 = ctx.createLinearGradient(0, height * (isMob ? 0.88 : 0.81), 0, height);
+      g3.addColorStop(0, "rgba(14, 165, 233, 0.16)");
+      g3.addColorStop(1, "rgba(56, 189, 248, 0.30)");
+      gradFront = g3;
+    };
 
     const resize = () => {
       width = section.clientWidth || 1200;
       height = section.clientHeight || 620;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isMobileView = width < 768;
+      // 1x DPR on mobile avoids ~4x redundant GPU pixel fill while keeping smooth curves
+      dpr = isMobileView ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      samples = isMobileView ? 32 : 56;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rebuildGradients();
     };
     resize();
 
-    // Bounded, unconditionally stable traveling wave packets spawned by hover/click/scroll
     const packets: WavePacket[] = [];
 
     const spawnWavePacket = (px: number, amp: number, wavelength = 95, speed = 260) => {
@@ -54,7 +77,7 @@ export function HomeHero() {
         speed,
         wavelength,
       });
-      if (packets.length > 10) packets.shift();
+      if (packets.length > 8) packets.shift();
     };
 
     const pointer = {
@@ -78,7 +101,7 @@ export function HomeHero() {
       if (reduceMotion) return;
 
       const now = performance.now();
-      if (now - pointer.lastSplashMs > 95) {
+      if (now - pointer.lastSplashMs > 110) {
         pointer.lastSplashMs = now;
         const amp = Math.min(14, 5 + Math.abs(dx) * 0.18);
         spawnWavePacket(px, amp, 90, 240);
@@ -92,18 +115,22 @@ export function HomeHero() {
     const onPointerDown = (e: PointerEvent) => {
       if (reduceMotion) return;
       const rect = section.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      spawnWavePacket(px, 20, 110, 290);
+      spawnWavePacket(e.clientX - rect.left, 20, 110, 290);
     };
 
     let lastScrollY = window.scrollY;
     let lastScrollSpawnMs = 0;
+    let isVisible = true;
+
     const onScroll = () => {
-      if (reduceMotion) return;
+      if (reduceMotion || !isVisible) {
+        lastScrollY = window.scrollY;
+        return;
+      }
       const dy = window.scrollY - lastScrollY;
       lastScrollY = window.scrollY;
       const now = performance.now();
-      if (now - lastScrollSpawnMs > 120 && Math.abs(dy) > 4) {
+      if (now - lastScrollSpawnMs > 140 && Math.abs(dy) > 6) {
         lastScrollSpawnMs = now;
         const amp = Math.min(12, Math.abs(dy) * 0.06);
         spawnWavePacket(width * 0.3, amp, 130, 220);
@@ -116,24 +143,23 @@ export function HomeHero() {
     section.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    let isVisible = true;
-    const io =
-      typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(
-            (entries) => {
-              isVisible = entries[0]?.isIntersecting ?? true;
-            },
-            { threshold: 0.01 }
-          )
-        : null;
-    io?.observe(section);
-
-    const ro =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
     ro?.observe(section);
 
     let rafId = 0;
-    let lastTime = performance.now();
+    let isRunning = false;
+
+    const startLoop = () => {
+      if (isRunning || reduceMotion) return;
+      isRunning = true;
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const stopLoop = () => {
+      if (!isRunning) return;
+      isRunning = false;
+      cancelAnimationFrame(rafId);
+    };
 
     const sampleInteractivePackets = (x: number, timeSec: number) => {
       let sum = 0;
@@ -142,19 +168,20 @@ export function HomeHero() {
         const age = timeSec - pk.bornAt;
         if (age < 0 || age > 2.4) continue;
         const dist = Math.abs(x - pk.centerX);
-        const front = age * pk.speed;
-        const ringDist = dist - front;
+        const ringDist = dist - age * pk.speed;
         const env = Math.exp(-(ringDist * ringDist) / (pk.wavelength * pk.wavelength * 1.4));
         const timeDecay = Math.exp(-age * 1.35);
         sum += pk.amp * env * timeDecay * Math.cos((ringDist / pk.wavelength) * Math.PI * 2);
       }
-      // Subtle gentle lift directly beneath cursor when hovering near water
       if (pointer.active) {
         const dx = x - pointer.x;
-        sum -= Math.exp(-(dx * dx) / (150 * 150)) * 5.5;
+        sum -= Math.exp(-(dx * dx) / 22500) * 5.5;
       }
       return Math.max(-28, Math.min(28, sum));
     };
+
+    const ptsX = new Float32Array(64);
+    const ptsY = new Float32Array(64);
 
     const drawWaveLayer = (
       baseRatioY: number,
@@ -166,150 +193,151 @@ export function HomeHero() {
       speedB: number,
       ampB: number,
       packetGain: number,
-      topColor: string,
-      bottomColor: string,
+      fillGrad: CanvasGradient | null,
       crestStroke: string,
       crestWidth: number
     ) => {
       const baseY = height * baseRatioY;
-      const pts: { x: number; y: number }[] = [];
+      const n = samples;
+      const hasPackets = !reduceMotion && (packets.length > 0 || pointer.active);
 
-      for (let i = 0; i < WAVE_SAMPLES; i++) {
-        const u = i / (WAVE_SAMPLES - 1);
+      for (let i = 0; i < n; i++) {
+        const u = i / (n - 1);
         const x = u * width;
         const swell =
           Math.sin(u * freqA + timeSec * speedA) * ampA +
           Math.sin(u * freqB - timeSec * speedB) * ampB;
-        const interactiveOffset = reduceMotion ? 0 : sampleInteractivePackets(x, timeSec) * packetGain;
-        const y = baseY + swell + interactiveOffset;
-        pts.push({ x, y });
+        const interactiveOffset = hasPackets ? sampleInteractivePackets(x, timeSec) * packetGain : 0;
+        ptsX[i] = x;
+        ptsY[i] = baseY + swell + interactiveOffset;
       }
 
       ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length - 1; i++) {
-        const mx = (pts[i].x + pts[i + 1].x) * 0.5;
-        const my = (pts[i].y + pts[i + 1].y) * 0.5;
-        ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+      ctx.moveTo(ptsX[0], ptsY[0]);
+      for (let i = 1; i < n - 1; i++) {
+        ctx.quadraticCurveTo(ptsX[i], ptsY[i], (ptsX[i] + ptsX[i + 1]) * 0.5, (ptsY[i] + ptsY[i + 1]) * 0.5);
       }
-      const last = pts[pts.length - 1];
-      ctx.lineTo(last.x, last.y);
-
-      // Fill translucent water volume down to section floor
+      ctx.lineTo(ptsX[n - 1], ptsY[n - 1]);
       ctx.lineTo(width, height + 4);
       ctx.lineTo(0, height + 4);
       ctx.closePath();
 
-      const grad = ctx.createLinearGradient(0, baseY - 28, 0, height);
-      grad.addColorStop(0, topColor);
-      grad.addColorStop(1, bottomColor);
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Delicate sunlit meniscus rim line along surface
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length - 1; i++) {
-        const mx = (pts[i].x + pts[i + 1].x) * 0.5;
-        const my = (pts[i].y + pts[i + 1].y) * 0.5;
-        ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+      if (fillGrad) {
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
       }
-      ctx.lineTo(last.x, last.y);
+
+      ctx.beginPath();
+      ctx.moveTo(ptsX[0], ptsY[0]);
+      for (let i = 1; i < n - 1; i++) {
+        ctx.quadraticCurveTo(ptsX[i], ptsY[i], (ptsX[i] + ptsX[i + 1]) * 0.5, (ptsY[i] + ptsY[i + 1]) * 0.5);
+      }
+      ctx.lineTo(ptsX[n - 1], ptsY[n - 1]);
       ctx.strokeStyle = crestStroke;
       ctx.lineWidth = crestWidth;
       ctx.stroke();
     };
 
     const renderFrame = (now: number) => {
-      const dt = Math.min(0.04, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
+      if (!isVisible && !reduceMotion) {
+        isRunning = false;
+        return;
+      }
 
       const tSec = reduceMotion ? 0 : now * 0.001;
       for (let i = packets.length - 1; i >= 0; i--) {
         if (tSec - packets[i].bornAt > 2.4) packets.splice(i, 1);
       }
 
-      if (isVisible || reduceMotion) {
-        ctx.clearRect(0, 0, width, height);
-        const isNarrowMobile = width < 640;
+      ctx.clearRect(0, 0, width, height);
+      const isNarrowMobile = width < 640;
 
-        // Back translucent periwinkle-aqua wave
-        drawWaveLayer(
-          isNarrowMobile ? 0.78 : 0.69,
-          tSec,
-          5.2,
-          0.55,
-          isNarrowMobile ? 7 : 10,
-          9.4,
-          0.85,
-          isNarrowMobile ? 3.2 : 4.5,
-          0.45,
-          "rgba(147, 197, 253, 0.19)",
-          "rgba(191, 219, 254, 0.34)",
-          "rgba(255, 255, 255, 0.58)",
-          1.5
-        );
+      drawWaveLayer(
+        isNarrowMobile ? 0.78 : 0.69,
+        tSec,
+        5.2,
+        0.55,
+        isNarrowMobile ? 7 : 10,
+        9.4,
+        0.85,
+        isNarrowMobile ? 3.2 : 4.5,
+        0.45,
+        gradBack,
+        "rgba(255, 255, 255, 0.58)",
+        1.5
+      );
 
-        // Middle crystal cyan wave
-        drawWaveLayer(
-          isNarrowMobile ? 0.85 : 0.77,
-          tSec,
-          4.4,
-          -0.72,
-          isNarrowMobile ? 8 : 11,
-          8.6,
-          0.95,
-          isNarrowMobile ? 3.5 : 5.0,
-          0.75,
-          "rgba(56, 189, 248, 0.18)",
-          "rgba(125, 211, 252, 0.34)",
-          "rgba(255, 255, 255, 0.74)",
-          1.8
-        );
+      drawWaveLayer(
+        isNarrowMobile ? 0.85 : 0.77,
+        tSec,
+        4.4,
+        -0.72,
+        isNarrowMobile ? 8 : 11,
+        8.6,
+        0.95,
+        isNarrowMobile ? 3.5 : 5.0,
+        0.75,
+        gradMid,
+        "rgba(255, 255, 255, 0.74)",
+        1.8
+      );
 
-        // Front pearlescent aqua wave
-        drawWaveLayer(
-          isNarrowMobile ? 0.91 : 0.85,
-          tSec,
-          6.0,
-          0.92,
-          isNarrowMobile ? 6 : 8,
-          11.2,
-          -1.15,
-          isNarrowMobile ? 2.8 : 4.0,
-          1.0,
-          "rgba(14, 165, 233, 0.16)",
-          "rgba(56, 189, 248, 0.30)",
-          "rgba(255, 255, 255, 0.88)",
-          2.1
-        );
-      }
+      drawWaveLayer(
+        isNarrowMobile ? 0.91 : 0.85,
+        tSec,
+        6.0,
+        0.92,
+        isNarrowMobile ? 6 : 8,
+        11.2,
+        -1.15,
+        isNarrowMobile ? 2.8 : 4.0,
+        1.0,
+        gradFront,
+        "rgba(255, 255, 255, 0.88)",
+        2.1
+      );
 
       if (!reduceMotion) {
         rafId = requestAnimationFrame(renderFrame);
       }
     };
 
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = entries[0]?.isIntersecting ?? true;
+              if (isVisible) {
+                if (reduceMotion) renderFrame(performance.now());
+                else startLoop();
+              } else {
+                stopLoop();
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    io?.observe(section);
+
     if (reduceMotion) {
       renderFrame(performance.now());
     } else {
-      rafId = requestAnimationFrame(renderFrame);
+      startLoop();
     }
 
     const onReduceChange = () => {
       reduceMotion = mqReduce.matches;
       if (reduceMotion) {
-        cancelAnimationFrame(rafId);
+        stopLoop();
         renderFrame(performance.now());
       } else {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(renderFrame);
+        startLoop();
       }
     };
     mqReduce.addEventListener("change", onReduceChange);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       mqReduce.removeEventListener("change", onReduceChange);
       section.removeEventListener("pointermove", onPointerMove);
       section.removeEventListener("pointerleave", onPointerLeave);
@@ -322,7 +350,7 @@ export function HomeHero() {
 
   return (
     <section ref={sectionRef} className={styles.waterSection} aria-label="Hero">
-      {/* Matching front-page pastel gradient & drifting atmospheric glows */}
+      {/* Static pastel atmospheric glows (zero idle CSS animation over canvas on mobile) */}
       <div className={styles.pastelBackdrop} aria-hidden="true">
         <div className={`${styles.blob} ${styles.blobPink}`} />
         <div className={`${styles.blob} ${styles.blobPeach}`} />
@@ -330,13 +358,13 @@ export function HomeHero() {
         <div className={`${styles.blob} ${styles.blobLavender}`} />
       </div>
 
-      {/* Interactive 60fps shallow-water waves, pointer ripples & cursor-reactive glass bubbles */}
+      {/* Interactive shallow-water waves & pointer ripples */}
       <canvas ref={canvasRef} className={styles.interactiveCanvas} aria-hidden="true" />
 
       <div className="relative z-10 mx-auto grid max-w-[1400px] items-center gap-4 sm:gap-8 px-4 pt-2 pb-10 sm:px-6 sm:py-14 md:grid-cols-2 lg:gap-12 lg:px-8 lg:py-16">
         {/* Left: Brand headline & details */}
         <div className="order-2 flex flex-col items-start md:order-1">
-          <div className="inline-flex max-w-full items-center gap-1.5 sm:gap-2 rounded-full border border-[#0b52b8]/20 bg-white/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b52b8] shadow-sm backdrop-blur-md">
+          <div className="inline-flex max-w-full items-center gap-1.5 sm:gap-2 rounded-full border border-[#0b52b8]/20 bg-white/88 md:bg-white/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b52b8] shadow-sm md:backdrop-blur-md">
             <Droplets className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#0284c7]" />
             <span className="truncate">Food &amp; Beverages · Drinking Water</span>
           </div>
@@ -365,23 +393,23 @@ export function HomeHero() {
             </Link>
             <a
               href="#about"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#0c1d38]/20 bg-white/80 px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold text-[#0c1d38] shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0b52b8] hover:text-[#0b52b8] hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#0c1d38]/20 bg-white/90 md:bg-white/80 px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold text-[#0c1d38] shadow-sm md:backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0b52b8] hover:text-[#0b52b8] hover:bg-white"
             >
               Learn More
             </a>
           </div>
         </div>
 
-        {/* Right: Square OLEN Premium Water Splash Advertisement visual */}
+        {/* Right: Optimized 182KB square OLEN splash WebP */}
         <div className="order-1 flex w-full justify-center md:order-2 md:justify-end">
-          <div className="relative w-full max-w-[280px] sm:max-w-[400px] lg:max-w-[500px] overflow-hidden rounded-2xl border border-white/85 bg-white/60 p-1.5 shadow-[0_24px_64px_-16px_rgba(12,29,56,0.20)] backdrop-blur-md">
+          <div className="relative w-full max-w-[280px] sm:max-w-[400px] lg:max-w-[500px] overflow-hidden rounded-2xl border border-white/85 bg-white/82 md:bg-white/60 p-1.5 shadow-[0_24px_64px_-16px_rgba(12,29,56,0.20)] md:backdrop-blur-md">
             <div className="relative aspect-square w-full overflow-hidden rounded-xl">
               <Image
-                src="/images/OLEN Premium Water Splash Advertisement (1).png"
+                src="/images/olen-hero-splash.webp"
                 alt="Olen Mineral Water — Premium Water with Added Minerals"
                 fill
                 priority
-                quality={90}
+                quality={88}
                 sizes="(max-width: 767px) 280px, (max-width: 1024px) 400px, 500px"
                 className="object-cover object-center"
               />
