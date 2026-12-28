@@ -116,7 +116,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         const emailSent = await sendEmail({
           to: email,
-          subject: 'Application Received - KHM Infra Innovations',
+          subject: 'Application Received - Olen Mineral Water',
           html: emailHtml,
         });
 

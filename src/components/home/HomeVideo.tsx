@@ -21,7 +21,7 @@ export function HomeVideo() {
           className="relative mx-auto mt-10 aspect-video max-w-4xl overflow-hidden rounded-lg border border-gray-200 shadow-elegant"
         >
           <iframe
-            title="KHM Infra Innovations corporate video"
+            title="Olen Mineral Water overview video"
             src={VIDEO_URL}
             className="absolute inset-0 h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

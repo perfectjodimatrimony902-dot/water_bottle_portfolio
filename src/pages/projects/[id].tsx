@@ -91,7 +91,7 @@ export default function ProjectDetailPage() {
   return (
     <>
       <Head>
-        <title>{project.title} | KHM Infra Innovations</title>
+        <title>{project.title} | Olen Mineral Water</title>
         <meta name="description" content={project.description} />
       </Head>
 

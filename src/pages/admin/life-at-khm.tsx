@@ -257,7 +257,7 @@ export default function AdminLifeAtKHMPage() {
   };
 
   return (
-    <AdminShell title="Life at KHM Gallery">
+    <AdminShell title="Life at Olen Mineral Water Gallery">
       {error && (
         <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
           {error}
@@ -273,7 +273,7 @@ export default function AdminLifeAtKHMPage() {
           <div className="flex-1">
             <h3 className="text-lg font-semibold text-slate-800 mb-2">About This Section</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              The Life at KHM gallery appears on the About page, displaying images of company events, team activities, and workplace culture.
+              The Life at Olen Mineral Water gallery appears on the About page, displaying images of company events, team activities, and workplace culture.
               Upload images here to dynamically populate the gallery. Images will be displayed in the order they were added.
             </p>
           </div>
@@ -302,7 +302,7 @@ export default function AdminLifeAtKHMPage() {
           <ImageIconLucide className="h-16 w-16 mx-auto text-slate-300 mb-4" />
           <h3 className="text-lg font-medium text-slate-700 mb-2">No images uploaded yet</h3>
           <p className="text-sm text-slate-500 mb-6">
-            Upload your first image to get started with the Life at KHM gallery.
+            Upload your first image to get started with the Life at Olen Mineral Water gallery.
           </p>
           <Button onClick={openUploadModal}>
             <Plus className="h-4 w-4" /> Add First Image
@@ -457,7 +457,7 @@ export default function AdminLifeAtKHMPage() {
         open={!!deleteId}
         onClose={() => setDeleteId(null)}
         onConfirm={() => deleteId && handleDelete(deleteId)}
-        message="Are you sure you want to delete this image? This action will also remove the image from Cloudinary and it will no longer appear in the Life at KHM gallery."
+        message="Are you sure you want to delete this image? This action will also remove the image from Cloudinary and it will no longer appear in the Life at Olen Mineral Water gallery."
       />
     </AdminShell>
   );

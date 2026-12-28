@@ -126,14 +126,14 @@ export default function BlogDetailPage() {
     dateModified: blog.updatedAt,
     author: {
       '@type': 'Organization',
-      name: 'KHM Infra Innovations'
+      name: 'Olen Mineral Water'
     },
     publisher: {
       '@type': 'Organization',
-      name: 'KHM Infra Innovations',
+      name: 'Olen Mineral Water',
       logo: {
         '@type': 'ImageObject',
-        url: '/khm-logo.png'
+        url: '/images/olen-logo.svg'
       }
     }
   };
@@ -141,7 +141,7 @@ export default function BlogDetailPage() {
   return (
     <>
       <Head>
-        <title>{blog.title} | KHM Infra Innovations</title>
+        <title>{blog.title} | Olen Mineral Water</title>
         <meta name="description" content={blog.excerpt} />
         
         {/* Open Graph */}
@@ -246,7 +246,7 @@ export default function BlogDetailPage() {
 
                 {/* Short Description */}
                 <p className="text-lg leading-relaxed text-slate-600 mb-8 font-medium">
-                  {blog.excerpt || "Industry insights, innovations, and expert knowledge from KHM Infra."}
+                  {blog.excerpt || "News, product updates, and hydration insights from Olen Mineral Water."}
                 </p>
 
                 {/* Full Content */}

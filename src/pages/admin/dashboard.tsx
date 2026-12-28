@@ -4,7 +4,7 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { Card } from "@/components/admin/ui";
 import { useAdminCollection } from "@/lib/admin-store";
 import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, BarChart, Bar, CartesianGrid } from "recharts";
-import { FolderKanban, Wrench, Users, FileText, Eye, MessageSquare, Loader2 } from "lucide-react";
+import { FolderKanban, Wrench, Users, Eye, MessageSquare, Loader2 } from "lucide-react";
 
 
 interface DashboardStats {
@@ -118,7 +118,6 @@ export default function AdminDashboardPage() {
     { label: "Total Projects", value: stats?.totalProjects ?? 0, icon: FolderKanban, to: "/admin/projects", color: "from-sky-500 to-cyan-400" },
     { label: "Total Services", value: stats?.totalServices ?? 0, icon: Wrench, to: "/admin/services", color: "from-emerald-500 to-teal-400" },
     { label: "Total Leads", value: stats?.totalLeads ?? 0, icon: Users, to: "/admin/leads", color: "from-amber-500 to-orange-400" },
-    { label: "Total Blogs", value: stats?.totalBlogs ?? 0, icon: FileText, to: "/admin/blog", color: "from-fuchsia-500 to-pink-400" },
     { label: "Website Visitors", value: stats?.totalVisitors ?? 0, icon: Eye, to: "/admin/dashboard", color: "from-indigo-500 to-blue-400" },
     { label: "Testimonials", value: stats?.totalTestimonials ?? 0, icon: MessageSquare, to: "/admin/testimonials", color: "from-rose-500 to-red-400" },
   ];

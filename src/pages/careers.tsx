@@ -634,7 +634,7 @@ export default function CareersPage() {
             <div className="h-[4px] w-[80px] bg-[#22C55E] rounded-full mb-8" />
 
             <p className="text-[#4B5563] text-lg leading-relaxed font-normal">
-              At KHM Infra, our people are our greatest strength. Whether you're beginning your career or bringing years of experience, you'll find opportunities to grow, contribute, and make a meaningful impact. We believe in fostering a collaborative, innovative, and supportive work environment where every team member's ideas are valued. Join KHM Infra and be part of a team that's shaping sustainable infrastructure and delivering excellence through dedication, expertise, and teamwork. KHM Infra welcomes passionate, skilled, and committed professionals who are ready to grow with us and contribute to building a better future.
+              At Olen Mineral Water, our people are our greatest strength. Whether you're beginning your career or bringing years of experience, you'll find opportunities to grow, contribute, and make a meaningful impact. We believe in fostering a collaborative, innovative, and supportive work environment where every team member's ideas are valued. Join Olen Mineral Water and help us deliver quality packaged drinking water to customers.
             </p>
 
             {/* Highlighted Card */}
@@ -862,11 +862,11 @@ export default function CareersPage() {
 
             <div className="space-y-3">
               <p className="text-[#09090B] text-lg leading-relaxed font-normal">
-                At KHM Infra, we believe that our employees are our greatest asset. We are committed to creating a supportive and inspiring workplace where every individual has the opportunity to learn, grow, and build a rewarding career.
+                At Olen Mineral Water, we believe our employees are our greatest asset. We are committed to creating a supportive and inspiring workplace where every individual has the opportunity to learn, grow, and build a rewarding career.
               </p>
 
               <p className="text-[#09090B] text-lg leading-relaxed font-normal">
-                When you join KHM Infra, you become a valued member of our team. We encourage continuous learning, professional development, and career growth by providing opportunities to enhance your skills and take on new challenges.
+                When you join Olen Mineral Water, you become a valued member of our team. We encourage continuous learning, professional development, and career growth by providing opportunities to enhance your skills and take on new challenges.
               </p>
 
               <p className="text-[#09090B] text-lg leading-relaxed font-normal">
@@ -878,7 +878,7 @@ export default function CareersPage() {
               </p>
 
               <p className="text-[#09090B] text-lg leading-relaxed font-normal">
-                If you're passionate about building a successful career with KHM Infra, we'd love to hear from you.
+                If you're passionate about building a successful career with Olen Mineral Water, we'd love to hear from you.
               </p>
 
               <p className="text-[#09090B] text-lg leading-relaxed font-normal">
@@ -889,13 +889,13 @@ export default function CareersPage() {
             {/* Contact Card */}
             <div className="mt-5 flex justify-start">
               <a
-                href="mailto:hr@khminfra.com"
+                href="mailto:info@olenmineralwater.com"
                 className="inline-flex items-center gap-4 bg-blue-50 hover:bg-blue-100 rounded-2xl px-4 py-2 transition-all duration-300 group shadow-md hover:shadow-lg"
               >
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-blue-200 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   <Mail className="w-6 h-6 text-[#0752a6]" />
                 </div>
-                <span className="text-[#0752a6] font-semibold text-lg">hr@khminfra.com</span>
+                <span className="text-[#0752a6] font-semibold text-lg">info@olenmineralwater.com</span>
               </a>
             </div>
           </motion.div>
@@ -1087,12 +1087,12 @@ export default function CareersPage() {
                     Official Communication Channels
                   </h3>
                   <p className="text-[16px] leading-[1.6] text-[#4B5563] mb-4">
-                    KHM recruiters may contact candidates on professional networks (e.g., LinkedIn) to share opportunities. Formal recruitment and data requests will use official KHM channels:
+                    Olen Mineral Water recruiters may contact candidates on professional networks (e.g., LinkedIn) to share opportunities. Formal recruitment and data requests will use official Olen Mineral Water channels:
                   </p>
                   <ul className="text-[15px] leading-[1.6] text-[#4B5563] space-y-[10px] flex-1">
                     <li className="flex items-center gap-3">
                       <Check className="w-5 h-5 text-[#22C55E] flex-shrink-0" />
-                      <span>email (@khminfra.com / @khminfra.[country code])</span>
+                      <span>email (@olenmineralwater.com)</span>
                     </li>
                     <li className="flex items-center gap-3">
                       <Check className="w-5 h-5 text-[#22C55E] flex-shrink-0" />
@@ -1105,7 +1105,7 @@ export default function CareersPage() {
                   </ul>
                   <div className="mt-5 pt-4 border-t border-gray-200 flex items-center gap-2">
                     <Shield className="w-4 h-4 text-gray-400" />
-                    <span className="text-[14px] text-gray-500">Official KHM Recruitment</span>
+                    <span className="text-[14px] text-gray-500">Official Olen Mineral Water Recruitment</span>
                   </div>
                 </motion.div>
 
@@ -1124,12 +1124,12 @@ export default function CareersPage() {
                     Secure Job Offers
                   </h3>
                   <p className="text-[16px] leading-[1.6] text-[#4B5563] mb-4">
-                    Formal job offers from KHM are shared through our secure candidate portal. You will receive a unique link and login details to access and review your offer and related documents.
+                    Formal job offers from Olen Mineral Water are shared through our secure candidate portal. You will receive a unique link and login details to access and review your offer and related documents.
                   </p>
                   <div className="flex-1"></div>
                   <div className="mt-5 pt-4 border-t border-gray-200 flex items-center gap-2">
                     <Shield className="w-4 h-4 text-gray-400" />
-                    <span className="text-[14px] text-gray-500">Official KHM Recruitment</span>
+                    <span className="text-[14px] text-gray-500">Official Olen Mineral Water Recruitment</span>
                   </div>
                 </motion.div>
 
@@ -1148,12 +1148,12 @@ export default function CareersPage() {
                     No Payment Required
                   </h3>
                   <p className="text-[16px] leading-[1.6] text-[#4B5563] mb-4">
-                    KHM will never ask you to pay any money at any point during the recruitment process or to secure equipment when joining.
+                    Olen Mineral Water will never ask you to pay any money at any point during the recruitment process or to secure equipment when joining.
                   </p>
                   <div className="flex-1"></div>
                   <div className="mt-5 pt-4 border-t border-gray-200 flex items-center gap-2">
                     <Shield className="w-4 h-4 text-gray-400" />
-                    <span className="text-[14px] text-gray-500">Official KHM Recruitment</span>
+                    <span className="text-[14px] text-gray-500">Official Olen Mineral Water Recruitment</span>
                   </div>
                 </motion.div>
               </div>
@@ -1656,7 +1656,7 @@ export default function CareersPage() {
                         onChange={handleEnquiryInputChange}
                         rows={4}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0752a6] focus:border-transparent resize-none"
-                        placeholder="Tell us about your skills, preferred role, and why you want to join KHM..."
+                        placeholder="Tell us about your skills, preferred role, and why you want to join Olen Mineral Water..."
                       />
                     </div>
 

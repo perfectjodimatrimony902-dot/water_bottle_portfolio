@@ -13,7 +13,7 @@ export const INFRASTRUCTURE_CONTENT = {
   ],
   teamWork: {
     title: "Power Of Team Work",
-    body: "KHM Infra Innovations Pvt. Ltd. is a team of highly dedicated professionals with years of experience in the water and wastewater treatment industry. Our team consists of engineers, technicians, and project managers who work together to provide innovative and cost-effective solutions to our clients.",
+    body: "Olen Mineral Water brings together a dedicated team focused on producing safe, high-quality packaged drinking water and serving customers reliably.",
   },
   designStandards: {
     title: "Global Industry Design Standards",
@@ -31,7 +31,7 @@ export const INFRASTRUCTURE_CONTENT = {
   qualityPolicy: [
     {
       title: "Quality Policy",
-      body: "KHM Infra Innovations is committed to meet customer requirements and applicable statutory and regulatory requirements through continual improvement of our quality management system. We strive to deliver products and services that consistently meet quality objectives and enhance customer satisfaction.",
+      body: "Olen Mineral Water is committed to meeting customer and applicable regulatory requirements through continual improvement of our quality management system. We strive to provide products that consistently meet quality objectives and customer expectations.",
     },
     {
       title: "Health, Safety & Environment Policy",

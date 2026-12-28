@@ -7,7 +7,7 @@ export function HomeGlobal() {
       <section className="relative overflow-hidden bg-white py-10 lg:py-12">
         <div className="mx-auto max-w-[1400px] px-4 text-center lg:px-6">
           <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl text-[#0752a6]">
-            Our Footprints
+            Olen Mineral Water
           </h2>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -16,8 +16,8 @@ export function HomeGlobal() {
             className="relative mx-auto mt-8 w-full max-w-[900px] px-0"
           >
             <Image
-              src="/images/khm-map-older.jpeg"
-              alt="Global presence map"
+              src="/images/olen-about-splash.webp"
+              alt="Olen Mineral Water packaged drinking water bottles"
               width={1200}
               height={0}
               className="rounded-2xl shadow-lg border border-gray-200/80 w-full h-auto"

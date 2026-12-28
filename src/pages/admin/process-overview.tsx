@@ -236,7 +236,7 @@ export default function AdminProcessOverviewPage() {
             <h3 className="text-lg font-semibold text-slate-800 mb-2">About This Section</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               The Process Overview image appears on the homepage, full-screen after "The World Is Our Playground" section 
-              and above "What Sets KHM Apart". Upload one image to display in this section. Uploading a new image will 
+              and above "What Sets Olen Mineral Water Apart". Upload one image to display in this section. Uploading a new image will
               automatically replace the previous one.
             </p>
           </div>

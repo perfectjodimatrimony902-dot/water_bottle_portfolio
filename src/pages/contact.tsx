@@ -62,6 +62,7 @@ export default function ContactPage() {
                         phone: String(fd.get("phone") ?? ""),
                         email: String(fd.get("email") ?? ""),
                         company: String(fd.get("company") ?? ""),
+                        service: "Food & Beverages — Drinking Water (Mineral Water)",
                         feedback: String(fd.get("feedback") ?? ""),
                         message: String(fd.get("message") ?? ""),
                       }),

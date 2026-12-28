@@ -1,6 +1,6 @@
 /**
  * Premium full-viewport hero with Swiper (auto-play, fade, parallax) + Framer Motion.
- * Stack: React + Vite + Tailwind + Framer Motion + Swiper — matches KHM logo flow (eco green + aqua + deep navy).
+ * Stack: React + Vite + Tailwind + Framer Motion + Swiper — styled for the Olen Mineral Water brand.
  */
 import { useMemo } from "react";
 import { Link } from "@/__compat__/react-router-dom";

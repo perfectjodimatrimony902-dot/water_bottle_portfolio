@@ -74,7 +74,7 @@ export default function ServiceDetailPage() {
     description: service.description,
     provider: {
       '@type': 'Organization',
-      name: 'KHM Infra Innovations'
+      name: 'Olen Mineral Water'
     }
   };
 
@@ -82,7 +82,7 @@ export default function ServiceDetailPage() {
   return (
     <>
       <Head>
-        <title>{service.title} | KHM Infra Innovations</title>
+        <title>{service.title} | Olen Mineral Water</title>
         <meta name="description" content={service.description} />
         <link rel="canonical" href={currentUrl} />
         

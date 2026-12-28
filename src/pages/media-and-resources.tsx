@@ -421,7 +421,7 @@ export default function MediaAndResourcesPage() {
 
   useEffect(() => {
 
-    document.title = "Media & Resources - KHM Infra Innovations | Water & Wastewater Treatment Projects";
+    document.title = "Media & Resources | Olen Mineral Water";
 
 
 
@@ -849,7 +849,7 @@ export default function MediaAndResourcesPage() {
 
           <div className="text-center mb-12">
 
-            <h2 className="text-4xl font-bold text-[#0752a6] sm:text-5xl">Stay Connected with KHM</h2>
+            <h2 className="text-4xl font-bold text-[#0752a6] sm:text-5xl">Stay Connected with Olen Mineral Water</h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
 
