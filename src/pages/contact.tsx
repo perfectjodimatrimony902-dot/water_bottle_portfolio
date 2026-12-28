@@ -26,7 +26,6 @@ export default function ContactPage() {
   const [error, setError] = useState<string | null>(null);
   const { settings } = useWebsiteSettings();
   const phones = getPhoneNumbers(settings.phone);
-  const whatsappUrl = `https://wa.me/9511785597`;
   const mapsEmbedUrl = getMapsEmbedUrl(settings.address);
 
   return (
@@ -160,13 +159,19 @@ export default function ContactPage() {
               </div>
             ))}
 
-            <a
-              href={whatsappUrl}
-              target="_blank" rel="noreferrer"
-              className="flex items-center justify-center gap-2 rounded-2xl bg-eco text-primary-foreground py-4 font-semibold shadow-elegant hover-lift"
+            <div
+              className="flex justify-center"
             >
-              <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
-            </a>
+              <span
+                role="img"
+                aria-label="WhatsApp (number not configured)"
+                title="WhatsApp number not configured"
+                className="grid h-11 w-11 place-items-center rounded-xl bg-eco text-primary-foreground"
+              >
+                <MessageCircle className="h-5 w-5" />
+              </span>
+            </div>
+
           </div>
         </div>
       </section>
