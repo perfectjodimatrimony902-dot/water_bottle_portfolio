@@ -7,6 +7,9 @@ import {
   FolderKanban,
   MessageSquare,
   Users,
+  Briefcase,
+  BookOpen,
+  ClipboardList,
   Settings as SettingsIcon,
   LogOut,
   Menu,
@@ -14,6 +17,7 @@ import {
   Image,
   Award,
   Droplets,
+  Network,
 } from "lucide-react";
 import { BrandLogoLink } from "@/components/BrandLogo";
 import { isAuthed, logout } from "@/lib/admin-store";
@@ -23,7 +27,17 @@ const menu = [
   { to: "/admin/bottles", label: "Bottles & Pricing", icon: Droplets },
   { to: "/admin/services", label: "Services", icon: Wrench },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
+  { to: "/admin/gallery", label: "Media & Resources", icon: Image },
+  { to: "/admin/blog", label: "Blog", icon: BookOpen },
+  { to: "/admin/careers", label: "Careers", icon: Briefcase },
+  { to: "/admin/job-enquiries", label: "Job Enquiries", icon: Users },
   { to: "/admin/about-statistics", label: "About Statistics", icon: Award },
+  { to: "/admin/team", label: "Team Members", icon: Users },
+  { to: "/admin/team-hierarchy", label: "Team Hierarchy", icon: Network },
+  { to: "/admin/management-team-banner", label: "Management Team Banner", icon: Image },
+  { to: "/admin/process-overview", label: "Process Overview", icon: ClipboardList },
+  { to: "/admin/life-at-khm", label: "Life at Olen Gallery", icon: Image },
+  { to: "/admin/learn-beyond-work", label: "Learn Beyond Work", icon: BookOpen },
   { to: "/admin/testimonials", label: "Testimonials", icon: MessageSquare },
   { to: "/admin/leads", label: "Contact Leads", icon: Users },
   { to: "/admin/brand-bottle-enquiries", label: "Brand Bottle Enquiries", icon: Droplets },
@@ -93,7 +107,7 @@ export function AdminShell({ title, children }: { title: string; children: React
         </div>
         <nav className="p-3 space-y-1 overflow-y-auto h-[calc(100vh-4rem-3.5rem)]">
           {menu.map((m) => {
-            const active = pathname === m.to;
+            const active = pathname === m.to || pathname.startsWith(`${m.to}/`);
             return (
               <Link
                 key={m.to}

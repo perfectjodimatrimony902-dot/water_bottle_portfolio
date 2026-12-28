@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { MessageCircle } from "lucide-react";
 import {
   BOTTLE_INNER_CLIP_PATH,
   FULL_BOTTLE_BUBBLES,
@@ -974,10 +975,6 @@ function OrderDialog({
   onSubmit,
   onClose,
 }: OrderDialogProps) {
-  const whatsappText = encodeURIComponent(
-    `Hello OLEN team, I would like to order ${orderPack}.${orderName ? ` Name: ${orderName}.` : ""}${orderPhone ? ` Phone: ${orderPhone}.` : ""}${orderNotes ? ` Notes: ${orderNotes}` : ""}`
-  );
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c1d38]/35 p-4 backdrop-blur-sm"
@@ -1010,18 +1007,18 @@ function OrderDialog({
         {orderSubmitted ? (
           <div className="mt-5 space-y-4">
             <p className="text-sm font-light leading-relaxed text-[#435774]">
-              Thank you{orderName ? `, ${orderName}` : ""}. Continue on WhatsApp or email to confirm dispatch for{" "}
+              Thank you{orderName ? `, ${orderName}` : ""}. Your order enquiry for{" "}
               <strong className="font-normal text-[#0c1d38]">{orderPack}</strong>.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a
-                href={`https://wa.me/919922111331?text=${whatsappText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-[#0b52b8] px-5 py-2.5 text-sm text-white hover:bg-[#0c1d38]"
+              <span
+                role="img"
+                aria-label="WhatsApp (number not configured)"
+                title="WhatsApp number not configured"
+                className="grid h-11 w-11 place-items-center rounded-full bg-[#25D366] text-white"
               >
-                Confirm via WhatsApp
-              </a>
+                <MessageCircle className="h-5 w-5" />
+              </span>
               <button
                 type="button"
                 onClick={onClose}

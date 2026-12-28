@@ -6,7 +6,6 @@ import {
   Linkedin,
   Mail,
   Menu,
-  MessageCircle,
   Phone,
   X,
   Eye,
@@ -26,9 +25,6 @@ import { MobileMenuProvider } from "@/contexts/MobileMenuContext";
 
 
 function getSocialLinks(settings: ReturnType<typeof useWebsiteSettings>["settings"]) {
-  const phoneClean = "9511785597";
-  const whatsappUrl = `https://wa.me/${phoneClean}`;
-
   return [
     { href: settings.linkedin || "https://linkedin.com", label: "LinkedIn", Icon: Linkedin, className: "bg-[#0A66C2] hover:bg-[#0958a8]" },
     {
@@ -37,7 +33,6 @@ function getSocialLinks(settings: ReturnType<typeof useWebsiteSettings>["setting
       Icon: Instagram,
       className: "bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af]",
     },
-    { href: whatsappUrl, label: "WhatsApp", Icon: MessageCircle, className: "bg-[#25D366] hover:bg-[#20bd5a]" },
   ] as const;
 }
 

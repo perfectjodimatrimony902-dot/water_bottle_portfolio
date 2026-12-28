@@ -27,14 +27,11 @@ export function Footer() {
 
   // Parse phone numbers from settings.phone string
   const phoneNumbers = settings.phone.split(',').map(p => p.trim()).filter(p => p);
-  const phoneClean = "9511785597";
-  const whatsappUrl = `https://wa.me/${phoneClean}`;
 
   const SOCIAL = [
     { Icon: Linkedin, href: settings.linkedin || "https://linkedin.com", label: "LinkedIn" },
     { Icon: Instagram, href: settings.instagram || "https://instagram.com", label: "Instagram" },
     // { Icon: Youtube, href: settings.youtube || "https://youtube.com", label: "YouTube" },
-    { Icon: MessageCircle, href: whatsappUrl, label: "WhatsApp" },
   ] as const;
 
   console.log('[Footer] Settings received:', settings);
@@ -75,6 +72,14 @@ export function Footer() {
                 <Icon className="h-4 w-4" />
               </a>
             ))}
+            <span
+              role="img"
+              aria-label="WhatsApp (number not configured)"
+              title="WhatsApp number not configured"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white"
+            >
+              <MessageCircle className="h-4 w-4" />
+            </span>
           </div>
         </div>
 

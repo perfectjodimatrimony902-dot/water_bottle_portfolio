@@ -1,13 +1,10 @@
 import { MessageCircle, Phone } from "lucide-react";
-import { useWebsiteSettings } from "@/hooks/useWebsiteSettings";
 import { useMobileMenu } from "@/contexts/MobileMenuContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function FloatingActions() {
-  const { settings } = useWebsiteSettings();
   const { isMobileMenuOpen } = useMobileMenu();
   const phoneClean = "9511785597";
-  const whatsappUrl = `https://wa.me/${phoneClean}`;
   const phoneTel = `tel:${phoneClean}`;
 
   return (
@@ -20,15 +17,14 @@ export function FloatingActions() {
           transition={{ duration: 0.2, ease: "easeInOut" }}
           className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2.5 sm:gap-3"
         >
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="WhatsApp"
-            className="grid h-10 w-10 sm:h-14 sm:w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+          <span
+            role="img"
+            aria-label="WhatsApp (number not configured)"
+            title="WhatsApp number not configured"
+            className="grid h-10 w-10 sm:h-14 sm:w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg"
           >
             <MessageCircle className="h-5 w-5 sm:h-7 sm:w-7" />
-          </a>
+          </span>
           <a
             href={phoneTel}
             aria-label="Call"

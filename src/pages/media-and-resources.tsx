@@ -42,7 +42,6 @@ import {
 
   Youtube,
 
-  MessageCircle,
 
 } from "lucide-react";
 
