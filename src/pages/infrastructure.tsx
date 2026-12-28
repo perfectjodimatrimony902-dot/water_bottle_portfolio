@@ -215,7 +215,7 @@ export default function InfrastructurePage() {
               >
                 <div className="border-b border-gray-200 pb-4 text-center">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#0752a6]">
-                    KHM Infra Innovations Pvt. Ltd.
+                    Olen Mineral Water
                   </p>
                   <p className="mt-1 text-[10px] text-black">Chakan, Pune, Maharashtra</p>
                 </div>

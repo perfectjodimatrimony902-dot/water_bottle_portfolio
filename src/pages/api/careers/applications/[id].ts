@@ -133,19 +133,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           // Determine email type based on status transition
           if (applicationStatus === 'Shortlisted' && previousStatus === 'Pending') {
             emailType = 'shortlisted';
-            emailSubject = 'Application Shortlisted - KHM Infra Innovations';
+            emailSubject = 'Application Shortlisted - Olen Mineral Water';
           } else if (applicationStatus === 'Interview Scheduled' && previousStatus === 'Shortlisted') {
             emailType = 'interview_scheduled';
-            emailSubject = 'Interview Scheduled - KHM Infra Innovations';
+            emailSubject = 'Interview Scheduled - Olen Mineral Water';
           } else if (applicationStatus === 'Selected' && previousStatus === 'Interview Completed') {
             emailType = 'selected';
             emailSubject = 'Congratulations - You Have Been Selected';
           } else if (applicationStatus === 'Hired' && previousStatus === 'Selected') {
             emailType = 'hired';
-            emailSubject = 'Welcome to KHM Infra Innovations';
+            emailSubject = 'Welcome to Olen Mineral Water';
           } else if (applicationStatus === 'Rejected') {
             emailType = 'rejected';
-            emailSubject = 'Application Update - KHM Infra Innovations';
+            emailSubject = 'Application Update - Olen Mineral Water';
           }
 
           if (emailType) {

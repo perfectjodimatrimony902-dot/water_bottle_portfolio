@@ -69,7 +69,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     return res.status(405).json({ success: false, message: "Method not allowed" });
   } catch (error: any) {
-    console.error("Life at KHM API error:", error);
+    console.error("Olen Mineral Water gallery API error:", error);
     return res.status(500).json({ success: false, message: error.message || "Internal server error" });
   }
 }

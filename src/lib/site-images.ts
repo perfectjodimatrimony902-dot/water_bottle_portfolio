@@ -14,7 +14,7 @@ export const siteImages = {
   heroSlide3: img("home-water-treatment-plant.png"),
   aboutPlant: img("home-about-plant-isometric.png"),
   treatment: img("Treatment.png"),
-  projectBuilding: img("hero-plant.jpg"),
+  projectBuilding: img("olen-about-splash.webp"),
   worldMap: img("home-hero-water-wide.png"),
   videoThumb: img("engineers.jpg"),
   waterTreatmentA: img("home-water-treatment-hero.png"),

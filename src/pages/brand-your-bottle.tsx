@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Head from "next/head";
 import { Link } from "@/__compat__/react-router-dom";
 import {
@@ -239,6 +239,10 @@ export default function BrandYourBottlePage() {
   const [orientation, setOrientation] = useState<Orientation>("upright");
   const [previewMode, setPreviewMode] = useState<PreviewMode>("bottle");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [enquirySubmitting, setEnquirySubmitting] = useState(false);
+  const [enquirySubmitted, setEnquirySubmitted] = useState(false);
+  const [logoStorageFallback, setLogoStorageFallback] = useState(false);
+  const [enquiryError, setEnquiryError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -298,20 +302,86 @@ export default function BrandYourBottlePage() {
   const phonePrimary = settings.phone.split(",")[0]?.trim() || "+91 9028716090";
   const phoneTel = `tel:${phonePrimary.replace(/\D/g, "")}`;
 
+  const handleEnquirySubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setEnquirySubmitting(true);
+    setEnquiryError(null);
+
+    const formData = new FormData(event.currentTarget);
+    try {
+      const response = await fetch("/api/brand-bottle-enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(formData.get("name") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          phone: String(formData.get("phone") ?? ""),
+          company: String(formData.get("company") ?? ""),
+          quantity: Number(formData.get("quantity")),
+          bottle: {
+            category: selectedBottle.category,
+            variantLabel: selectedBottle.variantLabel,
+            size: selectedBottle.size,
+            perBox: selectedBottle.perBox,
+            pricePerBox: selectedBottle.pricePerBox,
+          },
+          brandName: brandText === "Your Brand" ? "" : brandText,
+          labelColor,
+          orientation,
+          logoDataUrl,
+          logoFileName,
+          message: String(formData.get("message") ?? ""),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to submit your enquiry.");
+      }
+      setLogoStorageFallback(Boolean(result.logoStorageFallback));
+      setEnquirySubmitted(true);
+    } catch (error) {
+      console.error("Brand bottle enquiry submission failed:", error);
+      setEnquiryError(error instanceof Error ? error.message : "Unable to submit your enquiry. Please try again.");
+    } finally {
+      setEnquirySubmitting(false);
+    }
+  };
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      alert("Please choose a PNG, JPG, or WebP image.");
+      e.target.value = "";
+      return;
+    }
     if (file.size > 5 * 1024 * 1024) {
       alert("Please choose an image smaller than 5 MB.");
+      e.target.value = "";
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setLogoDataUrl(reader.result);
+      if (typeof reader.result !== "string") return;
+      const image = new window.Image();
+      image.onload = () => {
+        const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext("2d");
+        if (!context) {
+          alert("Could not process this logo image. Please try another file.");
+          return;
+        }
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        setLogoDataUrl(canvas.toDataURL("image/webp", 0.85));
         setLogoFileName(file.name);
-      }
+      };
+      image.onerror = () => alert("Could not read this logo image. Please try another file.");
+      image.src = reader.result;
     };
+    reader.onerror = () => alert("Could not read this logo image. Please try another file.");
     reader.readAsDataURL(file);
   };
 
@@ -522,7 +592,7 @@ export default function BrandYourBottlePage() {
               </h2>
             </div>
             <p className="max-w-sm text-sm text-[#46607e]">
-              Choose a bottle size and add your logo or brand name. When it looks right, download your mockup and send it to us.
+              Choose a bottle size and add your logo or brand name. Submit the enquiry form alongside your design when it looks right.
             </p>
           </div>
 
@@ -614,7 +684,7 @@ export default function BrandYourBottlePage() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept="image/png,image/jpeg,image/svg+xml,image/webp"
+                  accept="image/png,image/jpeg,image/webp"
                   onChange={handleFileChange}
                   className="hidden"
                 />
@@ -632,7 +702,7 @@ export default function BrandYourBottlePage() {
                         {logoFileName || "Add your logo"}
                       </div>
                       <div className="text-xs text-[#46607e]">
-                        Click to upload PNG, JPG, SVG, or WebP (max 5 MB)
+                        Click to upload PNG, JPG, or WebP (max 5 MB)
                       </div>
                     </div>
                   </div>
@@ -722,6 +792,71 @@ export default function BrandYourBottlePage() {
                   </div>
                 </div>
 
+                <div id="brand-enquiry-form" className="mt-6 scroll-mt-24 rounded-xl border border-[#d4e4f7] bg-white p-4">
+                  <div className="mb-4">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#0752a6]">
+                      3 · Request a quote
+                    </div>
+                    <p className="mt-1 text-xs text-[#46607e]">
+                      Your selected bottle and logo design will be included with your enquiry.
+                    </p>
+                  </div>
+
+                  {enquirySubmitted ? (
+                    <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+                      <div className="font-semibold">Enquiry received</div>
+                      <p className="mt-1">
+                        Our team will contact you about your {selectedBottle.size} {selectedBottle.variantLabel} custom bottle request.
+                      </p>
+                      {logoStorageFallback && (
+                        <p className="mt-2">
+                          Your logo was saved with the enquiry, but could not be uploaded to the image service.
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <form onSubmit={handleEnquirySubmit} className="space-y-3">
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#04356e]">
+                        Your name *
+                        <input name="name" required maxLength={120} autoComplete="name" className="mt-1 w-full rounded-lg border border-[#d4e4f7] px-3 py-2 text-sm font-normal normal-case tracking-normal focus:border-[#18a5df] focus:outline-none focus:ring-2 focus:ring-[#18a5df]/25" />
+                      </label>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#04356e]">
+                        Company / event
+                        <input name="company" maxLength={160} autoComplete="organization" className="mt-1 w-full rounded-lg border border-[#d4e4f7] px-3 py-2 text-sm font-normal normal-case tracking-normal focus:border-[#18a5df] focus:outline-none focus:ring-2 focus:ring-[#18a5df]/25" />
+                      </label>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#04356e]">
+                        Email *
+                        <input name="email" type="email" required maxLength={254} autoComplete="email" className="mt-1 w-full rounded-lg border border-[#d4e4f7] px-3 py-2 text-sm font-normal normal-case tracking-normal focus:border-[#18a5df] focus:outline-none focus:ring-2 focus:ring-[#18a5df]/25" />
+                      </label>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#04356e]">
+                        Phone *
+                        <input name="phone" type="tel" required maxLength={40} autoComplete="tel" className="mt-1 w-full rounded-lg border border-[#d4e4f7] px-3 py-2 text-sm font-normal normal-case tracking-normal focus:border-[#18a5df] focus:outline-none focus:ring-2 focus:ring-[#18a5df]/25" />
+                      </label>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#04356e]">
+                        Quantity (boxes, minimum 500) *
+                        <input name="quantity" type="number" required min={500} step={1} defaultValue={500} className="mt-1 w-full rounded-lg border border-[#d4e4f7] px-3 py-2 text-sm font-normal normal-case tracking-normal focus:border-[#18a5df] focus:outline-none focus:ring-2 focus:ring-[#18a5df]/25" />
+                      </label>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#04356e]">
+                        Additional details
+                        <textarea name="message" rows={3} maxLength={1000} placeholder="Event, delivery location, or other requirements" className="mt-1 w-full rounded-lg border border-[#d4e4f7] px-3 py-2 text-sm font-normal normal-case tracking-normal focus:border-[#18a5df] focus:outline-none focus:ring-2 focus:ring-[#18a5df]/25" />
+                      </label>
+                      {enquiryError && (
+                        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                          {enquiryError}
+                        </p>
+                      )}
+                      <button
+                        type="submit"
+                        disabled={enquirySubmitting}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0752a6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#04356e] disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {enquirySubmitting ? "Submitting…" : "Send custom bottle enquiry"}
+                        {!enquirySubmitting && <ArrowRight className="h-4 w-4" />}
+                      </button>
+                    </form>
+                  )}
+                </div>
+
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     type="button"
@@ -730,12 +865,6 @@ export default function BrandYourBottlePage() {
                   >
                     <Download className="h-4 w-4" /> Download Image
                   </button>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#0752a6] bg-white px-5 py-2.5 text-sm font-semibold text-[#0752a6] transition-all hover:bg-[#e8f3ff]"
-                  >
-                    Request Quote <ArrowRight className="h-4 w-4" />
-                  </Link>
                 </div>
 
                 <a
@@ -1125,7 +1254,7 @@ export default function BrandYourBottlePage() {
               <p>• Repeat orders: <strong className="text-[#04356e]">4–5 working days</strong></p>
             </div>
             <Link
-              to="/contact"
+              to="/brand-your-bottle#brand-enquiry-form"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0752a6] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#04356e]"
             >
               Ask for a quote <ArrowRight className="h-4 w-4" />

@@ -24,7 +24,7 @@ const createTransporter = () => {
     secure: process.env.SMTP_SECURE === 'true' || smtpPort === 465,
     user: process.env.SMTP_USER || '',
     pass: process.env.SMTP_PASS || '',
-    from: process.env.SMTP_FROM || 'noreply@khminfra.com',
+    from: process.env.SMTP_FROM || 'info@olenmineralwater.com',
   };
 
   // Detailed diagnostic logging so missing vars are easy to spot in logs
@@ -103,14 +103,14 @@ export const generateEmailTemplate = (
 ): string => {
   const footer = `
     <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center; color: #6b7280; font-size: 12px;">
-      <p style="margin: 0; font-weight: 600;">KHM Infra Innovations</p>
-      <p style="margin: 5px 0 0 0;">Waste Water Management & Environmental Engineering</p>
+      <p style="margin: 0; font-weight: 600;">Olen Mineral Water</p>
+      <p style="margin: 5px 0 0 0;">Packaged Drinking Water with Added Minerals</p>
     </div>
   `;
 
   const header = `
     <div style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); padding: 30px; text-align: center;">
-      <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 600;">KHM Infra Innovations</h1>
+      <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 600;">Olen Mineral Water</h1>
     </div>
   `;
 
@@ -136,7 +136,7 @@ export const generateEmailTemplate = (
           Dear <strong>${data.candidateName}</strong>,
         </p>
         <p style="margin: 0 0 15px 0; color: #4b5563; line-height: 1.6;">
-          Thank you for your interest in joining KHM Infra Innovations. We have successfully received your application for the position of <strong>${data.jobTitle || 'the role'}</strong>.
+          Thank you for your interest in joining Olen Mineral Water. We have successfully received your application for the position of <strong>${data.jobTitle || 'the role'}</strong>.
         </p>
         <p style="margin: 0 0 15px 0; color: #4b5563; line-height: 1.6;">
           <strong>Application Date:</strong> ${data.applicationDate || new Date().toLocaleDateString()}
@@ -209,7 +209,7 @@ export const generateEmailTemplate = (
           Dear <strong>${data.candidateName}</strong>,
         </p>
         <p style="margin: 0 0 15px 0; color: #4b5563; line-height: 1.6;">
-          Congratulations! We are delighted to inform you that you have been selected for the position of <strong>${data.jobTitle || 'the role'}</strong> at KHM Infra Innovations.
+          Congratulations! We are delighted to inform you that you have been selected for the position of <strong>${data.jobTitle || 'the role'}</strong> at Olen Mineral Water.
         </p>
         <p style="margin: 0 0 25px 0; color: #4b5563; line-height: 1.6;">
           Your performance during the interview process was impressive, and we believe you will be a valuable addition to our team.
@@ -224,12 +224,12 @@ export const generateEmailTemplate = (
 
     case 'hired':
       content = `
-        <h2 style="margin: 0 0 20px 0; color: #1f2937; font-size: 22px;">Welcome to KHM Infra Innovations</h2>
+        <h2 style="margin: 0 0 20px 0; color: #1f2937; font-size: 22px;">Welcome to Olen Mineral Water</h2>
         <p style="margin: 0 0 15px 0; color: #4b5563; line-height: 1.6;">
           Dear <strong>${data.candidateName}</strong>,
         </p>
         <p style="margin: 0 0 15px 0; color: #4b5563; line-height: 1.6;">
-          Welcome aboard! We are thrilled to have you join KHM Infra Innovations as our new <strong>${data.jobTitle || 'team member'}</strong>.
+          Welcome aboard! We are thrilled to have you join Olen Mineral Water as our new <strong>${data.jobTitle || 'team member'}</strong>.
         </p>
         <p style="margin: 0 0 25px 0; color: #4b5563; line-height: 1.6;">
           The onboarding process will begin soon. You will receive detailed information about your start date, orientation schedule, and necessary documentation.
@@ -249,7 +249,7 @@ export const generateEmailTemplate = (
           Dear <strong>${data.candidateName}</strong>,
         </p>
         <p style="margin: 0 0 15px 0; color: #4b5563; line-height: 1.6;">
-          Thank you for your interest in the position of <strong>${data.jobTitle || 'the role'}</strong> at KHM Infra Innovations.
+          Thank you for your interest in the position of <strong>${data.jobTitle || 'the role'}</strong> at Olen Mineral Water.
         </p>
         <p style="margin: 0 0 25px 0; color: #4b5563; line-height: 1.6;">
           After careful consideration of your application, we regret to inform you that we have decided to move forward with other candidates whose qualifications better match our current requirements.

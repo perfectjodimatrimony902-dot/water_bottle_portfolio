@@ -64,16 +64,16 @@ const defaults: Schema = {
     { id: uid(), title: "Why STPs Matter for Smart Cities", slug: "stp-smart-cities", excerpt: "How decentralized sewage treatment is reshaping urban India.", content: "Detailed article content goes here.", tags: "STP, Smart City", createdAt: Date.now() - 86400000 * 4 },
   ],
   testimonials: [
-    { id: uid(), name: "R. Sharma", role: "Facility Head, Tech Park", quote: "KHM delivered our ETP three weeks ahead of schedule.", rating: 5 },
+    { id: uid(), name: "A. Patil", role: "Hotel Manager", quote: "Olen Mineral Water made our custom-label bottles perfect for our guests.", rating: 5 },
   ],
   team: [
     { id: uid(), name: "Kunal H. Mehta", role: "Founder & CEO", bio: "20+ years in waste water engineering." },
   ],
   leads: [],
   settings: {
-    companyName: "KHM Infra Innovations Private Limited",
-    tagline: "Sustainable waste water engineering",
-    email: "khminfrainnovations@gmail.com",
+    companyName: "Olen Mineral Water",
+    tagline: "Packaged Drinking Water with Added Minerals",
+    email: "info@olenmineralwater.com",
     phone: "+91 9028716090, 9511785597",
     address:
       "Office No. St-1B, Stilt Floor, Axis Business Centre, Near Marigold Banquets, Bhugaon – 412115, Maharashtra, India",

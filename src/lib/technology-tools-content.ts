@@ -13,7 +13,7 @@ export type ToolCategory = {
 export const TECHNOLOGY_TOOLS = {
   title: "Technology & Tools",
   intro:
-    "KHM Infra Innovations uses industry-leading hydraulic modelling, survey, design, and GIS platforms to deliver accurate planning, detailed engineering, and data-driven project delivery.",
+    "Olen Mineral Water uses modern water-treatment, monitoring, and quality-control technologies to produce consistent packaged drinking water.",
   categories: [
     {
       id: "hydraulic",

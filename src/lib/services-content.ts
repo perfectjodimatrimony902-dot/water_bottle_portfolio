@@ -122,7 +122,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 export const SERVICES_PAGE = {
   title: "Our Services",
   intro:
-    "KHM Infra Innovations provides end-to-end infrastructure and engineering services — from government mission projects and sewerage systems to civil works, irrigation, real estate, power, PMC, and long-term O&M.",
+    "Olen Mineral Water provides packaged drinking water for homes, hospitality businesses, events, and customers looking for custom-label bottles.",
   cta: {
     title: "Discuss your project requirements",
     button: "Get a Quote",

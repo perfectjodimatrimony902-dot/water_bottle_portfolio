@@ -15,7 +15,7 @@ export function HomeProject() {
           <div className="aspect-[16/9] w-full">
             <img
               src={siteImages.projectBuilding}
-              alt="KHM Infra Innovations office"
+              alt="Olen Mineral Water bottles"
               className="h-full w-full object-cover"
               loading="lazy"
             />
@@ -24,12 +24,11 @@ export function HomeProject() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <h2 className="font-display text-xl font-bold uppercase text-[#0752a6] sm:text-2xl lg:text-[1.65rem]">
-            KHM Infra Innovations Pvt. Ltd.
+            Olen Mineral Water
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-black sm:text-base">
-            Our integrated manufacturing and project execution capabilities enable turnkey delivery of water treatment
-            plants — from compact housing society STPs to large industrial ETP and ZLD installations with IoT monitoring
-            and 24/7 engineering support.
+            From everyday hydration to hotels, restaurants, and events, Olen Mineral Water offers quality packaged drinking
+            water and custom-label branding options.
           </p>
           <Link
             to="/projects"

@@ -12,7 +12,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (req.method === 'POST') {
       console.log('📧 Received contact form submission');
-      const { name, email, phone, company, service, message } = req.body;
+      const { name, email, phone, company, message } = req.body;
+      const service = String(req.body.service || 'Food & Beverages — Drinking Water (Mineral Water)').trim();
 
       // Validation
       if (!name || !email || !phone || !service || !message) {
@@ -48,12 +49,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       // Send email notification
       console.log('📧 Sending email notification...');
-      const adminEmail = process.env.ADMIN_EMAIL || 'khminfrainnovations@gmail.com';
+      const adminEmail = process.env.ADMIN_EMAIL || 'info@olenmineralwater.com';
       
       const emailHtml = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); padding: 30px; text-align: center;">
-            <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 600;">KHM Infra Innovations</h1>
+            <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 600;">Olen Mineral Water</h1>
             <p style="margin: 10px 0 0 0; color: rgba(255,255,255,0.9);">New Contact Form Submission</p>
           </div>
           <div style="padding: 40px 30px; background: white;">
@@ -96,8 +97,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             </div>
           </div>
           <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center; color: #6b7280; font-size: 12px;">
-            <p style="margin: 0; font-weight: 600;">KHM Infra Innovations</p>
-            <p style="margin: 5px 0 0 0;">Waste Water Management & Environmental Engineering</p>
+            <p style="margin: 0; font-weight: 600;">Olen Mineral Water</p>
+            <p style="margin: 5px 0 0 0;">Packaged Drinking Water with Added Minerals</p>
           </div>
         </div>
       `;
