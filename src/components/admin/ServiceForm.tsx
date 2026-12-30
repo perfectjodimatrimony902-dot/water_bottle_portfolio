@@ -225,11 +225,6 @@ export function ServiceForm({ service, onSubmit, onCancel, isLoading }: ServiceF
       toast.error('At least one point is required');
       return;
     }
-    if (!formData.image && !previewImage && !selectedFile) {
-      toast.error('Service image is required');
-      return;
-    }
-
     isSubmittingRef.current = true;
     setUploading(true);
 
@@ -246,20 +241,10 @@ export function ServiceForm({ service, onSubmit, onCancel, isLoading }: ServiceF
         toast.success('Image uploaded successfully');
       } catch (error) {
         console.error('Upload error:', error);
-        toast.error('Failed to upload image');
-        setUploading(false);
-        setUploadProgress(0);
-        isSubmittingRef.current = false;
-        return;
+        toast.warning('Image upload failed. Saving the service without an image.');
+        image = service?.image || '';
+        imagePublicId = service?.imagePublicId || '';
       }
-    }
-
-    if (!image) {
-      toast.error('Service image is required');
-      setUploading(false);
-      setUploadProgress(0);
-      isSubmittingRef.current = false;
-      return;
     }
 
     if (service && oldImagePublicId && oldImagePublicId !== imagePublicId) {

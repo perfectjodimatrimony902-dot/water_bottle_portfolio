@@ -85,8 +85,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 
     if (req.method === "PUT") {
-
-      const { name, designation, remark, parentId, image, imagePublicId, order, isActive } = req.body;
+      const {
+        name,
+        fullName,
+        designation,
+        remark,
+        bio,
+        parentId,
+        image,
+        profileImage,
+        imagePublicId,
+        profileImagePublicId,
+        order,
+        displayOrder,
+        isActive,
+        status,
+        linkedinUrl,
+        email,
+        isDirector,
+      } = req.body;
 
 
 
@@ -105,8 +122,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const member = await TeamMember.findByIdAndUpdate(
 
         id,
-
-        { name, designation, remark, parentId: parentId || null, image, imagePublicId, order, isActive },
+        {
+          name,
+          fullName: fullName || name,
+          designation,
+          remark: remark || bio || "",
+          bio: bio || remark || "",
+          parentId: parentId || null,
+          image: image || profileImage || "",
+          profileImage: profileImage || image || "",
+          imagePublicId: imagePublicId || profileImagePublicId || "",
+          profileImagePublicId: profileImagePublicId || imagePublicId || "",
+          order: order ?? displayOrder ?? 0,
+          displayOrder: displayOrder ?? order ?? 0,
+          isActive: isActive ?? status !== "Inactive",
+          status: status || (isActive === false ? "Inactive" : "Active"),
+          ...(linkedinUrl !== undefined ? { linkedinUrl } : {}),
+          ...(email !== undefined ? { email } : {}),
+          ...(isDirector !== undefined ? { isDirector } : {}),
+        },
 
         { new: true, runValidators: true },
 
@@ -142,13 +176,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       // Delete Cloudinary image if it exists
 
-      if (member.imagePublicId) {
-
+      const imagePublicId = member.imagePublicId || member.profileImagePublicId;
+      if (imagePublicId) {
         try {
-
-          const destroyResult = await cloudinary.uploader.destroy(member.imagePublicId);
-
-          console.log(`Cloudinary image delete result for ${member.imagePublicId}:`, destroyResult);
+          const destroyResult = await cloudinary.uploader.destroy(imagePublicId);
+          console.log(`Cloudinary image delete result for ${imagePublicId}:`, destroyResult);
 
         } catch (err) {
 

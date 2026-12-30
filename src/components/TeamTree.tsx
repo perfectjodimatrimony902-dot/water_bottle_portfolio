@@ -1036,15 +1036,10 @@ function RoleModal({ member, onClose }: { member: TeamMember; onClose: () => voi
 
 
 
-export function TeamTree() {
+export function TeamTree({ initialMembers }: { initialMembers?: TeamMember[] }) {
+  const [members, setMembers] = useState<TeamMember[]>(initialMembers || []);
 
-
-
-  const [members, setMembers] = useState<TeamMember[]>([]);
-
-
-
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialMembers);
 
 
 
@@ -1061,8 +1056,12 @@ export function TeamTree() {
 
 
   useEffect(() => {
-
-
+    if (initialMembers) {
+      setMembers(initialMembers);
+      setLoading(false);
+      setError(null);
+      return;
+    }
 
     fetch("/api/team?active=true")
 
@@ -1096,7 +1095,7 @@ export function TeamTree() {
 
 
 
-  }, []);
+  }, [initialMembers]);
 
 
 

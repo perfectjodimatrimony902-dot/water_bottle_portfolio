@@ -13,20 +13,23 @@ export default function AdminServicesPage() {
   const [del, setDel] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const fetchServices = async () => {
     try {
       setLoading(true);
-      console.log('Fetching services...');
       const res = await fetch('/api/services');
       const data = await res.json();
-      console.log('Fetched services:', data);
-      if (data.success) {
-        setServices(data.data);
+      if (!res.ok || !data.success || !Array.isArray(data.data)) {
+        throw new Error(data.message || 'Failed to fetch services');
       }
-    } catch (error) {
-      console.error('Fetch error:', error);
-      toast.error('Failed to fetch services');
+      setServices(data.data);
+      setError(null);
+    } catch (err) {
+      console.error('Fetch error:', err);
+      const message = err instanceof Error ? err.message : 'Failed to fetch services';
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -39,33 +42,27 @@ export default function AdminServicesPage() {
   const handleSave = async (data: Partial<IService>) => {
     try {
       setSaving(true);
-      console.log('Saving service:', data);
       const isEdit = edit && edit._id;
       const url = isEdit ? `/api/services/${edit._id}` : '/api/services';
       const method = isEdit ? 'PUT' : 'POST';
-      
-      console.log('API Request:', { url, method, data });
-      
+
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      
       const result = await res.json();
-      console.log('API Response:', result);
-      
-      if (result.success) {
-        toast.success(isEdit ? 'Service updated successfully' : 'Service created successfully');
-        setEdit(null);
-        setIsAdding(false);
-        fetchServices();
-      } else {
-        toast.error(result.message || 'Failed to save service');
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || 'Failed to save service');
       }
-    } catch (error) {
-      console.error('Save error:', error);
-      toast.error('Failed to save service');
+
+      toast.success(isEdit ? 'Service updated successfully' : 'Service created successfully');
+      setEdit(null);
+      setIsAdding(false);
+      await fetchServices();
+    } catch (err) {
+      console.error('Save error:', err);
+      toast.error(err instanceof Error ? err.message : 'Failed to save service');
     } finally {
       setSaving(false);
     }
@@ -80,16 +77,15 @@ export default function AdminServicesPage() {
       });
       
       const result = await res.json();
-      
-      if (result.success) {
-        toast.success('Service deleted successfully');
-        setDel(null);
-        fetchServices();
-      } else {
-        toast.error(result.message || 'Failed to delete service');
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || 'Failed to delete service');
       }
-    } catch (error) {
-      toast.error('Failed to delete service');
+
+      toast.success('Service deleted successfully');
+      setDel(null);
+      await fetchServices();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to delete service');
     }
   };
 
@@ -117,6 +113,10 @@ export default function AdminServicesPage() {
       {loading ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+        </div>
+      ) : error ? (
+        <div role="alert" className="text-center py-12 text-red-600">
+          <p>Unable to load services: {error}</p>
         </div>
       ) : services.length === 0 ? (
         <div className="text-center py-12">

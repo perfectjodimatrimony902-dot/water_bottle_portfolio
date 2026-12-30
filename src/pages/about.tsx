@@ -1,20 +1,82 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/__compat__/react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Award,
+  Building,
   Building2,
+  Briefcase,
+  Calendar,
   CheckCircle2,
   Droplets,
+  Factory,
+  Globe,
+  Leaf,
   MapPin,
+  Shield,
   ShieldCheck,
   Sparkles,
+  Star,
   Tag,
+  Target,
+  TrendingUp,
+  Users,
+  Zap,
+  type LucideIcon,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ABOUT_US, OUR_MISSION, OUR_VISION } from "@/lib/about-content";
 import { useVisitorTracking } from "@/hooks/useVisitorTracking";
+import { TeamTree } from "@/components/TeamTree";
+
+interface AboutStatistic {
+  _id: string;
+  icon: string;
+  number: string;
+  suffix: string;
+  label: string;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+interface ManagementBanner {
+  imageUrl: string;
+}
+
+interface LifeGalleryImage {
+  _id: string;
+  image: string;
+  createdAt: string;
+}
+
+interface AboutTeamMember {
+  _id: string;
+  name: string;
+  designation: string;
+  parentId?: string | null;
+  image?: string;
+  order: number;
+  isActive: boolean;
+}
+
+const STATISTIC_ICONS: Record<string, LucideIcon> = {
+  Sparkles,
+  Leaf,
+  Users,
+  Award,
+  Building,
+  Globe,
+  Calendar,
+  Factory,
+  Target,
+  Zap,
+  Shield,
+  CheckCircle2,
+  Star,
+  TrendingUp,
+  Briefcase,
+};
 
 const QUALITY_PILLARS = [
   {
@@ -42,6 +104,10 @@ const QUALITY_PILLARS = [
 export default function AboutPage() {
   useVisitorTracking("About");
   const prefersReduced = useReducedMotion();
+  const [statistics, setStatistics] = useState<AboutStatistic[]>([]);
+  const [managementBanner, setManagementBanner] = useState<ManagementBanner | null>(null);
+  const [lifeGallery, setLifeGallery] = useState<LifeGalleryImage[]>([]);
+  const [teamMembers, setTeamMembers] = useState<AboutTeamMember[]>([]);
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -49,6 +115,52 @@ export default function AboutPage() {
     requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadAboutContent = async () => {
+      const [statisticsResult, bannerResult, galleryResult, teamResult] = await Promise.allSettled([
+        fetch("/api/about-statistics", { cache: "no-store" }).then((response) => response.json()),
+        fetch("/api/management-team-banner", { cache: "no-store" }).then((response) => response.json()),
+        fetch("/api/life-at-khm", { cache: "no-store" }).then((response) => response.json()),
+        fetch("/api/team?active=true", { cache: "no-store" }).then((response) => response.json()),
+      ]);
+
+      if (!active) return;
+
+      if (statisticsResult.status === "fulfilled" && statisticsResult.value.success) {
+        setStatistics(
+          statisticsResult.value.data.filter((statistic: AboutStatistic) => statistic.isActive),
+        );
+      } else if (statisticsResult.status === "rejected") {
+        console.error("Failed to load About statistics:", statisticsResult.reason);
+      }
+
+      if (bannerResult.status === "fulfilled" && bannerResult.value.success) {
+        setManagementBanner(bannerResult.value.data);
+      } else if (bannerResult.status === "rejected") {
+        console.error("Failed to load management team banner:", bannerResult.reason);
+      }
+
+      if (galleryResult.status === "fulfilled" && galleryResult.value.success) {
+        setLifeGallery(galleryResult.value.data);
+      } else if (galleryResult.status === "rejected") {
+        console.error("Failed to load Life at Olen gallery:", galleryResult.reason);
+      }
+
+      if (teamResult.status === "fulfilled" && teamResult.value.success) {
+        setTeamMembers(teamResult.value.data);
+      } else if (teamResult.status === "rejected") {
+        console.error("Failed to load team members:", teamResult.reason);
+      }
+    };
+
+    void loadAboutContent();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const { companyDetails } = ABOUT_US;
@@ -230,6 +342,28 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {statistics.length > 0 && (
+        <section className="bg-white py-12 sm:py-16" aria-label="Olen company statistics">
+          <div className="mx-auto grid max-w-[1400px] gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            {statistics.map((statistic) => {
+              const Icon = STATISTIC_ICONS[statistic.icon] || Award;
+              return (
+                <div
+                  key={statistic._id}
+                  className="rounded-2xl border border-[#0b52b8]/10 bg-[#f7faff] p-6 text-center"
+                >
+                  <Icon className="mx-auto h-7 w-7 text-[#0b52b8]" aria-hidden />
+                  <div className="mt-3 text-3xl font-semibold text-[#0c1d38]">
+                    {statistic.number}{statistic.suffix}
+                  </div>
+                  <div className="mt-1 text-sm text-[#435774]">{statistic.label}</div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Our Vision */}
       <section
         id="our-vision"
@@ -358,6 +492,34 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {(managementBanner || teamMembers.length > 0) && (
+        <section className="bg-[#f7faff] py-14 sm:py-20">
+          <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+            {managementBanner && (
+              <img
+                src={managementBanner.imageUrl}
+                alt="Olen Mineral Water management team"
+                className="mb-10 max-h-[520px] w-full rounded-3xl object-cover shadow-lg"
+                loading="lazy"
+              />
+            )}
+            {teamMembers.length > 0 && (
+              <>
+                <div className="mb-8 text-center">
+                  <span className="text-[10.5px] uppercase tracking-[0.2em] text-[#0b52b8]">
+                    PEOPLE &amp; LEADERSHIP
+                  </span>
+                  <h2 className="mt-2 text-3xl font-light text-[#0c1d38] sm:text-4xl">
+                    Our <em className="font-normal italic text-[#0b52b8]">Team.</em>
+                  </h2>
+                </div>
+                <TeamTree initialMembers={teamMembers} />
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Quality Highlights — Deep Marine Showcase */}
       <section
         className="relative overflow-hidden py-16 sm:py-20 text-white"
@@ -428,6 +590,32 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {lifeGallery.length > 0 && (
+        <section className="bg-white py-14 sm:py-20">
+          <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 text-center">
+              <span className="text-[10.5px] uppercase tracking-[0.2em] text-[#0b52b8]">
+                LIFE AT OLEN
+              </span>
+              <h2 className="mt-2 text-3xl font-light text-[#0c1d38] sm:text-4xl">
+                Moments from <em className="font-normal italic text-[#0b52b8]">Our Workplace.</em>
+              </h2>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {lifeGallery.map((image) => (
+                <img
+                  key={image._id}
+                  src={image.image}
+                  alt="Life at Olen Mineral Water"
+                  className="aspect-video w-full rounded-2xl object-cover shadow-md"
+                  loading="lazy"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

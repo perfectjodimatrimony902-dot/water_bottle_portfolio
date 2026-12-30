@@ -19,8 +19,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         try {
           const cached = await redis.get(cacheKey)
           if (cached) {
-            console.log('Serving services from Redis cache')
-            return res.status(200).json({ success: true, data: cached, fromCache: true })
+            const cachedServices = typeof cached === 'string' ? JSON.parse(cached) : cached;
+            if (Array.isArray(cachedServices)) {
+              console.log('Serving services from Redis cache')
+              return res.status(200).json({ success: true, data: cachedServices, fromCache: true })
+            }
+            console.error('Invalid services cache payload; refreshing from database')
           }
         } catch (cacheError) {
           console.error('Redis cache read error:', cacheError)

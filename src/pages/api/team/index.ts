@@ -17,13 +17,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (req.method === "GET") {
 
       const { active } = req.query;
-
       const query: any = {};
-
       if (active === "true") {
-
-        query.isActive = true;
-
+        query.$or = [
+          { isActive: true },
+          { isActive: { $exists: false }, status: { $ne: "Inactive" } },
+        ];
       }
 
 
@@ -85,10 +84,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 
     if (req.method === "POST") {
-
-      const { name, designation, remark, parentId, image, imagePublicId, order, isActive } = req.body;
-
-
+      const {
+        name,
+        fullName,
+        designation,
+        remark,
+        bio,
+        parentId,
+        image,
+        profileImage,
+        imagePublicId,
+        profileImagePublicId,
+        order,
+        displayOrder,
+        isActive,
+        status,
+        linkedinUrl,
+        email,
+        isDirector,
+      } = req.body;
 
       if (!name || !designation) {
 
@@ -105,23 +119,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // Create new team member using schema-compatible properties
 
       const newMember = await TeamMember.create({
-
         name,
-
+        fullName: fullName || name,
         designation,
-
-        remark: remark || "",
-
+        remark: remark || bio || "",
+        bio: bio || remark || "",
         parentId: parentId || null,
-
-        image: image || "",
-
-        imagePublicId: imagePublicId || "",
-
-        order: order ?? 0,
-
-        isActive: isActive !== false,
-
+        image: image || profileImage || "",
+        profileImage: profileImage || image || "",
+        imagePublicId: imagePublicId || profileImagePublicId || "",
+        profileImagePublicId: profileImagePublicId || imagePublicId || "",
+        order: order ?? displayOrder ?? 0,
+        displayOrder: displayOrder ?? order ?? 0,
+        isActive: isActive ?? status !== "Inactive",
+        status: status || (isActive === false ? "Inactive" : "Active"),
+        linkedinUrl: linkedinUrl || "",
+        email: email || "",
+        isDirector: isDirector === true,
       });
 
 

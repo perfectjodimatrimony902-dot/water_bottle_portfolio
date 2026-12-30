@@ -24,7 +24,6 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { toast } from "sonner";
-import { useAdminCollection } from "@/lib/admin-store";
 
 interface TeamMember {
   _id?: string;
@@ -32,11 +31,13 @@ interface TeamMember {
   designation: string;
   profileImage?: string;
   profileImagePublicId?: string;
+  imagePublicId?: string;
   bio?: string;
   linkedinUrl?: string;
   email?: string;
   displayOrder: number;
   status: "Active" | "Inactive";
+  parentId?: string | null;
   createdAt?: string;
   isDirector?: boolean;
 }
@@ -45,13 +46,10 @@ const STATUS_OPTIONS = ["Active", "Inactive"] as const;
 const ITEMS_PER_PAGE = 10;
 
 export default function AdminTeamPage() {
-  const [rawItems, setRawItems] = useAdminCollection("team") as unknown as [
-    any[],
-    (val: any[]) => void,
-  ];
+  const [rawItems, setRawItems] = useState<any[]>([]);
   const [edit, setEdit] = useState<TeamMember | null>(null);
   const [del, setDel] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -76,6 +74,7 @@ export default function AdminTeamPage() {
     status: m.status || (m.isActive === false ? "Inactive" : "Active"),
     createdAt: m.createdAt || new Date().toISOString(),
     isDirector: m.isDirector || false,
+    parentId: m.parentId || null,
   }));
 
   const blank = (): TeamMember => ({
@@ -90,6 +89,28 @@ export default function AdminTeamPage() {
     status: "Active",
     isDirector: false,
   });
+
+  const fetchTeam = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await fetch("/api/team", { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to fetch team members");
+      }
+      setRawItems(data.data);
+    } catch (err) {
+      console.error("Error fetching team members:", err);
+      setError(err instanceof Error ? err.message : "Failed to fetch team members");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void fetchTeam();
+  }, []);
 
   // ─── File Handling ─────────────────────────────────────────────────
   const handleFileSelect = (file: File | null) => {
@@ -161,66 +182,65 @@ export default function AdminTeamPage() {
     try {
       setSaving(true);
       setError(null);
-      let profileImage = m.profileImage;
-      let profileImagePublicId = m.profileImagePublicId;
-      const oldPublicId = edit?.profileImagePublicId;
+      let profileImage = previewImage ? m.profileImage : "";
+      let profileImagePublicId = previewImage ? m.profileImagePublicId : "";
+      const oldPublicId = edit?.profileImagePublicId || edit?.imagePublicId;
 
       if (selectedFile) {
         try {
           const result = await uploadFile(selectedFile);
           profileImage = result.url;
           profileImagePublicId = result.publicId;
-        } catch {
-          toast.error("Image upload failed.");
-          setSaving(false);
-          return;
+        } catch (error) {
+          console.error("Team image upload error:", error);
+          toast.warning("Image upload failed. Creating the team member without the image.");
+          profileImage = edit?.profileImage || "";
+          profileImagePublicId = edit?.profileImagePublicId || edit?.imagePublicId || "";
         }
       }
 
-      // Delete old Cloudinary image if replacing
-      if (edit && oldPublicId && oldPublicId !== profileImagePublicId) {
+      const isEdit = !!m._id;
+      const response = await fetch(isEdit ? `/api/team/${m._id}` : "/api/team", {
+        method: isEdit ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: m.fullName.trim(),
+          fullName: m.fullName.trim(),
+          designation: m.designation.trim(),
+          remark: m.bio || "",
+          bio: m.bio || "",
+          parentId: m.parentId || null,
+          image: profileImage || "",
+          profileImage: profileImage || "",
+          imagePublicId: profileImagePublicId || "",
+          profileImagePublicId: profileImagePublicId || "",
+          order: m.displayOrder ?? 0,
+          displayOrder: m.displayOrder ?? 0,
+          isActive: m.status === "Active",
+          status: m.status,
+          linkedinUrl: m.linkedinUrl || "",
+          email: m.email || "",
+          isDirector: m.isDirector || false,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to save team member");
+      }
+
+      if (oldPublicId && oldPublicId !== profileImagePublicId) {
         await deleteCloudinaryFile(oldPublicId);
       }
 
-      const isEdit = !!m._id;
-      let newItems = [...(rawItems || [])];
-
-      const serializedMember = {
-        id: m._id || (m as any).id || Math.random().toString(36).slice(2, 10),
-        name: m.fullName || "",
-        role: m.designation || "",
-        bio: m.bio || "",
-        image: profileImage || "",
-        imagePublicId: profileImagePublicId || "",
-        _id: m._id || (m as any).id || Math.random().toString(36).slice(2, 10),
-        fullName: m.fullName || "",
-        designation: m.designation || "",
-        profileImage: profileImage || "",
-        profileImagePublicId: profileImagePublicId || "",
-        linkedinUrl: m.linkedinUrl || "",
-        email: m.email || "",
-        displayOrder: m.displayOrder ?? 0,
-        status: m.status || "Active",
-        createdAt: m.createdAt || new Date().toISOString(),
-        isDirector: m.isDirector || false,
-      };
-
-      if (isEdit) {
-        newItems = newItems.map((item) =>
-          item._id === m._id || item.id === m._id ? serializedMember : item,
-        );
-        toast.success("Team member updated successfully.");
-      } else {
-        newItems.push(serializedMember);
-        toast.success("Team member created successfully.");
-      }
-
-      setRawItems(newItems);
+      toast.success(isEdit ? "Team member updated successfully." : "Team member created successfully.");
+      await fetchTeam();
       setEdit(null);
       setSelectedFile(null);
       setPreviewImage(null);
-    } catch {
-      toast.error("Failed to save team member.");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to save team member.";
+      setError(message);
+      toast.error(message);
     } finally {
       setSaving(false);
     }
@@ -228,17 +248,18 @@ export default function AdminTeamPage() {
 
   const handleDelete = async (id: string) => {
     try {
-      const itemToDelete = (rawItems || []).find((item) => item._id === id || item.id === id);
-      const publicId = itemToDelete?.profileImagePublicId || itemToDelete?.imagePublicId;
-      if (publicId) {
-        await deleteCloudinaryFile(publicId);
+      const response = await fetch(`/api/team/${id}`, { method: "DELETE" });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to delete team member");
       }
-      const newItems = (rawItems || []).filter((item) => item._id !== id && item.id !== id);
-      setRawItems(newItems);
+      await fetchTeam();
       toast.success("Team member deleted successfully.");
       setDel(null);
-    } catch {
-      toast.error("Failed to delete team member.");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to delete team member.";
+      setError(message);
+      toast.error(message);
     }
   };
 

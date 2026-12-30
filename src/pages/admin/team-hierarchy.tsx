@@ -90,7 +90,7 @@ export default function AdminTeamHierarchyPage() {
 
       setError(null);
 
-      const res = await fetch("/api/team");
+      const res = await fetch("/api/team", { cache: "no-store" });
 
       const data = await res.json();
 
@@ -336,6 +336,16 @@ export default function AdminTeamHierarchyPage() {
 
   const save = async (m: TeamMember) => {
 
+    if (!m.name.trim()) {
+      toast.error("Name is required");
+      return;
+    }
+
+    if (!m.designation.trim()) {
+      toast.error("Designation is required");
+      return;
+    }
+
     try {
 
       setSaving(true);
@@ -368,11 +378,9 @@ export default function AdminTeamHierarchyPage() {
 
           console.error("Upload error:", error);
 
-          toast.error(error.message || "Failed to upload image");
-
-          setSaving(false);
-
-          return;
+          toast.warning(error.message || "Image upload failed. Creating the team member without the image.");
+          image = edit?.image || "";
+          imagePublicId = edit?.imagePublicId || "";
 
         }
 

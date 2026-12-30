@@ -272,9 +272,9 @@ export default function AdminProjectsPage() {
           toast.success('Image uploaded successfully');
         } catch (error) {
           console.error('Upload error:', error);
-          toast.error('Failed to upload image');
-          setSaving(false);
-          return;
+          toast.warning('Image upload failed. Saving the project without changing the image.');
+          image = edit?.image;
+          imagePublicId = edit?.imagePublicId;
         }
       }
 

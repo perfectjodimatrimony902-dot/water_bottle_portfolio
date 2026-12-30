@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "@/__compat__/react-router-dom";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Card } from "@/components/admin/ui";
-import { useAdminCollection } from "@/lib/admin-store";
 import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, BarChart, Bar, CartesianGrid } from "recharts";
 import { FolderKanban, Wrench, Users, Eye, MessageSquare, Loader2 } from "lucide-react";
 
@@ -26,12 +25,16 @@ interface LeadsByDayData {
   leads: number;
 }
 
+interface RecentProject {
+  _id: string;
+  title: string;
+  category: string;
+  location: string;
+}
+
 export default function AdminDashboardPage() {
-  const [services] = useAdminCollection("services");
-  const [projects] = useAdminCollection("projects");
-  const [blog] = useAdminCollection("blog");
-  const [testimonials] = useAdminCollection("testimonials");
   const [leads, setLeads] = useState<any[]>([]);
+  const [projects, setProjects] = useState<RecentProject[]>([]);
   
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -97,12 +100,26 @@ export default function AdminDashboardPage() {
       }
     }
 
+    async function fetchRecentProjects() {
+      try {
+        const response = await fetch("/api/projects");
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Failed to fetch recent projects");
+        }
+        setProjects(data.data);
+      } catch (err) {
+        console.error("Error fetching recent projects:", err);
+      }
+    }
+
     async function fetchAllData(isRefresh = false) {
       await Promise.all([
         fetchStats(isRefresh),
         fetchWeeklyVisitors(),
         fetchLeadsByDay(),
         fetchRecentLeads(),
+        fetchRecentProjects(),
       ]);
     }
 
@@ -227,11 +244,12 @@ export default function AdminDashboardPage() {
           </div>
           <div className="mt-4 divide-y divide-slate-100">
             {projects.slice(0, 5).map((p) => (
-              <div key={p.id} className="py-3 text-sm">
+              <div key={p._id} className="py-3 text-sm">
                 <div className="font-semibold">{p.title}</div>
                 <div className="text-xs text-slate-500">{p.category} · {p.location}</div>
               </div>
             ))}
+            {projects.length === 0 && <p className="py-6 text-center text-sm text-slate-500">No projects yet.</p>}
           </div>
         </Card>
       </div>

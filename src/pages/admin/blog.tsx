@@ -211,9 +211,9 @@ export default function AdminBlogPage() {
           toast.success('Image uploaded successfully');
         } catch (error) {
           console.error('Upload error:', error);
-          toast.error('Failed to upload image');
-          setSaving(false);
-          return;
+          toast.warning('Image upload failed. Saving the blog post without changing the image.');
+          featuredImage = edit?.featuredImage || "";
+          featuredImagePublicId = edit?.featuredImagePublicId || "";
         }
       }
 

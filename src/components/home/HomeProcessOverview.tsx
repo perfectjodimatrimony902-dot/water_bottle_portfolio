@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Camera, ClipboardCheck, FileCheck, Wrench, Droplet } from "lucide-react";
 
 const processSteps = [
@@ -61,6 +62,19 @@ const processSteps = [
 
 export function HomeProcessOverview() {
   const prefersReduced = useReducedMotion();
+  const [processImage, setProcessImage] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/process-overview", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Failed to load process overview");
+        return response.json();
+      })
+      .then((data) => {
+        if (data.success && data.data?.imageUrl) setProcessImage(data.data.imageUrl);
+      })
+      .catch((error) => console.error("Failed to load process overview image:", error));
+  }, []);
 
   return (
     <section
@@ -109,6 +123,19 @@ export function HomeProcessOverview() {
             <em className="font-normal italic text-[#0b52b8]">Process.</em>
           </h2>
         </motion.div>
+
+        {processImage && (
+          <motion.img
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.65 }}
+            src={processImage}
+            alt="Olen Mineral Water purification and bottling process"
+            className="mb-10 max-h-[70vh] w-full rounded-3xl object-cover shadow-[0_28px_72px_-24px_rgba(12,29,56,0.24)]"
+            loading="lazy"
+          />
+        )}
 
         {/* Glass pipeline container */}
         <motion.div

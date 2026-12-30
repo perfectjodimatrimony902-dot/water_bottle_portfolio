@@ -1,5 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { v2 as cloudinary } from 'cloudinary';
+import { randomUUID } from 'crypto';
+import { mkdir, unlink, writeFile } from 'fs/promises';
+import path from 'path';
 
 // Configure Cloudinary
 cloudinary.config({
@@ -26,6 +29,26 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return res.status(400).json({ success: false, message: 'Public ID is required' });
       }
 
+      if (publicId.startsWith('local:')) {
+        const fileName = publicId.slice('local:'.length);
+        if (!/^[0-9a-f-]+\.(jpg|png|webp)$/.test(fileName)) {
+          return res.status(400).json({ success: false, message: 'Invalid local image ID' });
+        }
+
+        const uploadDirectory = path.join(process.cwd(), 'public', 'uploads');
+        const filePath = path.join(uploadDirectory, fileName);
+        if (!filePath.startsWith(`${uploadDirectory}${path.sep}`)) {
+          return res.status(400).json({ success: false, message: 'Invalid local image path' });
+        }
+
+        try {
+          await unlink(filePath);
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+        }
+        return res.status(200).json({ success: true, message: 'Image deleted successfully' });
+      }
+
       console.log('Attempting to delete Cloudinary image:', publicId);
 
       // Delete from Cloudinary
@@ -49,118 +72,74 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    console.log('Processing file upload to Cloudinary...');
-
-    // Check for base64 encoded file (Vercel compatible approach)
     const { file, fileName, mimeType } = req.body;
 
-    if (file && fileName && mimeType) {
-      // Base64 upload approach for Vercel
-      const base64Data = file.replace(/^data:image\/\w+;base64,/, '');
-      const buffer = Buffer.from(base64Data, 'base64');
+    if (typeof file !== 'string' || typeof fileName !== 'string' || typeof mimeType !== 'string') {
+      return res.status(400).json({ success: false, message: 'Image file, file name, and MIME type are required.' });
+    }
 
-      // Validate file type
-      const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-      if (!allowedMimeTypes.includes(mimeType)) {
-        return res.status(400).json({ success: false, message: 'Invalid file type. Only JPG, PNG, and WebP are allowed.' });
-      }
+    const mimeTypes: Record<string, string> = {
+      'image/jpeg': 'jpg',
+      'image/jpg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp',
+    };
+    const extension = mimeTypes[mimeType];
+    if (!extension) {
+      return res.status(400).json({ success: false, message: 'Invalid file type. Only JPG, PNG, and WebP are allowed.' });
+    }
 
-      // Validate file size (10MB)
-      const maxSize = 10 * 1024 * 1024;
-      if (buffer.length > maxSize) {
-        return res.status(400).json({ success: false, message: 'File size exceeds 10MB limit.' });
-      }
+    const base64Match = file.match(/^data:image\/[a-zA-Z0-9.+-]+;base64,([A-Za-z0-9+/]+={0,2})$/);
+    if (!base64Match) {
+      return res.status(400).json({ success: false, message: 'Invalid image data.' });
+    }
 
-      // Upload to Cloudinary using buffer
-      const uploadPromise = new Promise((resolve, reject) => {
-        const uploadStream = cloudinary.uploader.upload_stream(
-          {
-            folder: 'khm-uploads',
-            resource_type: 'image',
-            allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
-            transformation: [
-              { quality: 'auto', fetch_format: 'auto' },
-            ],
-          },
-          (error, result) => {
-            if (error) {
-              reject(error);
-            } else {
-              resolve(result);
+    const buffer = Buffer.from(base64Match[1], 'base64');
+    if (buffer.length === 0 || buffer.length > 10 * 1024 * 1024) {
+      return res.status(400).json({ success: false, message: 'Image must be smaller than 10MB.' });
+    }
+
+    const hasCloudinaryConfig =
+      process.env.CLOUDINARY_CLOUD_NAME &&
+      process.env.CLOUDINARY_API_KEY &&
+      process.env.CLOUDINARY_API_SECRET &&
+      process.env.CLOUDINARY_CLOUD_NAME.trim().toLowerCase() !== 'root';
+
+    if (hasCloudinaryConfig) {
+      try {
+        const result = await new Promise<{ secure_url: string; public_id: string }>((resolve, reject) => {
+          const uploadStream = cloudinary.uploader.upload_stream(
+            {
+              folder: 'khm-uploads',
+              resource_type: 'image',
+              allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+              transformation: [{ quality: 'auto', fetch_format: 'auto' }],
+            },
+            (error, uploadResult) => {
+              if (error) reject(error);
+              else if (!uploadResult) reject(new Error('Cloudinary returned no upload result'));
+              else resolve(uploadResult as { secure_url: string; public_id: string });
             }
-          }
-        );
-        
-        uploadStream.end(buffer);
-      });
+          );
+          uploadStream.end(buffer);
+        });
 
-      const result = await uploadPromise as any;
-
-      console.log('File uploaded successfully to Cloudinary:', result.secure_url);
-
-      return res.status(200).json({ 
-        success: true, 
-        filePath: result.secure_url,
-        publicId: result.public_id 
-      });
+        return res.status(200).json({ success: true, filePath: result.secure_url, publicId: result.public_id });
+      } catch (error) {
+        console.error('Cloudinary upload failed; using local image storage:', error);
+      }
     }
 
-    // Fallback to formidable for local development
-    const formidable = (await import('formidable')).default;
-    const fs = (await import('fs')).default;
+    const uploadDirectory = path.join(process.cwd(), 'public', 'uploads');
+    const localFileName = `${randomUUID()}.${extension}`;
+    await mkdir(uploadDirectory, { recursive: true });
+    await writeFile(path.join(uploadDirectory, localFileName), buffer, { flag: 'wx' });
 
-    const form = formidable({
-      maxFileSize: 10 * 1024 * 1024, // 10MB
-      filter: function ({ name, originalFilename, mimetype }) {
-        const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-        return mimetype ? allowedMimeTypes.includes(mimetype) : false;
-      },
-    });
-
-    const [fields, files] = await form.parse(req);
-    console.log('Files received:', files);
-
-    const uploadedFiles = files.file;
-    if (!uploadedFiles || uploadedFiles.length === 0) {
-      return res.status(400).json({ success: false, message: 'No file uploaded' });
-    }
-
-    const uploadedFile = Array.isArray(uploadedFiles) ? uploadedFiles[0] : uploadedFiles;
-    
-    const fileBuffer = fs.readFileSync(uploadedFile.filepath);
-
-    const uploadPromise = new Promise((resolve, reject) => {
-      const uploadStream = cloudinary.uploader.upload_stream(
-        {
-          folder: 'khm-uploads',
-          resource_type: 'image',
-          allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
-          transformation: [
-            { quality: 'auto', fetch_format: 'auto' },
-          ],
-        },
-        (error, result) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(result);
-          }
-        }
-      );
-      
-      uploadStream.end(fileBuffer);
-    });
-
-    const result = await uploadPromise as any;
-    
-    fs.unlinkSync(uploadedFile.filepath);
-
-    console.log('File uploaded successfully to Cloudinary:', result.secure_url);
-
-    return res.status(200).json({ 
-      success: true, 
-      filePath: result.secure_url,
-      publicId: result.public_id 
+    return res.status(200).json({
+      success: true,
+      filePath: `/uploads/${localFileName}`,
+      publicId: `local:${localFileName}`,
+      storage: 'local',
     });
   } catch (error: any) {
     console.error('Upload error:', error);

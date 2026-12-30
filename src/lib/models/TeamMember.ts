@@ -39,8 +39,8 @@ export interface ITeamMember extends Document {
   email?: string;
 
   displayOrder?: number;
-
   status?: "Active" | "Inactive";
+  isDirector?: boolean;
 
 
 
@@ -189,13 +189,13 @@ const TeamMemberSchema = new Schema<ITeamMember>(
     },
 
     status: {
-
       type: String,
-
       enum: ["Active", "Inactive"],
-
       default: "Active",
-
+    },
+    isDirector: {
+      type: Boolean,
+      default: false,
     },
 
   },

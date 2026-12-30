@@ -18,7 +18,6 @@ import {
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { BrandLogoLink } from "@/components/BrandLogo";
-import { addLead } from "@/lib/admin-store";
 import { useWebsiteSettings } from "@/hooks/useWebsiteSettings";
 import { cn } from "@/lib/utils";
 import { MobileMenuProvider } from "@/contexts/MobileMenuContext";
@@ -50,11 +49,14 @@ function QuoteInquiryDialog({
   initialService: string;
 }) {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formKey, setFormKey] = useState(0);
 
   useEffect(() => {
     if (!open) return;
     setSent(false);
+    setError(null);
     setFormKey((k) => k + 1);
   }, [open, initialService]);
 
@@ -79,18 +81,36 @@ function QuoteInquiryDialog({
           <form
             key={formKey}
             className="grid gap-3"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              const fd = new FormData(e.currentTarget);
-              addLead({
-                name: String(fd.get("name") ?? ""),
-                phone: String(fd.get("phone") ?? ""),
-                email: String(fd.get("email") ?? ""),
-                company: String(fd.get("company") ?? ""),
-                service: String(fd.get("service") ?? initialService),
-                message: String(fd.get("message") ?? ""),
-              });
-              setSent(true);
+              const form = e.currentTarget;
+              const fd = new FormData(form);
+              setSubmitting(true);
+              setError(null);
+              try {
+                const response = await fetch("/api/contact", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    name: String(fd.get("name") ?? ""),
+                    phone: String(fd.get("phone") ?? ""),
+                    email: String(fd.get("email") ?? ""),
+                    company: String(fd.get("company") ?? ""),
+                    service: String(fd.get("service") ?? initialService),
+                    message: String(fd.get("message") ?? ""),
+                  }),
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                  throw new Error(data.message || "Failed to submit enquiry");
+                }
+                setSent(true);
+              } catch (err) {
+                console.error("Quote enquiry submission error:", err);
+                setError(err instanceof Error ? err.message : "Failed to submit enquiry");
+              } finally {
+                setSubmitting(false);
+              }
             }}
           >
             <input name="name" required placeholder="Full name" className="rounded-md border px-3 py-2 text-sm" />
@@ -102,8 +122,9 @@ function QuoteInquiryDialog({
               ))}
             </select>
             <textarea name="message" required rows={3} placeholder="Message" className="rounded-md border px-3 py-2 text-sm resize-none" />
-            <button type="submit" className="rounded-md bg-[#0752a6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#04356e]">
-              Send Enquiry
+            {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+            <button type="submit" disabled={submitting} className="rounded-md bg-[#0752a6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#04356e] disabled:cursor-not-allowed disabled:opacity-60">
+              {submitting ? "Sending..." : "Send Enquiry"}
             </button>
           </form>
         )}
